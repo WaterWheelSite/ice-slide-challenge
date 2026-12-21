@@ -1,0 +1,184 @@
+entity_type,entity_id,requirement_id,design_id,system_id,component_id,asset_or_data_id,test_id,status,evidence
+requirement,REQ-001,REQ-001,mechanics.md §3.2,GAME-SLIDE-01,SlideSimulation,stage-schema/1,TC-GP-002,Specified,mechanics.md §3.2
+requirement,REQ-002,REQ-002,mechanics.md §2,GAME-INPUT-01,LaunchIntent,AST-UI-033/AST-UI-034,TC-INP-001,Specified,mechanics.md §2
+requirement,REQ-003,REQ-003,mechanics.md §3.2,GAME-SLIDE-01,CurveCollision,AST-OBJ-006/AST-ENV-017,TC-GP-005,Specified,mechanics.md §3.2
+requirement,REQ-004,REQ-004,mechanics.md §3.2,GAME-SLIDE-01,GripRule,AST-OBJ-001/AST-OBJ-002,TC-GP-024,Specified,mechanics.md §3.2
+requirement,REQ-005,REQ-005,mechanics.md §3.2,GAME-SLIDE-01,SurfaceMaterial,AST-OBJ-002..005,TC-GP-004,Specified,mechanics.md §3.2
+requirement,REQ-006,REQ-006,mechanics.md §3.8,GAME-DEVICE-01,ChainCounter,AST-UI-040,TC-GP-019,Specified,mechanics.md §3.8
+requirement,REQ-007,REQ-007,mechanics.md §3.6,GAME-DEVICE-01,DeviceSystem,AST-OBJ-019..022,TC-GP-015,Specified,mechanics.md §3.6
+requirement,REQ-008,REQ-008,mechanics.md §3.5,GAME-ECHO-01,MemorySlab/EchoPlayback,AST-OBJ-013/AST-OBJ-014,TC-GP-011,Specified,mechanics.md §3.5
+requirement,REQ-009,REQ-009,mechanics.md §3.5,GAME-ECHO-01,AncientEcho,ECHO-01..11,TC-GP-013,Specified,mechanics.md §3.5
+requirement,REQ-010,REQ-010,mechanics.md §4,GAME-SLIDE-01,FixedPointStep,stage-schema/1,TC-GP-001,Specified,mechanics.md §4
+requirement,REQ-011,REQ-011,levels.md §1,GAME-CORE-01,SaveProgress,LVL-01-01..04-06,TC-PRG-001,Specified,levels.md §1
+requirement,REQ-012,REQ-012,mechanics.md §3.3,GAME-CORE-01,SafeReturn/Snapshot,AST-VFX-011,TC-GP-021,Specified,mechanics.md §3.3
+requirement,REQ-013,REQ-013,mechanics.md §5,GAME-TUT-01,TutorialCoach,TUT-001..016,TC-TUT-001,Specified,mechanics.md §5
+requirement,REQ-014,REQ-014,mechanics.md §6,GAME-HINT-01,HintService,SCR-PLAY-05,TC-UI-006,Specified,mechanics.md §6
+requirement,REQ-015,REQ-015,narrative.md §4,GAME-CORE-01,StoryBeatPlayer,STB-001..035,TC-UI-013,Specified,narrative.md §4
+requirement,REQ-016,REQ-016,narrative.md §4,GAME-UI-01,FinalDecision,SCR-PLAY-06,TC-PRG-004,Specified,narrative.md §4
+requirement,REQ-017,REQ-017,art-assets.md §4,GAME-VFX-01,SurfaceKit,AST-OBJ-001..038,TC-A11Y-002,Specified,art-assets.md §4
+requirement,REQ-018,REQ-018,accessibility-localization.md §1,GAME-VFX-01,ReducedMotion,AST-VFX-012..017,TC-A11Y-005,Specified,accessibility-localization.md §1
+requirement,REQ-019,REQ-019,animation-audio.md §5,GAME-AUDIO-01,SoundOffMap,SFX-UI/CHAR/OBJ,TC-A11Y-004,Specified,animation-audio.md §5
+requirement,REQ-020,REQ-020,technical-plan.md §3,GAME-SAVE-01,SaveService,save-schema/1,TC-SAV-001,Specified,technical-plan.md §3
+requirement,REQ-021,REQ-021,module-activation.md,GAME-FLAGS-01,NoMonetization,N/A,TC-ETH-001,Specified,module-activation.md
+requirement,REQ-022,REQ-022,analytics-privacy.md §2,GAME-ANALYTICS-01,ConsentGate,ANL-001..025,TC-ANL-001,Specified,analytics-privacy.md §2
+requirement,REQ-023,REQ-023,technical-plan.md §5,GAME-CORE-01,PerfBudgets,N/A,TC-PRF-001,Specified,technical-plan.md §5
+requirement,REQ-024,REQ-024,levels.md §3,GAME-DEVICE-01,ShardCollect,AST-OBJ-034,TC-GP-020,Specified,levels.md §3
+requirement,REQ-025,REQ-025,screens-and-ui.md §2,GAME-UI-01,ArchiveScreen,SCR-MENU-03,TC-UI-012,Specified,screens-and-ui.md §2
+requirement,REQ-026,REQ-026,levels.md §6,GAME-SOLVER-01,StageSolver,data/stages/LVL-02-01.json,TC-GP-022,Specified,levels.md §6
+requirement,REQ-027,REQ-027,mechanics.md §3.5,GAME-ECHO-01,EchoCapacity,stage-schema/1,TC-GP-012,Specified,mechanics.md §3.5
+requirement,REQ-028,REQ-028,mechanics.md §3.6,GAME-DEVICE-01,DeviceTiming,AST-OBJ-019/AST-OBJ-020,TC-GP-015,Specified,mechanics.md §3.6
+requirement,REQ-029,REQ-029,mechanics.md §4,GAME-SLIDE-01,SettledTimeout,N/A,TC-GP-008,Specified,mechanics.md §4
+requirement,REQ-030,REQ-030,mechanics.md §3.6,GAME-DEVICE-01,CollapsingBridge,AST-OBJ-029..031,TC-GP-017,Specified,mechanics.md §3.6
+requirement,REQ-031,REQ-031,mechanics.md §3.6,GAME-SLIDE-01,StateSnapshot,stage-schema/1,TC-GP-021,Specified,mechanics.md §3.6
+requirement,REQ-032,REQ-032,mechanics.md §5,GAME-TUT-01,CoachPrompts,TUT-001..016,TC-TUT-002,Specified,mechanics.md §5
+requirement,REQ-033,REQ-033,technical-plan.md §3,GAME-CORE-01,AppLifecycle,save-schema/1,TC-UI-004,Specified,technical-plan.md §3
+stage,LVL-01-01,REQ-011; REQ-026,levels.md s4.1,GAME-STAGE-01,StageDef,levels.md s4.1,TC-DAT-001,Specified,levels.md s4.1 — First Frost
+stage,LVL-01-02,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Powder Path
+stage,LVL-01-03,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Curve of the Lane
+stage,LVL-01-04,REQ-011; REQ-026,levels.md s4.2,GAME-STAGE-01,StageDef,levels.md s4.2,TC-DAT-001,Specified,levels.md s4.2 — Boost Crystal
+stage,LVL-01-05,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Frozen Lane
+stage,LVL-01-06,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Village Gate
+stage,LVL-02-01,REQ-011; REQ-026,levels.md s4.3,GAME-STAGE-01,StageDef,data/stages/LVL-02-01.json,TC-DAT-001,Specified,levels.md s4.3 — The Ice Remembers
+stage,LVL-02-02,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Two Trails
+stage,LVL-02-03,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Frozen Brook
+stage,LVL-02-04,REQ-011; REQ-026,levels.md s4.4,GAME-STAGE-01,StageDef,levels.md s4.4,TC-DAT-001,Specified,levels.md s4.4 — The Turning Pines
+stage,LVL-02-05,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Drifting Floe
+stage,LVL-02-06,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Watcher in the Ice
+stage,LVL-03-01,REQ-011; REQ-026,levels.md s4.5,GAME-STAGE-01,StageDef,levels.md s4.5,TC-DAT-001,Specified,levels.md s4.5 — The First Echo
+stage,LVL-03-02,REQ-011; REQ-026,levels.md s4.6,GAME-STAGE-01,StageDef,levels.md s4.6,TC-DAT-001,Specified,levels.md s4.6 — The Avalanche Pass
+stage,LVL-03-03,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Couriers
+stage,LVL-03-04,REQ-011; REQ-026,levels.md s4.7,GAME-STAGE-01,StageDef,data/stages/LVL-03-04.json,TC-DAT-001,Specified,levels.md s4.7 — Two Voices
+stage,LVL-03-05,REQ-011; REQ-026,levels.md s4.8,GAME-STAGE-01,StageDef,levels.md s4.8,TC-DAT-001,Specified,levels.md s4.8 — The Broken Span
+stage,LVL-03-06,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — Hall of Motion
+stage,LVL-04-01,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Heartroad
+stage,LVL-04-02,REQ-011; REQ-026,levels.md s4.9,GAME-STAGE-01,StageDef,levels.md s4.9,TC-DAT-001,Specified,levels.md s4.9 — The Glass Cathedral
+stage,LVL-04-03,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Frozen Wave
+stage,LVL-04-04,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — The Long Night
+stage,LVL-04-05,REQ-011; REQ-026,levels.md s5,GAME-STAGE-01,StageDef,levels.md s5,TC-DAT-001,Specified,levels.md s5 — What Lies Beneath
+stage,LVL-04-06,REQ-011; REQ-026,levels.md s4.10,GAME-STAGE-01,StageDef,levels.md s4.10,TC-DAT-001,Specified,levels.md s4.10 — The Last Slide
+screen,SCR-BOOT-01,REQ-020,screens-and-ui.md §2,GAME-UI-01,BootScreen,AST-BRAND-002/AST-BRAND-003,TC-UI-001,Specified,screens-and-ui.md §2
+screen,SCR-MENU-01,REQ-011; REQ-020,screens-and-ui.md §2,GAME-UI-01,MainMenuScreen,AST-UI-005..012,TC-UI-001,Specified,screens-and-ui.md §2
+screen,SCR-MENU-02,REQ-011; REQ-024,screens-and-ui.md §2,GAME-UI-01,ChapterMapScreen,AST-UI-024..029,TC-UI-012,Specified,screens-and-ui.md §2
+screen,SCR-MENU-03,REQ-025,screens-and-ui.md §2,GAME-UI-01,EchoArchiveScreen,AST-STORY-005..010,TC-UI-012,Specified,screens-and-ui.md §2
+screen,SCR-SYS-01,REQ-012; REQ-020,screens-and-ui.md §2,GAME-UI-01,PausePopup,AST-UI-002/AST-UI-009..012,TC-UI-006,Specified,screens-and-ui.md §2
+screen,SCR-SYS-02,REQ-017; REQ-018; REQ-019,screens-and-ui.md §2,GAME-UI-01,SettingsScreen,AST-UI-017..020,TC-UI-007,Specified,screens-and-ui.md §2
+screen,SCR-SYS-03,REQ-022,screens-and-ui.md §2,GAME-UI-01,ConsentScreen,AST-UI-017/AST-UI-018,TC-UI-011,Specified,screens-and-ui.md §2
+screen,SCR-SYS-04,REQ-020,screens-and-ui.md §2,GAME-UI-01,CreditsScreen,AST-UI-001,TC-UI-001,Specified,screens-and-ui.md §2
+screen,SCR-SYS-05,REQ-016,screens-and-ui.md §2,GAME-UI-01,ConfirmDialog,AST-UI-002/AST-UI-004,TC-UI-006,Specified,screens-and-ui.md §2
+screen,SCR-SYS-06,REQ-013; REQ-014,screens-and-ui.md §2,GAME-UI-01,HowToPlayScreen,AST-UI-032,TC-UI-014,Specified,screens-and-ui.md §2
+screen,SCR-SYS-07,REQ-020,screens-and-ui.md §2,GAME-UI-01,SaveRecoveryPopup,AST-UI-002,TC-SAV-003,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-01,REQ-011; REQ-013,screens-and-ui.md §2,GAME-UI-01,PreStageCard,AST-UI-003/AST-UI-038,TC-UI-002,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-02,REQ-001; REQ-002; REQ-008,screens-and-ui.md §2,GAME-UI-01,GameplayHud,AST-UI-031..040,TC-UI-001,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-03,REQ-015,screens-and-ui.md §2,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-04,REQ-012; REQ-024,screens-and-ui.md §2,GAME-UI-01,StageCompleteOverlay,AST-UI-039,TC-UI-013,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-05,REQ-014,screens-and-ui.md §2,GAME-UI-01,HintPanel,AST-UI-002/AST-CHAR-002,TC-UI-006,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-06,REQ-016,screens-and-ui.md §2,GAME-UI-01,FinalDecisionScreen,AST-STORY-004/AST-BRAND-004,TC-PRG-004,Specified,screens-and-ui.md §2
+screen,SCR-PLAY-07,REQ-015; REQ-016,screens-and-ui.md §2,GAME-UI-01,ChapterCardScreen,AST-STORY-001..010,TC-UI-013,Specified,screens-and-ui.md §2
+screen,SCR-TUT-01,REQ-013; REQ-032,screens-and-ui.md §2,GAME-TUT-01,CoachOverlay,AST-UI-003,TC-TUT-001,Specified,screens-and-ui.md §2
+mechanic,MECH-001,REQ-001,mechanics.md §8,GAME-SLIDE-01,SlideSimulation,AST-ENV-017,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-002,REQ-002,mechanics.md §8,GAME-INPUT-01,LaunchIntent,AST-UI-033/AST-UI-034,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-003,REQ-003,mechanics.md §8,GAME-SLIDE-01,SlopeCollision,AST-ENV-017,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-004,REQ-003,mechanics.md §8,GAME-SLIDE-01,CurveCollision,AST-OBJ-006,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-005,REQ-005,mechanics.md §8,GAME-SLIDE-01,SlowSnow,AST-OBJ-002,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-006,REQ-005,mechanics.md §8,GAME-SLIDE-01,BoostCrystal,AST-OBJ-003,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-007,REQ-004,mechanics.md §8,GAME-SLIDE-01,GripRule,AST-OBJ-001,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-008,REQ-006,mechanics.md §8,GAME-DEVICE-01,ChainCounter,AST-UI-040,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-009,REQ-006,mechanics.md §8,GAME-DEVICE-01,IceBarrier,AST-OBJ-004/AST-OBJ-005,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-010,REQ-006,mechanics.md §8,GAME-DEVICE-01,RuneSwitch,AST-OBJ-009/AST-OBJ-010,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-011,REQ-006,mechanics.md §8,GAME-DEVICE-01,PressurePlate,AST-OBJ-011/AST-OBJ-012,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-012,REQ-008,mechanics.md §8,GAME-ECHO-01,MemorySlab,AST-OBJ-013/AST-OBJ-014,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-013,REQ-009,mechanics.md §8,GAME-ECHO-01,EchoFountain,AST-OBJ-015..020,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-014,REQ-009,mechanics.md §8,GAME-DEVICE-01,EchoBridge,AST-OBJ-021/AST-OBJ-022,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-015,REQ-009,mechanics.md §8,GAME-DEVICE-01,EchoDoor,AST-OBJ-023/AST-OBJ-024,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-016,REQ-007,mechanics.md §8,GAME-DEVICE-01,MoverRotator,AST-OBJ-019/AST-OBJ-020,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-017,REQ-007,mechanics.md §8,GAME-DEVICE-01,FrozenWaterfall,AST-OBJ-027/AST-OBJ-028,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-018,REQ-007,mechanics.md §8,GAME-DEVICE-01,CollapsingBridge,AST-OBJ-029..031,TC-GP-002,Specified,mechanics.md §8
+mechanic,MECH-019,REQ-024,mechanics.md §8,GAME-DEVICE-01,ShardCollect/Archive,AST-OBJ-034,TC-GP-002,Specified,mechanics.md §8
+echo_timeline,ECHO-01,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-02,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-03,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-04,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-05,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-06,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-07,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-08,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-09,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-10,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+echo_timeline,ECHO-11,REQ-009,levels.md §3,GAME-ECHO-01,EchoTimeline,stage data echo_timelines,TC-GP-013,Specified,levels.md §3
+chapter,CH-01,REQ-015,narrative.md §1–§4,GAME-UI-01,StoryBeatPlayer,STB-001..008,TC-UI-013,Specified,narrative.md §4 — The Silent Village
+chapter,CH-02,REQ-015,narrative.md §1–§4,GAME-UI-01,StoryBeatPlayer,STB-009..016,TC-UI-013,Specified,narrative.md §4 — The Slippery Forest
+chapter,CH-03,REQ-015,narrative.md §1–§4,GAME-UI-01,StoryBeatPlayer,STB-017..024,TC-UI-013,Specified,narrative.md §4 — The Forgotten Motion
+chapter,CH-04,REQ-015,narrative.md §1–§4,GAME-UI-01,StoryBeatPlayer,STB-025..035,TC-UI-013,Specified,narrative.md §4 — The Last Slide
+story_beat,STB-002,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-005,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-010,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-013,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-018,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-019,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-021,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-022,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-027,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+story_beat,STB-031,REQ-015,narrative.md §4,GAME-UI-01,StoryBeatOverlay,AST-UI-035,TC-UI-013,Specified,narrative.md §4
+control,CTRL-01,REQ-002,mechanics.md §2,GAME-INPUT-01,LaunchGesture,AST-UI-033/AST-UI-034,TC-INP-001,Specified,mechanics.md §2
+control,CTRL-02,REQ-007,mechanics.md §2,GAME-INPUT-01,DeviceToggle,AST-OBJ-019/AST-OBJ-020,TC-INP-003,Specified,mechanics.md §2
+control,CTRL-03,REQ-008; REQ-009,mechanics.md §2,GAME-INPUT-01,EchoArm,AST-OBJ-013..020,TC-INP-004,Specified,mechanics.md §2
+control,CTRL-04,REQ-012,mechanics.md §2,GAME-INPUT-01,Undo,AST-UI-031,TC-INP-005,Specified,mechanics.md §2
+control,CTRL-05,REQ-012,mechanics.md §2,GAME-INPUT-01,Restart,AST-UI-031,TC-INP-005,Specified,mechanics.md §2
+control,CTRL-06,REQ-014,mechanics.md §2,GAME-INPUT-01,Hint,AST-UI-031,TC-INP-005,Specified,mechanics.md §2
+control,CTRL-07,REQ-012,mechanics.md §2,GAME-INPUT-01,Pause,AST-UI-031,TC-INP-005,Specified,mechanics.md §2
+control,CTRL-08,REQ-015,mechanics.md §2,GAME-INPUT-01,StoryAdvance,AST-UI-035,TC-UI-013,Specified,mechanics.md §2
+control,CTRL-09,REQ-011,mechanics.md §2,GAME-INPUT-01,UiNavigate,AST-UI-005..012,TC-UI-010,Specified,mechanics.md §2
+control,CTRL-10,REQ-017,mechanics.md §2,GAME-INPUT-01,SettingsAdjust,AST-UI-017..020,TC-UI-007,Specified,mechanics.md §2
+control,CTRL-11,REQ-012,mechanics.md §2,GAME-INPUT-01,FastForward,AST-UI-031,TC-INP-005,Specified,mechanics.md §2
+control,CTRL-12,REQ-002; REQ-017,mechanics.md §2,GAME-INPUT-01,KeyboardAim,AST-UI-020,TC-INP-002,Specified,mechanics.md §2
+animation_family,ANM-UI,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-UI-001..030,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-MAP,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-MAP-001..006,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-OBJ,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-OBJ-001..030,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-CHAR,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-CHAR-001..023,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-VFX,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-VFX-001..012,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-PLAY,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-PLAY-001..006,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-TUT,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-TUT-001..006,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-AMB,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-AMB-001..016,TC-ANI-001,Specified,animation-audio.md §2
+animation_family,ANM-CAM,REQ-018; REQ-019,animation-audio.md §2,GAME-VFX-01,Animator,ANM-CAM-001..002,TC-ANI-001,Specified,animation-audio.md §2
+sfx_family,SFX-UI,REQ-019,animation-audio.md §3.1,GAME-AUDIO-01,UiAudio,SFX-UI-001..012,TC-AUD-001,Specified,animation-audio.md §3.1
+sfx_family,SFX-CHAR,REQ-019,animation-audio.md §3.1,GAME-AUDIO-01,CharacterAudio,SFX-CHAR-001..019,TC-AUD-002,Specified,animation-audio.md §3.1
+sfx_family,SFX-OBJ,REQ-019,animation-audio.md §3.1,GAME-AUDIO-01,WorldAudio,SFX-OBJ-001..028,TC-AUD-003,Specified,animation-audio.md §3.1
+music,MUS-001,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-001,TC-AUD-004,Specified,animation-audio.md §3.2 — Main theme
+music,MUS-002,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-002,TC-AUD-004,Specified,animation-audio.md §3.2 — Chapter map theme
+music,MUS-003,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-003,TC-AUD-004,Specified,animation-audio.md §3.2 — CH-01 ambient
+music,MUS-004,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-004,TC-AUD-004,Specified,animation-audio.md §3.2 — CH-02 ambient
+music,MUS-005,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-005,TC-AUD-004,Specified,animation-audio.md §3.2 — CH-03 ambient
+music,MUS-006,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-006,TC-AUD-004,Specified,animation-audio.md §3.2 — CH-04 ambient
+music,MUS-007,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-007,TC-AUD-004,Specified,animation-audio.md §3.2 — Stage solve stinger
+music,MUS-008,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-008,TC-AUD-004,Specified,animation-audio.md §3.2 — Chapter milestone stinger
+music,MUS-009,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-009,TC-AUD-004,Specified,animation-audio.md §3.2 — Final decision / epilogue theme
+music,MUS-010,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-010,TC-AUD-004,Specified,animation-audio.md §3.2 — Credits theme
+music,MUS-011,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-011,TC-AUD-004,Specified,animation-audio.md §3.2 — Tension layer
+music,MUS-012,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-012,TC-AUD-004,Specified,animation-audio.md §3.2 — Reward layer
+music,MUS-013,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-013,TC-AUD-004,Specified,animation-audio.md §3.2 — Mystery echo layer
+music,MUS-014,REQ-019,animation-audio.md §3.2,GAME-AUDIO-01,MusicDirector,MUS-014,TC-AUD-004,Specified,animation-audio.md §3.2 — Run pulse layer
+haptic,HAP-001,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-001,TC-A11Y-009,Specified,animation-audio.md §3.3 — light tap
+haptic,HAP-002,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-002,TC-A11Y-009,Specified,animation-audio.md §3.3 — launch kick
+haptic,HAP-003,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-003,TC-A11Y-009,Specified,animation-audio.md §3.3 — chain light
+haptic,HAP-004,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-004,TC-A11Y-009,Specified,animation-audio.md §3.3 — chain strong
+haptic,HAP-005,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-005,TC-A11Y-009,Specified,animation-audio.md §3.3 — landing/door
+haptic,HAP-006,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-006,TC-A11Y-009,Specified,animation-audio.md §3.3 — stage complete
+haptic,HAP-007,REQ-017,animation-audio.md §3.3,GAME-AUDIO-01,HapticGate,HAP-007,TC-A11Y-009,Specified,animation-audio.md §3.3 — milestone/epilogue
+analytics,ANL-001..004,REQ-022,analytics-privacy.md §2,GAME-ANALYTICS-01,session events,ANL-001..004,TC-ANL-003,Specified,analytics-privacy.md §2
+analytics,ANL-005..006,REQ-013; REQ-022,analytics-privacy.md §2,GAME-ANALYTICS-01,tutorial events,ANL-005..006,TC-ANL-003,Specified,analytics-privacy.md §2
+analytics,ANL-007..016,REQ-022; REQ-024,analytics-privacy.md §2,GAME-ANALYTICS-01,stage/run/echo/hint events,ANL-007..016,TC-ANL-003,Specified,analytics-privacy.md §2
+analytics,ANL-017..019,REQ-015; REQ-016; REQ-022,analytics-privacy.md §2,GAME-ANALYTICS-01,story/choice events,ANL-017..019,TC-ANL-003,Specified,analytics-privacy.md §2
+analytics,ANL-020..025,REQ-022,analytics-privacy.md §2,GAME-ANALYTICS-01,settings/consent/error/archive/story-skip events,ANL-020..025,TC-ANL-003,Specified,analytics-privacy.md §2
+asset_family,BRAND,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,brand_family,AST-BRAND-001..004,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,STORE,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,store_family,AST-STORE-001..011,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,ENV,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,env_family,AST-ENV-001..024,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,CHAR,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,char_family,AST-CHAR-001..010,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,OBJ,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,obj_family,AST-OBJ-001..038,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,VFX,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,vfx_family,AST-VFX-001..018,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,UI,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,ui_family,AST-UI-001..040,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,STORY,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,story_family,AST-STORY-001..010,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+asset_family,FONT,REQ-017; REQ-018,art-assets.md §6,GAME-VFX-01,font_family,AST-FONT-001..002,TC-ANI-004,Specified,art-assets.md §6 / asset-engine.md
+reward_family,DM-001..004,REQ-002; REQ-012,reward-map.md §2,GAME-VFX-01,input/plan feedback,DM-001..004,TC-ANI-005,Specified,reward-map.md §2
+reward_family,DM-005..015,REQ-006; REQ-008; REQ-009,reward-map.md §2,GAME-VFX-01,chain & echo feedback,DM-005..015,TC-ANI-005,Specified,reward-map.md §2
+reward_family,DM-016..023,REQ-012; REQ-014; REQ-015,reward-map.md §2,GAME-VFX-01,payoff & comfort feedback,DM-016..023,TC-ANI-005,Specified,reward-map.md §2
+reward_family,DM-024..026,REQ-015; REQ-016,reward-map.md §2,GAME-VFX-01,milestone & finale feedback,DM-024..026,TC-ANI-005,Specified,reward-map.md §2

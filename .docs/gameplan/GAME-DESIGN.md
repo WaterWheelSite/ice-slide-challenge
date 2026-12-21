@@ -9,28 +9,28 @@
 | Repository | `https://github.com/WaterWheelSite/ice-slide-challenge` (public, branch `main`) |
 | Output root | `C:\Work\ice-slide-challenge\.docs\gameplan\` |
 | Preset | **Standard** (ASM-001 — unconfirmed; OQ-003) |
-| Package version | 0.1 (Gate 1 complete — Checkpoint 1 awaiting user review) |
+| Package version | 1.0.0 (Gate 1 + Gate 2 + Gate 3 + Gate 5 + mandatory `asset-engine.md` complete; Checkpoint 2 awaiting user review) |
 | Date | 2026-12-21 |
-| Mode | Checkpointed (not one-go mode) |
+| Mode | Checkpointed — Checkpoint 1 passed (user "Continue", 2026-12-21); Checkpoint 2 reached this turn; Checkpoint 3 pending |
 | Source material | User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER) |
 | Evidence labels | `FACT-USER`, `FACT-PROJECT`, `MEASURED`, `ASM`, `PROPOSAL`, `DEC`, `OQ`, `RSK` (+ psychology strength Research / Limited / Heuristic) |
 | Owning files | Each section file owns its rules; this file is the complete master snapshot rebuilt after every gate/batch. |
-| Status line | **Gate 1 (Understand) complete — Checkpoint 1 awaiting user review. Gate 2–6 not started.** |
+| Status line | **Design package complete (Gates 1–3, 5, asset-engine). Gate 4: `HOLD — awaiting prototype test results`. Gate 6: `HOLD — verification pending` (Checkpoint 3).** |
 
-**Build state:** Gate 1 (Understand) is complete: `profile.md`, `module-activation.md`, registers, `deliverable-manifest.md` and this master snapshot exist. No reuse audit, design package, prototype, build, test run, playtest or legal sign-off exists yet, and none is claimed.
+**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows) and `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) are complete. No prototype build, test run, playtest, profiling or legal sign-off exists yet; Gate 4 and Gate 6 are honestly `HOLD`.
 
 ---
 
 ## 1. Executive summary
 
-**Ice Slide Challenge — The Frozen Echo** is a story-driven **2.5D side-scrolling momentum-puzzle adventure** (puzzle primary + adventure/narrative/arcade-skill). In a forgotten Arctic kingdom, a mysterious frozen wave has turned the world into a sheet of magical ice: anything that touches the frozen ground loses its ability to stop moving. **Nivo**, a young snow fox from an isolated mountain village, discovers he can slide at incredible speed and redirect his momentum using special ice formations — but he cannot stop whenever he wants and must use the environment itself to control his momentum. The frozen world **records the movement of everything that has ever crossed it**: ancient ice surfaces replay previous movements as ghostly **echoes** (a previous version of Nivo, an ancient creature, a frozen avalanche), and two echoes can work together to unlock ancient doors. Across **4 chapters** — The Silent Village, The Slippery Forest, The Forgotten Motion, The Last Slide — Nivo rescues his village, uncovers the ancient civilization that controlled the frozen world, and learns that the frozen world is an ancient mechanism built to keep something buried beneath the mountains. In Chapter 4 he faces the dilemma that melting the ice could release the very creature it was created to imprison: *saving a world that might need to remain frozen*.
+**Ice Slide Challenge — The Frozen Echo** is a story-driven **2.5D side-scrolling momentum-puzzle adventure** (puzzle primary + adventure/narrative/arcade-skill). In the forgotten Arctic kingdom of **Hearthmere**, a frozen wave turns the world to magical ice: anything touching the frozen ground cannot stop on its own. **Nivo**, a young snow fox, discovers he can slide at incredible speed and redirect his momentum with curved walls, slopes and friction surfaces — but he cannot brake on open ice and must use the environment to control his momentum. The frozen world **remembers movement**: Memory Slabs record Nivo's own slides and replay them as ghostly echoes, ancient Echo Fountains replay a Frost Elk, an avalanche and a Rimewright Courier; echoes hold pressure plates, trigger runes, form Echo Bridges and open two-echo doors together. Across **4 chapters × 6 stages = 24 stages** — The Silent Village, The Slippery Forest, The Forgotten Motion, The Last Slide — Nivo rescues his village, uncovers the Rimewrights' mechanism, learns that the eternal ice seals the gentle **Cinderhart** beneath the mountains, and makes the Keeper's Choice: **Keep the Seal** or **Break the Seal** (two hopeful epilogues).
 
 - **Core identity:** "In a world where nothing can stop moving, every slide takes you closer to a forgotten truth."
-- **One thing that must be fun:** the "aha" of momentum as a language — planning where a slide will end, then using the ice's echo to do the other half of the job.
-- **Largest design risk:** momentum physics feels imprecise/unreadable, or the echo becomes a gimmick instead of the tool that solves puzzles (RSK-001/002/003).
-- **Largest technical risk:** deterministic sliding simulation (curves, slopes, friction, devices) agreeing with a headless solver, plus synchronised echo record/replay on mobile budgets with reflective ice and particles (RSK-005/006/007).
-- **Smallest prototype:** Unity 2.5D greybox, 2 stages (~6–8 min): P1 "First Slide" (momentum + curve redirect + grip landing), P2 "The Ice Remembers" (self-recorded echo holds a plate while the real Nivo takes another route) → 5-player pass test (`test-notes.md`, Gate 3).
-- **Business model (ASM):** premium one-off; no ads, no IAP, no live ops, no daily loop. **Platforms (ASM):** mobile landscape touch-first (Android/iOS) + desktop secondary.
+- **One thing that must be fun:** the "aha" of momentum as a language — planning where a slide will end, then using the ice's echo to do the other half of the job (`RSK-001`).
+- **Largest design risk:** momentum physics feels imprecise/unreadable, or the echo becomes a gimmick instead of the tool that solves puzzles (`RSK-001..003`).
+- **Largest technical risk:** deterministic fixed-point sliding simulation agreeing with the headless solver, plus synchronised echo record/replay and co-existence with real Nivo under mobile GPU budgets (`RSK-005..007`).
+- **Smallest prototype:** Unity 2.5D greybox, 2 stages (~6–8 min): P1 "First Slide" (launch, slope, curve/grip, rune, exit) and P2 "The Ice Remembers" (self-echo holds a plate while real Nivo takes the other route) → 5-player pass test (`test-notes.md` §5; Gate 4 `HOLD`).
+- **Business model (ASM):** premium one-off; no ads, no IAP, no live ops, no daily loop. **Platforms (ASM):** Android/iOS landscape touch-first + Windows/macOS desktop direct download.
 
 ---
 
@@ -42,14 +42,14 @@
 |---|---|
 | Player fantasy | You are Nivo, a young snow fox who can ride magical ice at incredible speed — the one creature who can turn unstoppable momentum into a language and wake a frozen world's memories to rescue your village. |
 | Player promise | *"In a world where nothing can stop moving, every slide takes you closer to a forgotten truth — plan where you'll end up, and let the ice remember the rest."* |
-| Core action | Read the stage; set devices and echo slabs; aim and launch Nivo (direction + power); redirect momentum through curved ice walls, slopes and friction surfaces; activate echoes; chain switches, barriers, pickups and a precision landing. |
-| Core rule | On frozen ground Nivo cannot stop or brake directly — launch direction and power, slope gravity, surface friction/boost, collision redirects and active echo replays fully determine his path and resting point (deterministic fixed-tick model, ASM-008). Echo slabs replay recorded motion as ghostly echoes that can hold switches and trigger echo-sensitive mechanisms while the real Nivo takes another route (ASM-011). |
-| Core loop | Read → Plan → Launch (direction + power) → Slide (slopes, curves, friction, echoes) → Consequence (switches, barriers, bridges, pickups, landing) → Feedback (chain escalation, echo shimmer, landing payoff) → Next decision (record/replay an echo, re-aim, or next stage). |
-| Win | Stage: required objectives met and Nivo reaches the Exit Crystal / final landing pad. Chapter: all stages + closing beat. Game: Chapter 4 final decision + epilogue. |
-| Fail | None by design (ASM-007): untimed, no-fail; hazards return Nivo to the last grip surface or stage start with a gentle snow-puff reform and no penalty; UNDO/RESET/RESTART always free. |
+| Core action | Read the stage; set devices and arm echoes; aim and launch Nivo; redirect momentum through curves, slopes and friction surfaces; chain switches, barriers, pickups and a precision landing. |
+| Core rule | On frozen ground Nivo cannot stop or brake directly — launch direction/power, slope gravity, surface friction/boost, elastic redirects and active echo replays fully determine his path and resting point (deterministic fixed-point model, ASM-008). Echo slabs replay recorded motion as ghostly echoes that hold switches/plates and trigger memory devices while real Nivo takes another route (ASM-011). |
+| Core loop | Read → Plan (devices, echoes) → Aim & launch → Slide (slopes, curves, friction, echoes) → Consequence (switches, barriers, bridges, shards, landing) → Feedback (chain escalation, echo shimmer, landing rings) → Next decision (arm an echo, re-aim, undo, or next stage). |
+| Win | Stage: required exit seals active and Nivo overlaps the Exit Crystal. Chapter: all stages + closing beat. Game: Chapter 4 final decision + epilogue. |
+| Fail | None by design (ASM-007): untimed, no-fail; hazards return Nivo to the last grip surface in 0.5 s with a snow-puff reform; UNDO/RESTART always free. |
 | Session | 10–20 min = 2–4 stages + one story beat (ASM-006). |
-| Natural stopping point | End of every solved stage (exit landing, echo archived, next-stage preview) and end of every chapter (story beat). |
-| Needs (top 3) | Curiosity (mystery of the frozen wave, ancient mechanism and buried creature), Competence (fair momentum "aha"s), Relatedness/awe (saving the village; speaking to a world that remembers). Not targeted: competition, urgency/FOMO, gambling-style rewards, spending status. |
+| Natural stopping point | End of every solved stage (`SCR-PLAY-04` + memory beat `SCR-PLAY-03`) and chapter/epilogue cards (`SCR-PLAY-07`). |
+| Needs (top 3) | Curiosity (mystery of the frozen wave, mechanism, Cinderhart), Competence (fair momentum "aha"s), Relatedness/awe (saving the village; speaking to a world that remembers). Not targeted: competition, urgency/FOMO, gambling-style rewards, spending status. |
 | Thank You Test | *"The player will be glad tomorrow that they played because each stage gave them a fair 'aha' about momentum and memory, the echoes felt earned like a conversation with the world, and they could stop at a clean point any time with no pressure to spend or hurry."* |
 
 ### 2.2 Classification (axes separate)
@@ -58,14 +58,14 @@
 |---|---|
 | Genre (primary / secondary) | puzzle / adventure, narrative, arcade-skill |
 | Session model | level session grouped into chapter sittings |
-| Content structure | 4 chapters of 6 handcrafted stages each (24) (ASM-005) |
-| Dimension | **2.5D** (hybrid: 3D-rendered stylised characters/props as sprites on layered 2D side-view stage planes; no runtime 3D gameplay meshes; ASM-016) |
+| Content structure | 4 chapters × 6 handcrafted stages (24) (ASM-005) |
+| Dimension | **2.5D** (hybrid: 3D-rendered stylised characters/props as pre-rendered sprites on layered 2D side-view stage planes; no runtime 3D meshes; ASM-016) |
 | Camera | side-scrolling side view, perspective/parallax staging, cinematic transitions |
-| Art style | stylised, atmospheric, crystalline; reflective ice, snow particles, glowing crystals; 2.5D soft-3D look |
+| Art style | stylised, crystalline, storybook-soft; reflective ice, snow, glowing crystals, aurora; 2.5D soft-3D look |
 | Interaction | aim-launch (direction + power), tap/select devices and echo slabs; no direct braking on open ice (ASM-009) |
-| Narrative model | character-led linear cinematic with echo-memory and environmental storytelling; one final binary choice (ASM-012) |
+| Narrative model | character-led linear cinematic with echo-memory/environmental storytelling; one final binary choice (ASM-012) |
 | Complexity | layered (launch → slopes/curves → friction/transformation → moving/collapsing devices → self-echo → ancient echoes → two-echo locks → multi-chain finale) |
-| Platform / input | mobile landscape touch-first (Android/iOS) + desktop Windows/macOS mouse/keyboard (ASM-002; OQ-001) |
+| Platform / input | Android/iOS landscape touch-first + Windows/macOS desktop mouse+keyboard (ASM-002; OQ-001) |
 | Business model | premium one-off; no ads/IAP/live ops (ASM-003; OQ-002) |
 | Production scale / preset | small team, small scale; **Standard** preset (ASM-001, ASM-015; OQ-003, OQ-006) |
 | Audience | 13+ teen/adult puzzle-adventure players; family-safe; reading age 11+ (ASM-004; OQ-008) |
@@ -76,29 +76,22 @@
 
 ### 2.4 Audience and constraints
 
-- **Audience:** 13+ teen and adult puzzle-adventure players; family-safe, reading age 11+ (ASM-004; OQ-008).
-- **Safety:** atmospheric frozen-world tension and a buried creature/avalanche threat without gore or violence; no chat or user-generated content; photosensitivity from ice glints, echo flashes and slow-motion is a P0 safety concern (REQ-018); no purchases in-game under ASM-003.
-- **Accessibility needs:** never colour-only; photosensitivity-safe flash limits; reduced-motion mode; full sound-off play; subtitles and 150% text; touch targets ≥ 48 dp; high contrast; screen-reader labels on menus (exact rules owned by `accessibility-localization.md`, Gate 3).
-- **Team / time:** small team (1 designer, 1 Unity programmer, 1–2 artists, contract composer/SFX); 14–18 weeks to content-complete at Standard scope (ASM-015; OQ-006).
-- **Technical constraints:** Unity (URP 2D/2.5D); deterministic fixed-tick kinematic sliding simulation on a fixed 2D gameplay plane; echo trajectory recording/playback timeline; headless solver validates every stage; mobile memory/GPU budgets; save/resume; data-driven stages (ASM-008; full budgets owned by `technical-plan.md`, Gate 3).
-- **Reuse opportunities:** FACT-PROJECT — `WaterWheelSite` hosts 74 repos after this one was created, including `game-dev-unity-skills`, `unity-publishing-pipeline`, and sibling game repos such as `snowball-rally` and `spring-loaded`. None inspected yet; all are Gate 2 reuse candidates. No local project assets exist beyond this package.
+- **Audience:** 13+; family-safe; reading age 11+ (ASM-004; OQ-008). **Safety:** atmospheric frozen-world tension, avalanche/collapse hazards and a buried creature presented gently; no gore/violence; no chat/UGC; photosensitivity P0 (`REQ-018`); no purchases.
+- **Accessibility needs:** never colour-only; flash limits; reduced motion; sound-off play; captions default on; text 100/150 %; touch targets ≥ 48 dp; keyboard + numeric-aim path; screen-reader labels (`accessibility-localization.md`).
+- **Team / time:** small team (1 designer, 1 Unity programmer, 1–2 artists, contract audio, shared QA/producer, external legal); 14–18 weeks to content-complete (ASM-015; OQ-006).
+- **Technical constraints:** Unity 6000.3 LTS + URP 2D; deterministic Q16.16 fixed-point sliding simulation on a fixed 2D plane; echo timeline record/playback; headless solver; mobile budgets; data-driven `stage-schema/1` stages (ASM-008; `technical-plan.md`).
+- **Reuse opportunities:** 74-repo WaterWheel org inspected at Gate 2: `game-dev-unity-skills` (reference docs), `unity-publishing-pipeline` (build tooling, CONFIGURE later), sibling game repos are design-docs only; no runtime code/art/audio reusable.
 
 ### 2.5 Risks and unknowns
 
-- **The one thing that must be fun:** the "aha" of momentum as a language — planning where a slide will end through slopes, curves and friction, and using the ice's echo (your own recorded slide or an ancient echo) to do the other half of the job.
-- **Largest design risk:** momentum physics feels imprecise or unreadable, or the echo mechanic becomes a gimmick rather than the tool that solves puzzles (RSK-001, RSK-002, RSK-003).
-- **Largest technical risk:** deterministic sliding simulation with curves, slopes, friction zones and devices that agrees with the headless solver, plus synchronised echo recording/playback and co-existence with the real Nivo on mobile budgets with reflective ice and particles (RSK-005, RSK-006, RSK-007).
-
-Key assumptions summary: ASM-001 Preset Standard · ASM-002 mobile landscape + desktop · ASM-003 premium one-off · ASM-004 audience 13+ · ASM-005 4 chapters × 6 stages = 24 stages · ASM-006 session 10–20 min · ASM-007 no-fail untimed stages with safe return · ASM-008 deterministic fixed-tick kinematic sliding model · ASM-009 aim-and-launch control + device manipulation · ASM-010 four surface classes + echo state, never colour-only · ASM-011 self-recorded + authored echoes, two-echo locks · ASM-012 binary final choice with two hopeful epilogues · ASM-013 no voice-over, subtitle-first · ASM-014 English-only launch, strings externalized · ASM-015 small team, 14–18 weeks · ASM-016 3D-rendered characters/props on layered 2.5D stage · ASM-017 optional Echo Shards (3 per stage, 72 total).
+- **The one thing that must be fun:** momentum as a language — planning where a slide ends and using an echo (your own recorded slide or an ancient echo) to do the other half.
+- **Largest design risk:** imprecise/unreadable momentum physics or echo gimmick (`RSK-001..003`).
+- **Largest technical risk:** deterministic simulation + solver parity + synchronised echo playback under mobile GPU budgets (`RSK-005..007`).
+- **Baseline assumptions:** ASM-001 Standard · ASM-002 mobile+desktop · ASM-003 premium one-off · ASM-004 13+ · ASM-005 24 stages · ASM-006 10–20 min session · ASM-007 no-fail safe-return · ASM-008 deterministic fixed-point sliding · ASM-009 aim-and-launch + device taps · ASM-010 four surface classes + echo state, never colour-only · ASM-011 self + ancient echoes, two-echo locks · ASM-012 binary hopeful final choice · ASM-013 no VO · ASM-014 English-only · ASM-015 small team 14–18 weeks · ASM-016 hybrid 3D-on-2D art · ASM-017 3 optional Echo Shards per stage. All 17 are **Open** pending user confirmation/validation; OQs `OQ-001..OQ-013` for defaults, `OQ-014` for prototype results.
 
 ### 2.6 Smallest prototype
 
-- **Scope:** Unity 2.5D greybox vertical slice of **2 stages (~6–8 minutes)** with placeholder art (`TEMP-ASSET`) and one representative moment of the twist:
-  - **Stage P1 "First Slide"** (teach momentum, redirect and grip landing): Nivo launches from a grip ledge down an icy slope; a curved ice wall redirects him through a switch onto a grip pad that stops him; the switch opens the exit gate.
-  - **Stage P2 "The Ice Remembers"** (teach the self-recording echo — tests the fun and the design risk): a pressure plate holds the exit gate open only while pressed, and the plate lies on a branch Nivo cannot both press and leave in one slide. An Echo Slab on the main run records Nivo's slide to a grip pad; activating the slab replays the recorded ghost Nivo, which holds the plate while the real Nivo launches on the alternate route to the exit.
-  - Full minimal flow: stage load, aim/launch preview, deterministic slide, echo record + replay, win feedback, UNDO/RESET/RESTART, pause, stage-complete moment with one echo-memory story beat, quit/return.
-- **Success criteria** (Gate 4; all thresholds `ASM`): ≥ 4 of 5 understand the goal of P1 unaided; ≥ 4 of 5 explain unprompted that the echo replay solved P2 (added twist-comprehension criterion); ≥ 4 of 5 want the next stage; median enjoyment ≥ 4/5; median perceived fairness ≥ 4/5; zero crashes/P0 blockers; input-to-feedback ≤ 100 ms on the minimum target device.
-- **Test method:** moderated think-aloud playtest with 5 target players (13+), observation notes + 5-point enjoyment/fairness scale + free-recall questions about the twist; participant consent, guardian consent for minors, no personal data stored (`test-notes.md`, Gate 3).
+Unity 2.5D greybox of **2 stages (~6–8 min)**: P1 "First Slide" = LVL-01-01 layout (launch → slope → rune → grip pad → exit); P2 "The Ice Remembers" = LVL-02-01 layout (Memory Slab records a slide ending on a pressure plate; arm the slab; ghost holds the plate while real Nivo launches from the pad to the exit ledge). Full minimal flow: load → card → plan/aim/launch → run playback → echo record/arm/replay → undo/restart → pause → Stage Complete → memory beat `STB-010`. **Pass thresholds (ASM):** ≥ 4/5 understand P1 goal unaided; ≥ 4/5 explain unprompted that the echo solved P2 (added twist criterion); ≥ 4/5 want to play more; median enjoyment ≥ 4/5; median fairness ≥ 4/5; zero crashes/P0; input-to-feedback ≤ 100 ms on the minimum device. **Current outcome: `HOLD — awaiting prototype test results`** (`OQ-014`).
 
 ---
 
@@ -109,179 +102,453 @@ Preset Standard · **ACTIVE 18 · NOT APPLICABLE 5 · BLOCKED 0**
 | Module | Status | Reason (short) |
 |---|---|---|
 | Game understanding and profile | ACTIVE | Core Gate 1 profile, hypothesis, classification |
-| Mechanics and interaction | ACTIVE | Core momentum sliding, aim-launch, surfaces, devices, echoes, controls, tutorial, hints, undo |
-| UI and screens | ACTIVE | Screens, tokens, design system, Unity UI plan |
-| Player experience | ACTIVE | Always loaded; needs and rationale |
-| Prototype and validation | ACTIVE | Always loaded; Gate 4 test protocol |
-| Reuse audit | ACTIVE | Always loaded; Gate 2 pending |
-| Technical architecture | ACTIVE | Unity plan, deterministic sliding simulation, echo timeline, solver, save, budgets |
-| Art and asset pipeline | ACTIVE | 2.5D frozen direction, asset contract, register |
-| QA and playtesting | ACTIVE | Test cases, playtest protocol |
-| Accessibility and localization | ACTIVE | Measurable a11y rules; launch languages |
-| Ethics | ACTIVE | Full audit `EQ-01`..`EQ-21` |
-| Game feel and reward | ACTIVE | Colour combo, reward map `DM` |
-| Level and content design | ACTIVE | 24 stages, Standard sample stages, data schema |
-| Narrative and world | ACTIVE | Premise, cast, `STB`, Chapter 4 final decision |
-| Progression and economy | NOT APPLICABLE | No currency/upgrades/shops/resources; linear unlock in `levels.md`; Echo Shards are narrative collectibles |
-| Simulation and systems | NOT APPLICABLE | Sliding physics is deterministic rules in `mechanics.md`; devices are scripted puzzle elements |
-| AI and procedural systems | NOT APPLICABLE | All stages handcrafted; no procedural generation or adaptive opponent |
-| Animation and audio | ACTIVE | Nivo + creatures, slide/echo VFX, SFX, music, haptics |
-| Monetization and live ops | NOT APPLICABLE | Premium one-off (ASM-003/OQ-002): no ads, IAP, events, live ops |
+| Mechanics and interaction | ACTIVE | `mechanics.md`: sliding model, 12 controls, 30 objects, echo rules, 19 mechanics, tutorial, hints |
+| UI and screens | ACTIVE | `screens-and-ui.md`: 19 screens, tokens, components, 40 UI assets, Unity UI plan |
+| Player experience | ACTIVE | Always loaded; needs and Psych Rationale per mechanic |
+| Prototype and validation | ACTIVE | Always loaded; Gate 4 protocol (`test-notes.md` §5) |
+| Reuse audit | ACTIVE | Gate 2 done: `reuse-register.csv` (20 rows) |
+| Technical architecture | ACTIVE | `technical-plan.md`: Unity baseline, 17 systems, save, determinism, budgets |
+| Art and asset pipeline | ACTIVE | `art-assets.md`: 2.5D direction, look system, 150 AST IDs, budgets |
+| QA and playtesting | ACTIVE | `test-notes.md`: 115 test cases, playtest protocol, prototype plan |
+| Accessibility and localization | ACTIVE | `accessibility-localization.md`: measurable rules; English launch |
+| Ethics | ACTIVE | `ethics-audit.md`: full `EQ-01..EQ-21`, 34 rows PASS (design) |
+| Game feel and reward | ACTIVE | `reward-map.md`: colour combo steps 1–6, 26 DM rows |
+| Level and content design | ACTIVE | `levels.md`: 24 stages, 10 full samples, `stage-schema/1`, 11 echo timelines |
+| Narrative and world | ACTIVE | `narrative.md`: Hearthmere, 5 cast, 35 beats, mystery boxes, final choice |
+| Progression and economy | NOT APPLICABLE | No currency/upgrades/shops/resources; linear unlock in `levels.md`; Echo Shards are collectibles, not an economy |
+| Simulation and systems | NOT APPLICABLE | Sliding physics is deterministic rules in `mechanics.md`; devices are scripted puzzle elements, not an autonomous simulation |
+| AI and procedural systems | NOT APPLICABLE | All 24 stages handcrafted; no procedural generation or adaptive opponent |
+| Animation and audio | ACTIVE | `animation-audio.md`: 131 ANM, 59 SFX base/95 files, 14 MUS, 7 HAP |
+| Monetization and live ops | NOT APPLICABLE | Premium one-off (ASM-003): no ads, IAP, events, live ops |
 | Retention | NOT APPLICABLE | Story-driven premium adventure; no daily loop/streaks/notifications |
-| Analytics and privacy | ACTIVE | Minimal consent-gated funnel analytics |
-| Release and legal | ACTIVE | Standard checklist: policy, store, legal, production |
-| Asset prompts | ACTIVE | Mandatory `asset-engine.md` — zero missing prompts at coverage audit |
+| Analytics and privacy | ACTIVE | `analytics-privacy.md`: 25 consent-gated events `ANL-001..025` |
+| Release and legal | ACTIVE | `release-legal.md`: policy, store, legal, production plan, licences |
+| Asset prompts | ACTIVE | `asset-engine.md`: 280 generated outputs + 108 procedural rows; coverage PASS, zero missing |
 
-Multiplayer/network/social: not requested; no module exists; not designed.
-
----
-
-## 4. Registers snapshot (Gate 1)
-
-### 4.1 Assumptions (`ASM-001`..`ASM-017`, all Open)
-
-| ASM ID | Assumption / value | Validation plan | Status |
-|---|---|---|---|
-| ASM-001 | Preset = **Standard** (5–10 sample stages, full active-module package, full ethics audit, core-requirement traceability). | Confirm with user (OQ-003) at Checkpoint 1. | Open |
-| ASM-002 | Platforms = mobile first (iOS 15+, Android 8+, landscape, touch) + secondary desktop (Windows/macOS, mouse + keyboard); min device class = 2 GB RAM Android phone. | Confirm with user (OQ-001) before Checkpoint 2. | Open |
-| ASM-003 | Business model = premium one-off purchase; no ads, no IAP, no live ops. | Confirm with user (OQ-002) before Checkpoint 2; re-run routing if changed. | Open |
-| ASM-004 | Audience = 13+ teen/adult puzzle-adventure players; content family-safe; reading age 11+. | Confirm with user (OQ-008). | Open |
-| ASM-005 | Content scope = 4 chapters × 6 stages = **24 stages**; stage play length 2–6 min (median 3.5 min). | Review in `levels.md`; confirm with user (OQ-006) at Checkpoint 2. | Open |
-| ASM-006 | Session length target = 10–20 min (2–4 stages + one story beat). | Playtest timing in Gate 4; confirm at Checkpoint 2. | Open |
-| ASM-007 | Stages are untimed and no-fail; hazards return Nivo to the last grip surface or stage start with no penalty; UNDO, RESET and STAGE RESTART always free and unlimited. | Confirm with user (OQ-011); playtest fairness score. | Open |
-| ASM-008 | Sliding model = deterministic fixed-tick (60 Hz) kinematic 2D simulation owned by the game (not engine physics): launch direction + power, gravity along slope tangent, per-surface friction/boost multipliers, elastic redirects on curved ice walls, speed cap `v_max`; identical state + input → identical trajectory; headless solver validates every stage. | Validate with prototype + solver tests; record as DEC at Gate 3. | Open |
-| ASM-009 | Control model = aim-and-launch from grip surfaces (direction + power chosen before launch; no direct braking or steering on open ice) + direct manipulation of environment devices and echo slabs (tap/select). | Confirm with user (OQ-004); greybox usability test in prototype. | Open |
-| ASM-010 | Surface and state language = four surface classes (Slick Ice, Slow Snow, Grip/Stop Slab, Boost Crystal) + Echo state, each with unique colour + pattern + icon/name + sound; never colour alone. | Colour-blind simulation + playtest; finalise in `mechanics.md`. | Open |
-| ASM-011 | Echo model = both echo sources: self-echo (Echo Slab records Nivo's most recent slide and replays it as a non-colliding ghost that can hold switches/plates and trigger echo-sensitive mechanisms) and ancient echo (authored fixed recordings: creature, avalanche, ancient courier); two echoes active simultaneously can unlock Echo Doors; max 2 active echoes per stage. | Confirm with user (OQ-010); prototype Stage P2 tests self-echo; reliability tests in Gate 3. | Open |
-| ASM-012 | Chapter 4 final decision = one meaningful binary choice leading to two hopeful epilogue outcomes; neither is a "game over" or lost content. | Confirm with user (OQ-005); narrative review. | Open |
-| ASM-013 | No voice-over at launch: dialogue is on-screen text + non-verbal character/echo voices; all spoken-style content is subtitled. | Confirm with user (OQ-009); audio plan. | Open |
-| ASM-014 | Launch localization = English only; all player-facing strings live in externalised string tables ready for translation. | Confirm with user (OQ-009). | Open |
-| ASM-015 | Team = small (1 designer, 1 Unity programmer, 1–2 artists, contract composer/SFX); 14–18 weeks to content-complete at Standard scope. | Confirm with user (OQ-006); production plan in `release-legal.md`. | Open |
-| ASM-016 | Art approach = 3D-rendered stylised characters/props staged on layered 2.5D side-view planes (hybrid 3D-on-2D) with dynamic lighting, reflective ice shader, glow crystals and particle snow; echo and frozen variants via authored effect + shader/palette treatment. | Confirm with user (OQ-007); technical spike in prototype. | Open |
-| ASM-017 | Optional collectibles = hidden Echo Shards (3 per stage, 72 total) collected during chain slides and recorded in the Echo Archive; optional, never required to finish the story or unlock the next stage. | Confirm with user (OQ-013); review in `levels.md`. | Open |
-
-Full text and rationale: `registers/assumptions.md`.
-
-### 4.2 Open questions (`OQ-001`..`OQ-014`, all Open)
-
-| OQ ID | Question (short) | Needed by | Status |
-|---|---|---|---|
-| OQ-001 | Platform targets, orientation and minimum device class (mobile landscape + desktop assumed). | Checkpoint 1 | Open |
-| OQ-002 | Business model (premium one-off assumed). | Checkpoint 1 | Open |
-| OQ-003 | Confirm the output preset (Standard assumed). | Checkpoint 1 | Open |
-| OQ-004 | Control model (aim-and-launch + device manipulation assumed). | Gate 3 Batch A | Open |
-| OQ-005 | Chapter 4 final decision structure (binary, two hopeful epilogues assumed). | Gate 3 Batch A | Open |
-| OQ-006 | Content size and production constraints (24 stages + 72 shards, small team 14–18 weeks assumed). | Checkpoint 2 | Open |
-| OQ-007 | Art production approach (hybrid 3D-rendered on 2D stage assumed). | Gate 3 Batch B | Open |
-| OQ-008 | Target age band (13+ assumed). | Gate 3 Batch D | Open |
-| OQ-009 | Launch localization and voice-over (English text-only, no VO assumed). | Gate 3 Batch B/D | Open |
-| OQ-010 | Echo sources (both self-recorded and authored assumed). | Gate 3 Batch A | Open |
-| OQ-011 | Hazards and fail states (untimed no-fail safe return assumed). | Gate 3 Batch A | Open |
-| OQ-012 | Existing canon for village, ancient civilization and buried creature, or create fresh supporting cast/beats from the brief. | Gate 3 Batch A | Open |
-| OQ-013 | Optional hidden collectibles (3 Echo Shards per stage, optional only, assumed). | Gate 3 Batch A | Open |
-| OQ-014 | Gate 4 prototype test results (`HOLD — awaiting prototype test results` until tested). | Gate 4 (Checkpoint 3 follow-up) | Open |
-
-Full options and owners: `registers/open-questions.md`.
-
-### 4.3 Decision log (`DEC-001`..`DEC-005`)
-
-| DEC ID | Date | Decision | Conflict resolved |
-|---|---|---|---|
-| DEC-001 | 2026-12-21 | Use the **Standard** preset (default rule; unconfirmed). | None — default applied (OQ-003) |
-| DEC-002 | 2026-12-21 | No existing Ice Slide repo (73 org repos checked) and original cwd `.docs/gameplan/` held the Laser Escape package → asked; user chose **new public repo** `WaterWheelSite/ice-slide-challenge`, cloned to `C:\Work\ice-slide-challenge`; output root `C:\Work\ice-slide-challenge\.docs\gameplan\`. Laser Escape untouched. | Conflicting package in original cwd → resolved by user choice |
-| DEC-003 | 2026-12-21 | Working title **Ice Slide Challenge — The Frozen Echo**; slug **`ice-slide-challenge`**. | None |
-| DEC-004 | 2026-12-21 | Classification recorded as separate axes (puzzle primary + adventure/narrative/arcade-skill; 2.5D; side-scrolling perspective staging; stylised hybrid 3D-on-2D; character-led linear cinematic; layered complexity). | None |
-| DEC-005 | 2026-12-21 | Gate 1 baseline assumptions ASM-001..ASM-017 recorded as `ASM` pending user confirmation (OQ-001..OQ-013). | None |
-
-Full alternatives/evidence/owners: `registers/decision-log.md`.
-
-### 4.4 Risk register (`RSK-001`..`RSK-014`, all Open)
-
-| RSK ID | Risk (short) | Likelihood | Impact |
-|---|---|---|---|
-| RSK-001 | Echo twist becomes a cutscene/gimmick instead of the tool that solves puzzles — key differentiator fails. | Medium | High |
-| RSK-002 | Momentum physics feels imprecise or unreadable → trial-and-error. | Medium | High |
-| RSK-003 | Aiming angle/power with touch controls is fiddly on mobile. | Medium | High |
-| RSK-004 | 24 stages with tuning, echoes, variants and shards exceed small-team capacity. | High | Medium |
-| RSK-005 | Deterministic sliding simulation edge cases cause non-determinism or solver/runtime mismatch. | Medium | High |
-| RSK-006 | Echo recording/playback sync and co-existence with real Nivo produce edge-case bugs. | Medium | High |
-| RSK-007 | Reflective ice shaders, snow particles and glow VFX blow mobile GPU/memory budgets. | Medium | Medium |
-| RSK-008 | Photosensitivity or motion discomfort from glints, echo flashes, slow-motion, camera scroll and parallax. | Medium | High |
-| RSK-009 | Colour-blind players cannot distinguish surface classes or ghost echoes from real Nivo. | High | High |
-| RSK-010 | Reflective 2.5D ice, expressive fox animation and echo/frozen variants exceed art budget. | Medium | High |
-| RSK-011 | Story and mystery fail to land without voice-over; pacing breaks immersion. | Medium | Medium |
-| RSK-012 | Assumed platform/business model (ASM-002/003) is wrong → rework. | Low | Medium |
-| RSK-013 | Stage solvability regressions when physics/surface/echo rules are tuned. | Medium | Medium |
-| RSK-014 | Third-party asset/font/music/AI-asset licence/IP problems; generic title collides with existing titles. | Low | High |
-
-Full early-warning, mitigation and owners: `registers/risk-register.md`.
-
-### 4.5 Policy register (`POL-001`..`POL-010`)
-
-10 platform-policy rows checked 2026-12-21 (HTTP 200): Google Play Developer Program Policies (`POL-001`), Google Play target API level (`POL-002`), Apple App Review Guidelines (`POL-003`), IARC age rating (`POL-004`), Google Play Data safety (`POL-005`), Apple App privacy details (`POL-006`), Google Play store listing assets (`POL-007`), Apple product page assets (`POL-008`), ESRB (`POL-009`), PEGI (`POL-010`). Conservative values assume no ads, no IAP, no personal data, 13+ audience, optional analytics; verify current platform policy. Full rows: `registers/policy-register.md`.
-
-### 4.6 Requirements skeleton (`REQ-001`..`REQ-026`, all Draft)
-
-| REQ ID | Statement (short) | Area | Priority |
-|---|---|---|---|
-| REQ-001 | Nivo auto-slides and cannot brake/stop on open ice; slopes accelerate; slides end only at momentum-cancelling surfaces/stoppers, catch walls or exits. | Mechanics | P0 |
-| REQ-002 | Player sets launch direction and power from grip surfaces; visible aim indicator; launch feedback ≤ 100 ms. | Mechanics / Input | P0 |
-| REQ-003 | Curved ice walls, slopes and redirect surfaces deterministically redirect momentum. | Mechanics | P0 |
-| REQ-004 | Precision landing on grip pads/small platforms; missing into a safe zone returns Nivo without fail. | Mechanics | P0 |
-| REQ-005 | Slow, Boost and Stop friction/transformation surfaces change speed; each class visually/audibly distinct. | Mechanics | P0 |
-| REQ-006 | One continuous slide can chain ≥ 2 switches, ≥ 1 ice barrier and ≥ 1 hidden object. | Mechanics | P0 |
-| REQ-007 | Moving ice blocks, rotating platforms, frozen waterfalls and collapsing bridges behave deterministically per rule table. | Mechanics | P0 |
-| REQ-008 | Self-recorded echo: Echo Slab records Nivo's slide and replays a non-colliding ghost that holds plates/switches; solved P2. | Mechanics / Narrative | P0 |
-| REQ-009 | Ancient echoes replay fixed timelines; reveal hidden paths, time crossings; two echoes active unlock Echo Doors. | Mechanics / Narrative | P0 |
-| REQ-010 | Sliding simulation is deterministic across devices and matches the headless solver. | Mechanics / Technical | P0 |
-| REQ-011 | 4 chapters in order: The Silent Village → The Slippery Forest → The Forgotten Motion → The Last Slide; sequential unlock. | Content | P0 |
-| REQ-012 | Stages untimed and no-fail; hazards safe-return; UNDO/RESET/RESTART free. | Mechanics / UX | P0 |
-| REQ-013 | Each new mechanic taught in a safe stage before mastery/combination. | Content / UX | P0 |
-| REQ-014 | Free in-game progressive, truthful, unlimited hint system. | UX | P1 |
-| REQ-015 | Story delivered through chapter beats and echo-memory vignettes across all 4 chapters; Chapter 4 melting dilemma. | Narrative | P0 |
-| REQ-016 | Chapter 4 final decision: binary, no timer, equally presented hopeful options, locked once confirmed. | Narrative / Ethics | P0 |
-| REQ-017 | Colour never the only carrier of meaning; non-colour codes for surfaces, echoes, switches, exits. | Accessibility | P0 |
-| REQ-018 | Flash limits (≤ 3/s) and reduced-motion alternatives for flashes, slow-motion, camera, parallax, shake. | Accessibility | P0 |
-| REQ-019 | Fully playable with sound off; dialogue on-screen text; every audio cue has a visual equivalent. | Accessibility | P0 |
-| REQ-020 | Progress, settings, echoes and shards persist; atomic save + backup; corrupt save fallback. | Technical | P0 |
-| REQ-021 | Premium build: no ads/IAP/live ops/purchase prompts; no paid randomness or gambling-like mechanics. | Ethics | P0 |
-| REQ-022 | Analytics consent-gated, PII-free; rejecting consent has no gameplay effect. | Privacy | P0 |
-| REQ-023 | Frame-rate, memory, load, build-size and soak budgets met on minimum target device. | Technical | P0 |
-| REQ-024 | Optional Echo Shards collected during slides, stored in Echo Archive, never required for story completion. | Content | P1 |
-| REQ-025 | Echo Archive lets the player revisit and replay discovered echoes and story memories. | Narrative / UX | P1 |
-| REQ-026 | Every stage passes automated solver validation and deterministic replay before release. | Content / QA | P0 |
-
-Full statements, sources, acceptance criteria and verification methods: `registers/requirements.md`.
+Multiplayer/network/social: not requested; no module exists; not designed. Every N/A reason is copied into `deliverable-manifest.md`.
 
 ---
 
-## 5. Deliverables and next steps (owner: `deliverable-manifest.md`)
+## 4. Reuse audit summary (owner: `reuse-register.csv`, 20 rows; Gate 2)
 
-- **Written (Gate 1):** `GAME-DESIGN.md`, `PROGRESS.md`, `profile.md`, `module-activation.md`, `deliverable-manifest.md`, `README.md`, `registers/requirements.md`, `registers/id-registry.md`, `registers/assumptions.md`, `registers/decision-log.md`, `registers/open-questions.md`, `registers/risk-register.md`, `registers/policy-register.md`.
-- **Planned:** `reuse-register.csv` (Gate 2); `mechanics.md`, `reward-map.md`, `ethics-audit.md`, `levels.md`, `narrative.md` (Batch A); `screens-and-ui.md`, `art-assets.md`, `animation-audio.md` (Batch B); `analytics-privacy.md` (Batch C); `technical-plan.md`, `accessibility-localization.md`, `test-notes.md`, `release-legal.md` (Batch D); `asset-engine.md` (final); `registers/traceability.csv` (Gate 5).
-- **N/A — reasons:** `economy.md`, `simulation.md`, `ai-procedural.md`, `monetization.md`, `retention.md` (see §3 and manifest).
+| Candidate | Decision | Rationale |
+|---|---|---|
+| `ORG-PIPE-01` `unity-publishing-pipeline` | CONFIGURE | Build/publish tooling; Python orchestrator + Unity pipeline packages; web/portal-oriented profiles today — adopt at build start and verify/add mobile/desktop profiles |
+| `ORG-SKILLS-01` `game-dev-unity-skills` | REUSE (reference only) | Handbook/standards docs; no runtime code |
+| `ORG-DESIGN-01` sibling game repos (7) | REUSE (reference only) | Design docs only; 0 runtime/asset files |
+| `ORG-GLOWCATCH-01` `glowcatch` | NEW | Single-file catching microgame; 0 reusable systems |
+| `FONT-SRC-01` Fredoka + Nunito Sans | REUSE (source, OFL) | Licence-permitting fonts; verification pending at download |
+| `GAME-CORE-01`, `GAME-INPUT-01`, `GAME-STAGE-01`, `GAME-SLIDE-01`, `GAME-DEVICE-01`, `GAME-ECHO-01`, `GAME-SOLVER-01`, `GAME-SAVE-01`, `GAME-UI-01`, `GAME-AUDIO-01`, `GAME-VFX-01`, `GAME-CAM-01`, `GAME-TUT-01`, `GAME-HINT-01`, `GAME-ANALYTICS-01`, `GAME-CONSENT-01`, `GAME-FLAGS-01` | NEW | No existing implementation in project or org |
+| `ASSETS-01` visual/audio assets | NEW | 0 art/audio assets exist in project or org |
 
-**Next steps after user replies "continue":**
-1. Gate 2 — inspect `WaterWheelSite/game-dev-unity-skills`, `unity-publishing-pipeline` and sibling game repos (`snowball-rally`, `spring-loaded` and other momentum/physics titles); write `reuse-register.csv`.
-2. Gate 3 Batch A — `mechanics.md` (deterministic sliding rule table, echo system, devices, controls, tutorial, hints), `reward-map.md`, `ethics-audit.md`, `levels.md` (24 stages, 5–10 full samples), `narrative.md` (four chapters, cast, beats, final decision).
-3. Gate 3 Batches B–D — presentation, analytics/privacy, technical plan, accessibility/localization, test notes (114-style `TC` coverage, prototype protocol, Gate 4 `HOLD`), release/legal.
-4. Gate 5 — traceability `registers/traceability.csv` (Standard depth: core requirements).
-5. Mandatory `asset-engine.md` with zero missing prompts; rebuild `GAME-DESIGN.md`; Checkpoint 2.
-6. Checkpoint 3 — honest Gate 4 (`HOLD — awaiting prototype test results`) and Gate 6 (`HOLD — verification pending`) assessment, final handoff.
+Gate 2 outcome: all game systems and assets are new; no component is claimed without evidence (org trees inspected 2026-12-21).
 
 ---
 
-## 6. Self-check (Gate 1)
+## 5. Mechanics (owner: `mechanics.md`)
 
-- [x] Output root resolved to `C:\Work\ice-slide-challenge\.docs\gameplan\` and recorded in `PROGRESS.md`; conflicting-package question asked because the original cwd held another game's package; user chose a new public repo (DEC-002).
-- [x] Repository `WaterWheelSite/ice-slide-challenge` created public with default branch `main`; no pre-existing repo for this game was found (73 org repos listed before creation).
-- [x] Game Profile complete enough to make decisions; all classification axes recorded separately (FACT-USER where stated, ASM where assumed).
-- [x] Experience Hypothesis is falsifiable and names player, promise, mechanic and observable outcomes.
-- [x] One thing that must be fun, largest design risk, largest technical risk and smallest prototype are stated.
-- [x] Primary player action, core rule, core loop, win/fail and stopping structure are known.
-- [x] Preset chosen by default rule (Standard, ASM-001) and recorded as an assumption with OQ-003.
-- [x] Module routing has status + reason for every module (18 ACTIVE / 5 N/A / 0 BLOCKED); no module silently omitted.
-- [x] Unknowns and assumptions visible: 17 ASM, 14 OQ, 5 DEC, 14 RSK, 10 POL, 26 REQ (Draft).
-- [x] No rule or number duplicated across owning files beyond the master snapshot; owning files referenced.
-- [x] No fabrication: no build, test, playtest or platform-rule outcome claimed; policy URLs reachability-checked 2026-12-21.
-- [x] Checkpoint 1 reached; awaiting user `"continue"` (or answers to OQ-001..OQ-013).
+### 5.1 Core loop and play layers
+
+Core loop: **Read** stage → **Plan** devices and echoes → **Aim & launch** → **Deterministic run** (Nivo + armed echoes) → **Consequence** (runes latch, plates hold, barriers break, bridges move/fall, doors open) → **Feedback** (chain pitch/colour, ghost shimmer, landing rings) → **Next decision** (arm an echo, re-aim, undo, next stage).
+
+| Layer | Time scale | Goal | Core action | Feedback / reward | Needs served | Psych rationale |
+|---|---|---|---|---|---|---|
+| Micro | 0.1–3 s | Tactile clarity | Aim drag, toggle, arm echo, launch | Reticle/arc ≤ 100 ms, toggle snap, launch kick, pitch-step pops | Competence; calm focus | Direct manipulation + immediate feedback (Heuristic) |
+| Stage / run | 10 s–6 min | Solve the stage | Read, plan, launch, watch, adjust | Chain pops `DM-005..015`, payoff `DM-016` | Competence; curiosity | Flow/sawtooth; insight "aha"; peak-end (Heuristic) |
+| Session | 10–20 min | 2–4 stages + story beat, stop cleanly | Stage loop repeated | Stage Complete, Archive card, chapter milestone `DM-024` | Curiosity; relatedness | Closure + gentle teaser (Limited) |
+| Daily | 1 day | `N/A — no daily loop` (Retention N/A) | — | — | — | No habit loop targeted |
+| Long-term | ~2.5–4 h | Free Hearthmere, uncover mechanism, final choice | Master momentum + echo chains across 4 chapters | Chapter milestones, Archive growth, 2 epilogues | Relatedness; autonomy; completion | Narrative transportation; self-determination (Limited/Heuristic) |
+
+### 5.2 Controls (`CTRL-01..12`)
+
+| ID | Action | Input |
+|---|---|---|
+| `CTRL-01` | Aim & launch | Touch drag anywhere (direction = drag vector, power = length 350–1250 px/s), release; mouse drag; tap Nivo = default launch 700 px/s |
+| `CTRL-02` | Toggle player device (rotator/mover) | Tap device in Plan Mode (debounce 150 ms) |
+| `CTRL-03` | Arm/disarm echo (Memory Slab with recording / Echo Fountain) | Tap object in Plan Mode (debounce 150 ms) |
+| `CTRL-04` | Undo | Undo button / Z / Ctrl+Z (max 30 snapshots; disabled in Run) |
+| `CTRL-05` | Restart stage | Restart button / R (one tap, no confirm) |
+| `CTRL-06` | Hint | Pip button / H (3 tiers, free) |
+| `CTRL-07` | Pause/resume | Pause button / Esc / gamepad Start; Android back in stage |
+| `CTRL-08` | Story advance/skip | Tap / Space / Enter (skip after 0.5 s) |
+| `CTRL-09` | Menus/map/archive navigation | Tap/click; Tab+Enter; Esc back |
+| `CTRL-10` | Settings | Sliders/toggles; arrows on focused slider |
+| `CTRL-11` | Fast-forward run (Slipstream) | Hold/toggle button / F (playback ×2 only; results unchanged) |
+| `CTRL-12` | Keyboard/gamepad/numeric aim alternative | ←/→ angle 5°, ↑/↓ power 5 %, Space launch; gamepad stick + A; numeric sliders in Settings → Controls |
+
+### 5.3 Physics & surface rule table (all values ASM; owned by `mechanics.md` §3.2)
+
+| Rule | Value |
+|---|---|
+| Stage grid | 24 × 11 cells × 96 px (2304×1056 px); Nivo circle r = 26 px |
+| Tick | 60 Hz logic, 2 substeps of 1/120 s; Q16.16 fixed point; integer sqrt; no RNG; deterministic ordering → state hash |
+| Gravity / speed cap | 1800 px/s²; `v_max` 1500 px/s |
+| Launch | 350–1250 px/s; elevation 0°–180° above the supporting surface plane |
+| Slick Ice | friction 0; no bounce on floors (project onto tangent); cannot stop naturally |
+| Slow Snow | decel 1400 px/s²; rests below 30 px/s |
+| Boost Crystal | accel 1600 px/s² along `boost_dir` to `v_max` |
+| Grip Slab | stops at first tick centre enters tile span; becomes last-grip spot |
+| Elastic ice (walls, blocks, curves, barriers < threshold) | restitution 1.0 (speed preserved); curves are quarter-disc r = 96 px at a tile corner |
+| Ice Barrier | breaks on normal impact ≥ 450 px/s; speed × 0.85; persists until restart |
+| Rock / chasm / out-of-bounds / sweep / collapse / timeout | CATCH → 30-tick snow-puff reform at last-grip spot; state kept; no fail screen |
+| Collapsing Bridge | 48-tick countdown from first Nivo contact; ghosts don't trigger; fallen until restart |
+| Rotator / Mover | switch-linked: 48 ticks per 90° / 384 px/s; player toggled: instant logic state + 800 ms visual; carried platforms move grounded Nivo |
+| Run end | grip rest, exit with seals met, catch, or 1440-tick (24 s) timeout |
+
+### 5.4 Objects (`OBJ-001..030`, summary)
+
+`OBJ-001` Nivo · `002` Grip Slab/pad · `003` Slick Ice floor · `004` Slow Snow floor · `005` Boost Crystal floor · `006` Curved Ice Wall · `007` Ice Slope · `008` Ice Block/wall · `009` Rock/Snowbank · `010` Ice Barrier · `011` Rune Switch (latching) · `012` Pressure Plate (held) · `013` Memory Slab (self-echo) · `014` Echo Fountain Frost Elk · `015` Echo Fountain Avalanche · `016` Echo Fountain Courier · `017` Echo Bridge · `018` Echo Door · `019` Moving Ice Block · `020` Rotating Ice Platform · `021` Frozen Waterfall · `022` Collapsing Bridge · `023` Exit Crystal · `024` Echo Shard · `025` Avalanche Sweep Zone · `026` Chasm/out-of-bounds · `027` Last-Grip Marker · `028` Launch Reticle · `029` Ghost Echo · `030` Shelter Alcove. No power-ups, upgrades or consumables exist.
+
+### 5.5 Echo system ("The Ice Remembers") — `DEC-008`
+
+- **Capacity:** ≤ 2 echo sources per stage (Memory Slabs + Echo Fountains combined).
+- **Self-echo:** a run crossing a Memory Slab stores its trajectory (launch tick 0 → run end); latest crossing run overwrites; cleared by RESTART; restored by UNDO. Armed echoes start at launch tick 0. A recording that ended `GRIPPED` keeps the ghost holding its final position; catch/timeout recordings vanish at their end tick.
+- **Ancient echoes (`ECHO-01..11`):** authored timelines (Frost Elk, Avalanche, Courier) started at launch tick 0 or at a linked Rune Switch trigger; optional `hold_at_end`; avalanche fountains drive `OBJ-025` sweep zones.
+- **Ghost interactions (exact):** activates Pressure Plates, Rune Switches, Echo Bridge sensors and Echo Door sockets; ignores terrain/devices/hazards; does not collect shards, break barriers or trigger collapsing bridges.
+- **Two-echo locks:** an Echo Door opens while every linked socket is active; stages author two-socket doors that need two echoes.
+
+### 5.6 State transitions (`SYS-001..012` + `SYS-006r`)
+
+`SYS-001` Boot→Menu · `SYS-002` Menu↔Map/Archive/Settings · `SYS-003` Map→Stage Card · `SYS-004` Card→Plan (init) · `SYS-005` Plan→Run · `SYS-006` Run→Plan (run ended) · `SYS-006r` background/resume exact · `SYS-007` Plan→Plan (toggle/arm/undo) · `SYS-008` Pause↔previous · `SYS-009` Run→Stage Complete · `SYS-010` Complete→Story Beat→Map/next Card · `SYS-011` finale→Final Decision · `SYS-012` Final Decision→Epilogue→Credits→post-game Map.
+
+### 5.7 Mechanic list (`MECH-001..019`)
+
+| Mechanic | Introduced | Psych rationale | UX risk → mitigation |
+|---|---|---|---|
+| `MECH-001` Momentum sliding | LVL-01-01 | Competence; clear cause-effect (Heuristic) | Feels slippery → deterministic model, readable surfaces, aim indicator |
+| `MECH-002` Aim-and-launch | LVL-01-01 | Autonomy; self-determination (Research) | Touch fiddly → large aim zone, 5° steps, keyboard/numeric path |
+| `MECH-003` Slopes & ballistic landing | LVL-01-01 | Competence (Heuristic) | Overshoot → wide pads, Slow Snow buffers |
+| `MECH-004` Curved ice redirect | LVL-01-03 | Insight "aha" (Limited) | Orientation unclear → 4 arc sprites + legend |
+| `MECH-005` Slow Snow | LVL-01-02 | Competence (Heuristic) | Confused with ice → glyph ▲ + crunch + colour |
+| `MECH-006` Boost Crystal | LVL-01-04 | Excitement, mastery (Heuristic) | Loss of control → speed cap + chevrons |
+| `MECH-007` Grip landing & precision | LVL-01-01 | Competence; ownership (Limited) | Miss anxiety → no fail, safe-return |
+| `MECH-008` Chain sliding | LVL-01-01 → 01-06 | Competence; reward prediction error (Research) | Overwhelm → spaced events, distinct pops |
+| `MECH-009` Ice Barrier break | LVL-01-04 | Competence (Heuristic) | Threshold unclear → cracked pattern + hint text |
+| `MECH-010` Rune Switch | LVL-01-01 | Agency (Research) | Missed trigger → 1-cell rect + sound/flash |
+| `MECH-011` Pressure Plate | LVL-02-01 | Insight (Limited) | Edge flicker → expanded overlap rule, holder glyph |
+| `MECH-012` Memory Slab self-echo | LVL-02-01 | Mastery; relatedness (Limited/Heuristic) | Overwrite surprise → recorded ribbon + overwrite ripple |
+| `MECH-013` Ancient Echo Fountains | LVL-03-01 | Curiosity, awe (Limited) | Timelines unreadable → trails, timeline bar, hint text |
+| `MECH-014` Echo Bridge | LVL-03-01 | Insight (Limited) | Mistimed crossing → wide bridge, lattice glow |
+| `MECH-015` Echo Door | LVL-03-03 | Mastery (Limited) | Socket state unclear → door pips |
+| `MECH-016` Moving block & rotating platform | LVL-02-04/05 | Spatial reasoning, agency (Heuristic) | Carry glitches → explicit carry rule + tests |
+| `MECH-017` Frozen Waterfall | LVL-02-03 | Causality (Heuristic) | Which rune? → shared link glyph |
+| `MECH-018` Collapsing Bridge | LVL-03-05 | Tension, mastery (Limited) | Unfair collapse → crack timeline + sound ticks |
+| `MECH-019` Echo Shards & Echo Archive | LVL-01-04 / 01-01 | Curiosity, completion (Limited) | Completionism → optional only, no nagging |
+
+---
+
+## 6. Reward map (owner: `reward-map.md`)
+
+Colour combo (calm base → hottest payoff; G major pentatonic pitch ladder G4→A4→B4→D5→G5→G6; quiet dips before peaks):
+
+| Step | Trigger | Base hex | Glow | Pitch | Duration | Haptic | DM rows |
+|---|---|---|---|---|---|---|---|
+| 1 | First chain event in a run | `#7FDBFF` | `#B8F0FF` | G4 | 140 ms | `HAP-003` light | `DM-005/006/008` |
+| 2 | Second chain event | `#4FD1FF` | `#9BE8FF` | A4 | 160 ms | `HAP-003` med | `DM-007/011` |
+| 3 | Third/fourth event or echo link | `#5FE3FF` + `#FFD166` | `#C7F5FF` | B4 | 180 ms | `HAP-004` | `DM-010/012/015` |
+| 4 | Perfect chain / precision landing + echo link | `#FFE29A` | `#FFF6DC` | D5 | 220 ms | `HAP-004` strong | `DM-014` |
+| 5 | Stage solved payoff (slow-mo 0.35× 600 ms) | `#FFC857` + `#8CEBFF` | `#FFF6DC` | G5 chord | 1400 ms | `HAP-006` | `DM-016/017/026` |
+| 6 | Chapter milestone / finale / epilogue | `#FFC857` + `#FF9BD2` | `#FFFFFF` | G5–G6 | 3200 ms | `HAP-007` | `DM-024/025` |
+
+`DM-001` launch kickoff · `DM-002` aim charge tick · `DM-003` device toggle snap · `DM-004` echo arm shimmer · `DM-005` rune switch activation · `DM-006` pressure plate held · `DM-007` ice barrier shatter · `DM-008` echo shard collect · `DM-009` memory slab capture ripple · `DM-010` echo playback start · `DM-011` echo bridge solidifies · `DM-012` echo door opens · `DM-013` grip landing stop · `DM-014` perfect precision landing · `DM-015` exit crystal open/sealed nudge · `DM-016` stage complete payoff (L4) · `DM-017` memory beat archived (L4) · `DM-018` archive replay (L2) · `DM-019` undo tick (L1) · `DM-020` restart settle (L1) · `DM-021` safe-return comfort (L1–2) · `DM-022` hint tier advance (L2) · `DM-023` auto-assist pulse (L2) · `DM-024` chapter complete milestone (L5) · `DM-025` final decision confirmed / epilogue (L5) · `DM-026` finale resonance (L4). Every row has a reduced-motion alternative and a shape/label backup; no reward is tied to payment or chance.
+
+---
+
+## 7. Ethics audit (owner: `ethics-audit.md`)
+
+- **34 rows `ETH-001..ETH-034`, all PASS at design stage; 0 open FIX**; build verification rows `HOLD` until tests run. Every question `EQ-01..EQ-21` is covered.
+- **Hard rules summary:** no paid randomness (no purchases exist) · no gambling look-alikes · no fake urgency (no timers/offers) · no pay-to-win · free completion with free unlimited hints · warm non-shaming copy and safe-return comfort · no daily system · clean stopping points at Stage Complete and chapter cards · truthful near-miss only ("1 rune left") · no purchase prompts (no purchases) · no ads · tutorial ad-free · no lose screen · no rewarded continue · hints never purchasable · needs served (competence, autonomy, curiosity, relatedness) · no notifications · children protected (13+, no social/UGC/purchases/data sales) · consent real (off by default, reject = accept, withdrawal deletes queue) · accessibility complete by design (sound-off, reduced motion, colour-blind palette + glyphs, 150 % text, keyboard, flash ≤ 3/s) · no guaranteed claims.
+- **Thank You Test:** design answer **yes** — a paid one-off game with 24 stages, a complete hopeful story, two endings, no ads/purchases/pressure, earned "aha"s, clean stopping points. Must be re-checked with real players in Gate 4 (`TC-ETH-003`, `OQ-014`).
+
+---
+
+## 8. Levels and content (owner: `levels.md`)
+
+### 8.1 Structure
+
+4 chapters (`CH-01 The Silent Village`, `CH-02 The Slippery Forest`, `CH-03 The Forgotten Motion`, `CH-04 The Last Slide`) × 6 stages = **24 stages** (`LVL-01-01..LVL-04-06`), 10 specified in full as samples, 14 specified compactly with intended-solution summaries; 11 echo timelines `ECHO-01..11`; `stage-schema/1` JSON with two machine-readable examples (`data/stages/LVL-02-01.json`, `data/stages/LVL-03-04.json`). Types: 3 Tutorial, 10 Standard, 3 Story, 4 Finale, 4 Relief; no Bonus/Daily/Endless. 3 optional Echo Shards per stage (72 total). Stage length 2–6 min (median 3.5, ASM-005).
+
+### 8.2 Difficulty curve (tiers, targets ASM)
+
+| Stage | Title | Tier / Type | New element | First-try target | Avg time |
+|---|---|---|---|---|---|
+| LVL-01-01 | First Frost ★ | Tutorial / Tutorial | Launch, slope, grip, rune, exit | 95 % | 45 s |
+| LVL-01-02 | Powder Path | Easy / Standard | Slow Snow brake | 90 % | 60 s |
+| LVL-01-03 | The Curve of the Lane | Easy / Standard | Curved Ice Wall | 88 % | 75 s |
+| LVL-01-04 | Boost Crystal ★ | Medium / Standard | Boost, Barrier, Echo Shards | 82 % | 100 s |
+| LVL-01-05 | Frozen Lane | Relax / Relief | practice (curve + slow + rune) | 92 % | 80 s |
+| LVL-01-06 | The Village Gate | Hard / Finale | multi-rune chain + narrow landing | 72 % | 180 s |
+| LVL-02-01 | The Ice Remembers ★ | Tutorial / Tutorial | Memory Slab, self-echo, pressure plate | 92 % | 90 s |
+| LVL-02-02 | Two Trails | Easy / Standard | self-echo triggers far rune | 82 % | 120 s |
+| LVL-02-03 | Frozen Brook | Medium / Story | Frozen Waterfall gate | 78 % | 130 s |
+| LVL-02-04 | The Turning Pines ★ | Medium / Standard | Rotating Ice Platform toggle | 78 % | 120 s |
+| LVL-02-05 | Drifting Floe | Relax / Relief | Moving Ice Block ride | 90 % | 100 s |
+| LVL-02-06 | The Watcher in the Ice | Hard / Finale | self-echo + rotator + waterfall | 66 % | 210 s |
+| LVL-03-01 | The First Echo ★ | Tutorial / Tutorial | Echo Fountain (Frost Elk), Echo Bridge | 88 % | 100 s |
+| LVL-03-02 | The Avalanche Pass ★ | Medium / Standard | Avalanche echo timing + shelter | 74 % | 150 s |
+| LVL-03-03 | The Couriers | Medium / Story | Courier echo + 1-socket Echo Door | 72 % | 160 s |
+| LVL-03-04 | Two Voices ★ | Relax / Relief | Two-echo lock (self-echo + Courier) | 85 % | 140 s |
+| LVL-03-05 | The Broken Span ★ | Hard / Standard | Collapsing Bridge + boost | 62 % | 190 s |
+| LVL-03-06 | Hall of Motion | Expert / Finale | two ancient echoes + collapsing bridge | 52 % | 260 s |
+| LVL-04-01 | The Heartroad | Medium / Standard | rotator + mover + self-echo | 68 % | 170 s |
+| LVL-04-02 | The Glass Cathedral ★ | Hard / Story | slab + barrier + two-socket door + swift courier | 56 % | 220 s |
+| LVL-04-03 | The Frozen Wave | Hard / Standard | avalanche + collapse + waterfalls | 54 % | 230 s |
+| LVL-04-04 | The Long Night | Relax / Relief | calm echo-bridge story stage | 82 % | 140 s |
+| LVL-04-05 | What Lies Beneath | Expert / Standard | full combination (double door, collapse, barrier) | 48 % | 260 s |
+| LVL-04-06 | The Last Slide ★ | Expert / Finale | self-echo + avalanche + collapse + barrier + door | 45 % | 300 s |
+
+★ = full sample specified in `levels.md` §4 (10 samples: 01-01, 01-04, 02-01, 02-04, 03-01, 03-02, 03-04, 03-05, 04-02, 04-06).
+
+### 8.3 Data format (`stage-schema/1`)
+
+Fields: `schema_version`, `id`, `chapter`, `title`, `tier`, `type`, `teaching_purpose`, `grid` (≤ 24×11, 96 px, terrain alphabet `. i s g b B r # / \ 1 2 3 4`), `objects[]` (stable `uid`, `kind`/`obj` from `OBJ-001..030`, `cell`, kind-specific params), `goal` (`exit_uid`, `exit_seal_ids[]`), `echo_sources[]` (≤ 2), `echo_capacity: 2`, `echo_timelines[]` (≤ 1440 ticks, `hold_at_end`, zones), `hints[]` (3 tiers), `solution.steps[]`, `shards[]` (3), `story.beat_id`, `music[]`, `accessibility`, `expected_time_sec`, `first_try_success_target`. Validation rules in `levels.md` §3; solver validation `HOLD` (`REQ-026`).
+
+### 8.4 Echo timeline register (`ECHO-01..11`; ASM values, solver-validated at build)
+
+| Echo | Stage | Type | Key timing | Interaction |
+|---|---|---|---|---|
+| `ECHO-01` | LVL-03-01 | Frost Elk | walk ticks 0–330; bridge overlap ticks 60–300 | Echo Bridge solid 4 s window; `hold_at_end` false |
+| `ECHO-02` | LVL-03-02 | Avalanche | zone cols 17–20 active ticks 40–140 | sweep zone catch; false |
+| `ECHO-03` | LVL-03-04 | Courier | glide ticks 0–120 | holds `plate_a` (20,5) from tick 120; true |
+| `ECHO-04` | LVL-04-02 | Courier (swift) | glide ticks 0–54 | holds `plate_b` (17,5) from tick 54; true |
+| `ECHO-05` | LVL-04-06 | Avalanche | zone cols 16–19 active ticks 24–54 | sweep zone catch; false |
+| `ECHO-06` | LVL-03-03 | Courier | glide ticks 0–150 | latches rune_a (tick 40) and rune_b (tick 96); false |
+| `ECHO-07` | LVL-03-06 | Frost Elk | walk ticks 0–240 | holds `plate_a` (14,5) from tick 240; true |
+| `ECHO-08` | LVL-03-06 | Courier | glide ticks 0–180 | latches rune_a (tick 48), rune_b (tick 120); false |
+| `ECHO-09` | LVL-04-03 | Avalanche | zone cols 15–19 active ticks 30–120 | sweep zone catch; false |
+| `ECHO-10` | LVL-04-04 | Frost Elk | walk ticks 30–300 | two Echo Bridges solid ticks 60–170, 170–280; false |
+| `ECHO-11` | LVL-04-05 | Courier | glide ticks 0–120 | holds `plate_b` (17,5) from tick 120; true |
+
+### 8.5 Content pipeline
+
+Authoring tool (`StageAuthoringTool`, `GAME-STAGE-01`) → schema/solver/hint/shard validation (`GAME-SOLVER-01`) → human play check on 2 device classes. Rejection criteria: unsolvable; single-tick windows (< 6 ticks); ambiguous read; > 1440 ticks; hint mismatch; duplicated idea; unreachable shard; > 40 % over expected time. Rate ≈ 2 stages/week/designer once tooled (ASM). Offline premium → bad stage rolled back by app update with full solver re-run. Post-launch content `N/A` (no live ops; optional backlog in `release-legal.md` §2.3).
+
+---
+
+## 9. Narrative and world (owner: `narrative.md`)
+
+- **Premise:** The frozen wave freezes Hearthmere village and traps its inhabitants inside ice formations; Nivo wakes with the Keeper's gift. Ancient Rimewright ruins show the frozen world is a seal over the gentle **Cinderhart**, whose waking would melt the eternal ice; the frozen wave was the seal's last pulse calling a new Keeper. Chapter 4 reveals the truth at the Frozen Heart; Nivo makes the **Keeper's Choice** — **Keep the Seal** or **Break the Seal** — two hopeful epilogues.
+- **Cast (`CHAR-01..05`):** `CHAR-01` **Nivo** (young snow fox; wants to free his village; flaw: launches before looking; change: plans his momentum and listens to the ice) · `CHAR-02` **Pip** (snow bunting companion freed in CH-02; wants to see the sun; flaw: nosy about shiny shards; change: brave scout) · `CHAR-03` **Ysol** (grandmother frozen in ice at Hearthmere; wants Nivo safe; flaw: hid the Keeper stories; change: trusts him with the truth) · `CHAR-04` **Echo-Kael** (last Rimewright Keeper's echo; wants the promise finished; flaw: bound to "the ice must hold"; change: accepts Nivo's choice) · `CHAR-05` **The Cinderhart** (colossal gentle ember-backed giant beneath the Heart; wants to wake; flaw: its waking is thaw; change: renewal, not villainy).
+- **Story arc:** 35 beats `STB-001..STB-035` — 4 chapter openings, 24 stage memory beats, 4 chapter closings, Keeper's question `STB-032`, epilogues `STB-033/034`, credits coda `STB-035`. Each beat ≤ 2 short lines, skippable, keyed (`STR-STB-*`), replayable in the Echo Archive; full text in `narrative.md` §4.
+- **Mystery boxes:** CH-01 why the wave spared the road (answered `STB-024`); CH-02 who walked the forest routes (answered `STB-018/024`); CH-03 what the ice keeps and why the seal fades (answered `STB-025/030/031`); CH-04 should the world stay frozen (answered by the player's choice `STB-033/034`).
+- **Final decision (`SCR-PLAY-06`, `DEC-012`):** A **Keep the Seal** — renew the winter; Hearthmere thaws in a sheltered pocket; Nivo becomes Keeper; world stays safe and still. B **Break the Seal** — the eternal ice becomes the First Spring; the Cinderhart wakes gently beside Nivo. Both equally sized, no timer, no default selection, confirm dialog, "Not yet" defers with nothing lost, choice locked once confirmed; the other epilogue stays available in the Archive after completion.
+- **World change visible:** Chapter Map warms per chapter (windows glow, creatures shimmer awake, murals light, heart blooms); epilogues change the map background.
+
+---
+
+## 10. UI and design system (owner: `screens-and-ui.md`)
+
+### 10.1 Screens (`SCR-*`, 19)
+
+`SCR-BOOT-01` Splash & Loading · `SCR-MENU-01` Main Menu · `SCR-MENU-02` Chapter Map (Stage Select) · `SCR-MENU-03` Echo Archive · `SCR-SYS-01` Pause · `SCR-SYS-02` Settings · `SCR-SYS-03` Privacy & Consent · `SCR-SYS-04` Credits & Licences · `SCR-SYS-05` Confirm Dialog & Toast host · `SCR-SYS-06` How to Play · `SCR-SYS-07` Save Recovery · `SCR-PLAY-01` Pre-Stage Card · `SCR-PLAY-02` Gameplay Stage + HUD · `SCR-PLAY-03` Story Beat Overlay · `SCR-PLAY-04` Stage Complete · `SCR-PLAY-05` Hint Panel · `SCR-PLAY-06` Final Decision · `SCR-PLAY-07` Chapter / Epilogue Card · `SCR-TUT-01` Tutorial Coach Overlay. N/A screens: Shop/Purchase/Restore, Ad offers, Daily Reward/Puzzle, Notification Settings, Rate prompt, Language screen, Parent Gate, Offline/Error popup (offline game), purchase/notification paths.
+
+### 10.2 Design tokens and layout
+
+- **UI tokens:** `--bg-deep #0B1B2E`, `--bg-panel #12304D`, `--surface #1A4266`, `--surface-raised #23557F`, `--border #3E7BA6`, `--text-primary #F2FAFF`, `--text-secondary #B8D4E8`, `--accent-ice #8CE7FF`, `--accent-warm #FFC857`, `--accent-warm-deep #E8A93A`, `--success #7BE3A8`, `--warning #FFD166`, `--error #FF8A8A`, `--disabled #3A4F66`, `--focus #9FE8FF`, `--selected #BFEFFF`, `--pressed-tint #D9A53B`. Contrast targets: normal text ≥ 4.5:1, large/essential UI ≥ 3:1.
+- **2.5D look:** top-left 45° light, bevels 10/8 px buttons + 8/12 px panels, 3–4 layers, soft shadows E1 0/6/12 35 %, E2 0/12/24 45 %, E3 0/16/32 50 % `#050E1A`, 4 px `#0B1B2E` outline, 2–3 stop gradients, 3 % grain, elevation stack E0–E3; pressed buttons travel down by their bevel and spring back.
+- **Typography:** `AST-FONT-001` **Fredoka** (display, SIL OFL 1.1) + `AST-FONT-002` **Nunito Sans** (body, OFL 1.1). Scale at 1920×1080: Title 72/82, Heading 44/54, Body 28/40, Button 30/38, Caption 22/30, Number 34/40. Text 100 %/150 % setting; expansion 35 %; no text baked into images except logo.
+- **Layout:** reference 1920×1080 landscape; 16:9–21:9 mobile, 4:3/16:10 tablets letterboxed, desktop 1280×720–2560×1440 resizable; 8 px spacing scale; touch targets ≥ 96 px (≈48 dp); primary actions in lower third; 7-case layout test matrix at 100/150 % text.
+- **Components (20):** PrimaryButton, SecondaryButton, IconButton, Toggle, Slider, Tab, Card, Popup, Toast, ProgressBar, ShardChip, StageNode, ChapterNode, SealChip, EchoStatusBar, LaunchReticle+PowerArc, FocusRing, DialogueRibbon, Tooltip, ConfirmDialog — every state has `ANM`/`SFX` IDs.
+- **UI asset inventory:** 40 UI IDs `AST-UI-001..040` (frames, buttons with 4 states each, toggle/slider/tabs, focus ring, map nodes, progress, HUD icon atlas 16 icons, surface legend atlas 12 icons, reticle, power arc, dialogue ribbon, chips, pips, mode chip) — full table in `screens-and-ui.md` §9.
+- **Unity UI plan:** scenes Boot/Gameplay/Cinematic; 4 canvases (Boot 0, WorldHud 10, Popup 20, Toast 30), CanvasScaler 1920×1080 match 0.5, SafeAreaRoot, popup stack max 2, sorting layers −30/−20/−10/0/+20, Addressables groups, folder structure.
+
+---
+
+## 11. Art and asset pipeline (owner: `art-assets.md`)
+
+- **Direction:** frost-luminous, storybook-soft, hand-carved, wistful, tactile; 2.5D hybrid — 3D-rendered stylised characters/props as sprites on layered 2D stage planes, no runtime 3D meshes (`ASM-016`). Materials: clear blue ice with caustics, matte powder snow, slate rock with snow caps, amber hearth glass, violet boost crystal, translucent ghost-frost, carved stone with gold seams.
+- **Chapter palettes/motifs:** CH-01 Hearthmere (dusk indigo `#12233F` + amber `#FFC857` + ice `#8CE7FF`; lantern-posts, cottages) · CH-02 Slippery Forest (teal `#0F3340` + mint aurora `#7FFFE0`; glass pines, frozen brook, creatures in ice) · CH-03 Rimewright Halls (slate blue `#1B2A4A` + gold seams `#FFD166` + violet `#B388FF`; spiral runes, arches, echo fountains) · CH-04 Heart of the Frost (plum `#1A1633` + aurora `#8CEBFF`/`#FF9BD2` + ember `#FFB347`; crystal heart, sleeping Cinderhart).
+- **Surface & echo identity kit (never colour-only):** Slick Ice `#BFE9FF` ● · Slow Snow `#E8EEF2` ▲ · Grip `#2E7C99` ■ · Boost `#B388FF` ◆ · Echo `#9FE8FF`/`#B388FF` ◈ · Hazard `#6B7A8C` ✕ · Rune ⬢ · Plate ▣ · Memory Slab ✺ · Echo Fountain arch+antlers/snowball/wing · Echo Bridge ◈ lattice · Echo Door ◈ + two pips · Echo Shard `#FFE29A` ✦ · Exit Crystal ✧; colour-blind-safe alternate hexes listed in `art-assets.md` §4; high-contrast mode adds 3 px white outlines.
+- **Asset register totals (150 IDs):** BRAND 4 · STORE 4 generated (+6 screenshots +1 preview video source-only) · ENV 24 (4 layers × 4 chapters + 4 terrain atlases + 4 deco atlases) · CHAR 10 static sheets/tableaus (+23 generated `ANM-CHAR` sheets) · OBJ 38 · VFX 18 · UI 40 · STORY 10 · FONT 2 (source-only). Global import: sRGB, PPU 100, ASTC 6×6 mobile / BC7 desktop, atlases UI 2048² / Icons 1024² / ENV 1024², naming conventions, placeholder policy `TEMP-ASSET-001..020` (never ship).
+- **Budgets (ASM):** texture memory ≤ 96 MB low-end; total ≤ 148 generated visual files + 23 sheets + 95 SFX + 14 music (see `asset-engine.md`).
+
+---
+
+## 12. Animation, audio and haptics (owner: `animation-audio.md`)
+
+- **Animations `ANM-*` (131):** UI 30 · MAP 6 · OBJ 30 · CHAR 23 (frame-based generated sheets, 512/256/1024 px cells) · VFX 12 (combo steps 1–6) · PLAY 6 · TUT 6 · AMB 16 (4 layers × 4 chapters) · CAM 2. 23 character sheets are generated; 108 animations are procedural engine tween/shader/particle rows in `asset-engine.md` §12. Buttons have idle/focus/press (60 ms, moves by bevel)/release spring (160 ms)/disabled/locked/success/error. Every row has a reduced-motion alternative; ambient loops pause on popup/pause/background/off-screen.
+- **SFX (`SFX-*`, 59 base IDs → 95 variant files):** UI 12 (21 files) · CHAR 19 (30 files: Nivo 11, Pip 3, Ysol, Echo-Kael, Cinderhart 2, Frost Elk, Courier) · OBJ 28 (44 files). Chain pitch ladder G4 392 / A4 440 / B4 494 / D5 587 / E5 659 / G5 784 Hz, resets at run end; 2–4 % pitch variation; quiet dips 150–300 ms before payoffs.
+- **Music (`MUS-001..014`):** `MUS-001` main theme · `002` map theme · `003` CH-01 ambient · `004` CH-02 ambient · `005` CH-03 ambient · `006` CH-04 ambient · `007` stage solve stinger · `008` chapter milestone stinger · `009` final decision/epilogue theme · `010` credits theme · `011` tension layer · `012` reward layer · `013` mystery echo layer · `014` run pulse. Adaptive: base ambient + run pulse (RUN) + mystery layer (echo armed/playing) + tension layer (hazard stages) + reward layer (chain ≥ 2); crossfades per track; quiet dips; pause low-pass −6 dB.
+- **Haptics `HAP-001..007`:** light tap, launch kick, chain light, chain strong, landing/door, stage complete, milestone/epilogue — optional toggle default **off**, never the only feedback.
+- **Mix:** Master 0 dB, Music −6 dB, SFX −3 dB, Character −4 dB, UI −4 dB; −16 LUFS integrated; peaks < −1 dBTP; SFX ≤ −3 dBFS peak; 24-voice limit with priority steal; sound-off substitutes for every cue; captions default On.
+
+---
+
+## 13. Analytics and privacy (owner: `analytics-privacy.md`)
+
+- **25 events `ANL-001..025`, consent-gated (off by default), PII-free, abstract wrapper, queue cap 500, dedupe keys, offline retry:** `ANL-001` app_open · `002` first_open · `003` session_start · `004` session_end · `005` tutorial_step · `006` tutorial_complete · `007` stage_start · `008` stage_complete · `009` stage_quit · `010` hint_used · `011` undo_used · `012` stage_restart · `013` echo_recorded · `014` echo_activated · `015` shard_collected · `016` run_launch · `017` chapter_complete · `018` final_choice_made · `019` epilogue_complete · `020` setting_changed · `021` consent_changed · `022` error_logged · `023` save_failed · `024` archive_viewed · `025` story_skipped. No ad, purchase or notification events exist.
+- **Consent:** `SCR-SYS-03`, never a first-launch wall; decline as easy as accept; rejecting leaves play identical; withdrawal deletes the queue (`ANL-021` only consent event).
+- **KPIs / decision rules (`ASM`):** tutorial completion ≥ 80 %; first stage completion ≥ 85 %; first-try 85–95 % Ch1, 60–78 % mid, 45–55 % expert; stage completion ≥ 70 %; hint rate ≤ 35 %; echo activation ≥ 80 % on echo stages; session 10–20 min; stages/session 2–4; quit ≤ 15 %; story skip ≤ 25 %; crash-free ≥ 99.5 %; save failures ≤ 0.1 %. Warning signs → fix the design, never add pressure/ads.
+- **Technical health:** sanitised `ERR-*` codes only; no stack traces/paths/PII; retention ≤ 90 days or until sent; no experiments at launch; feature flags `GAME-FLAGS-01`.
+
+---
+
+## 14. Technical plan (owner: `technical-plan.md`)
+
+- **Baseline:** Unity **6000.3 LTS** (verify patch), URP 2D Renderer, Linear, IL2CPP (ARM64/x64), Input System 1.14, TextMeshPro, Unity Localization 1.5, Addressables 2.x, Unity Test Framework, Git + LFS. Min OS: Android 8.0 (API 26)+, iOS 15+, Windows 10 x64 / macOS 12+.
+- **Architecture:** `Game.Domain` (pure C#: slide, device, echo, solver) ← `Game.Application` ← `Game.Infrastructure` / `Game.Presentation`; 17 `GAME-*` systems + `ORG-PIPE-01` / `ORG-SKILLS-01`: `GAME-CORE-01` state machine, `GAME-INPUT-01` intents, `GAME-STAGE-01` loader/validator, `GAME-SLIDE-01` fixed-point simulation, `GAME-DEVICE-01` devices, `GAME-ECHO-01` record/replay, `GAME-SOLVER-01` headless solver (editor/CI only), `GAME-SAVE-01`, `GAME-UI-01`, `GAME-AUDIO-01`, `GAME-VFX-01`, `GAME-CAM-01`, `GAME-TUT-01`, `GAME-HINT-01`, `GAME-ANALYTICS-01`, `GAME-CONSENT-01`, `GAME-FLAGS-01`. Error codes `ERR-STAGE-001..003`, `ERR-SAVE-001..002`, `ERR-AUDIO-001`, `ERR-UI-001`, `ERR-ANL-001`.
+- **Save (`save-schema/1`):** progress (stages completed, shard flags, unlocked stage, final choice, epilogue seen), story (beats/cards seen), settings, tutorial flags, consent, assist counters, stats; atomic write (tmp → replace) + backup `.bak`; corrupt main → backup → `SCR-SYS-07`; migration chain; no timed systems (clock manipulation irrelevant); no cloud save; max 128 KB.
+- **Determinism:** Q16.16 fixed point, 60 Hz/2 substeps, integer Newton sqrt, no RNG, deterministic order, per-tick state hash; 10 states × 100 runs on 2 device classes; solver replays every stage's solution with zero-tick tolerance; run timeout 1440 ticks; settled = GRIPPED or 30 ticks `|v| < 30 px/s`.
+- **Budgets (`ASM`):** 60 FPS target / 30 FPS floor; low-end Android draw calls ≤ 80, working memory ≤ 650 MB, textures ≤ 96 MB, audio ≤ 24 MB, Android AAB ≤ 180 MB, iOS ≤ 220 MB, desktop ≤ 250 MB; cold start ≤ 4.0 s low-end; stage load ≤ 1.2 s low-end (target 0.8 s); restart ≤ 0.6 s; GC ≤ 0.5 KB/frame hot path; 30-min soak (no leaks, stable FPS/memory ±5 %, no thermal crash).
+- **Platforms:** Android AAB (minSdk 26), iOS IPA (arm64), desktop x64 (zip/dmg, direct download). **Build/CI:** semantic version + build number; CI runs compile, EditMode, solver over 24 stages, stage/asset validation, PlayMode smoke, build, size/lint (debug strip), artifact upload; `ORG-PIPE-01` adopted later via CONFIGURE. **Debug/cheat menu** (unlock stages, jump, set choice, shards, ×4 run, state hash, dumps) compiled out of release and checked by `TC-BLD-001`.
+- **Multiplayer/network:** `BLOCKED if requested` — not requested; none designed.
+
+---
+
+## 15. Accessibility and localization (owner: `accessibility-localization.md`)
+
+- **Measurable rules:** contrast 4.5:1 / 3:1; colour-blind high-distinction palette + glyph/pattern/label backups for every coded element; sound-off whole game + visual substitutes; reduced motion removes shake/slow-mo/zoom/parallax/ambient/flash/bounce; flash ≤ 3/s, no full-screen white flash; text 100/150 %; screen-reader labels/announcements; full keyboard path incl. numeric aim; touch targets ≥ 96 px (≈48 dp) with 8 px gaps, lower-third primary actions; haptics toggle default off; high-contrast outlines; captions default on; accessible tutorial modes; safe pause/exit.
+- **Settings (`SCR-SYS-02`):** Music/SFX/UI volume, Mute all, Haptics, Reduced motion, High contrast, Colour-blind palette, Captions, Text size, Aim mode (Drag/Numeric), Fast-forward (Hold/Toggle), Show aim numbers, Show tips again, Privacy & Consent, How to Play, Restore defaults, Credits.
+- **Localization:** English only (`en`, ASM-014), all strings keyed (`STR-*`), fonts Latin-ext, expansion 35 %, RTL `N/A — English-only launch`; workflow key extraction → pseudo-localization → translation (future) → in-context QA; missing key → `ERR-UI-001` fallback.
+- **Launch playthrough tests:** sound-off, reduced-motion, keyboard-only, 150 % text, colour-blind simulation, flash analysis (`TC-A11Y-001..015`) — `HOLD` until build.
+
+---
+
+## 16. QA and playtesting (owner: `test-notes.md`)
+
+- **115 test cases (specified, not executed):** UI 14 · INP 6 · GP 24 · DAT 3 · TUT 4 · SAV 6 · PRG 4 · PLT 4 · ERR 2 · ANI 8 · AUD 8 · A11Y 15 · ANL 6 · ETH 3 · PRF 6 · BLD 2. Coverage: every REQ (33) and every entity family mapped (§2 of `test-notes.md`). Simulators `N/A — no economy/ads`.
+- **Device matrix:** low/mid/high/notched Android, iPhone SE-class, modern iPhone, iPad, Windows 10 laptop, macOS 12+; evidence stored in team tracker with build/device/date.
+- **Playtest protocol:** Round 1 prototype (5 players, Gate 4 thresholds incl. twist-comprehension ≥ 4/5) and Round 2 vertical slice (5–8 players); consent, guardian consent for minors, no personal data.
+- **Prototype (Gate 4) scope:** Stages P1 = LVL-01-01 layout, P2 = LVL-02-01 layout; `TEMP-ASSET-001..020` placeholders mapped to final assets; **outcome: `HOLD — awaiting prototype test results`** (`OQ-014`).
+- **Gate 6:** **`HOLD — verification pending`** (Checkpoint 3): 9 verification items listed in `test-notes.md` §6 (prototype round, 115 TCs, solver over 24 stages, accessibility playthroughs, flash/repeatability/soak/profiling, consent/analytics & build lint, Round 2 playtest, licence/trademark/legal sign-off, store assets/metadata). **Regression smoke list:** 15 checks (`test-notes.md` §7).
+
+---
+
+## 17. Release, legal and production (owner: `release-legal.md`)
+
+- **Policy:** `POL-001..010` (Google Play policies, target API, Apple review, IARC age rating, data safety, app privacy, store assets for Play/App Store, ESRB, PEGI) — all URLs reachability-checked 2026-12-21; conservative values; "verify current platform policy".
+- **MVP scope:** 24 stages, 4 chapters, 19 screens, all mechanics/echo timelines/story, 150 AST assets, 23 sheets, 95 SFX, 14 music, 7 haptics; Android/iOS/desktop; English only; premium one-off. **Cut list:** bonus stages, extra languages/VO, cloud save/achievements/leaderboards, daily/events/notifications, photo mode, gamepad glyph set, browser build. **Post-launch backlog:** optional Updates 1–3 ideas only (no live ops).
+- **Milestones (`ASM`):** M0 build-start gate → M1 2-day greybox prototype → M2 prototype playtest (week 1) → M3 vertical slice (weeks 2–5) → M4 content production (weeks 6–13) → M5 beta/Round 2 (weeks 14–15) → M6 soft launch Android pilot (weeks 16–17, CA/AU/NZ) → M7 launch (week 18) → M8 90-day post-launch. Roles: product owner/designer, Unity developer, artist/UI, contract audio, shared QA, producer/business owner, legal/privacy reviewer; budget assumptions labelled `ASM`; sign-off table pending (no sign-offs claimed).
+- **Store:** platform checklists; copy (short ≤ 80 chars, ~140-word long description, feature bullets, keywords, category Puzzle); 6-screenshot plan with truthful captions; 20 s preview storyboard (hook in first 3 s: "Slide. You can't stop."); asset list; no guaranteed retention/revenue/addiction claims.
+- **Soft launch:** 2–4 weeks Android pilot, ≥ 300 installs / ≥ 40 ratings; metrics/gates Proceed/Tune/Fix/Stop (`ASM`); 90-day post-launch plan weeks 1–2 monitor/hotfix, 3–4 tune, 5–8 Update 1 (if approved), 9–12 Update 2 + satisfaction review; offline rollback = store re-release + local flags.
+- **Legal/privacy:** ethics summary (34 rows PASS design; 0 open FIX); age rating 13+, IARC expected ESRB E/E10+, PEGI 7–12 (verify); privacy policy outline; data inventory (local save, random install ID, 25 events, sanitised error codes, consent choice — no personal data, no sale); children's rules (13+, not child-directed; no ads/ATT/UGC); disclosures "No ads. No in-app purchases."; regional laws flagged for legal review (GDPR/UK GDPR, CCPA/CPRA, COPPA, platform data safety); **licence register `LIC-001..014`** (Fredoka OFL, Nunito Sans OFL, original audio, original art, Unity packages, org pipeline/skills, Python PSF); IP clearance: original mechanics/art/names, trademark search pending (`RSK-014`); terms/support/incident process.
+
+---
+
+## 18. Asset engine summary (owner: `asset-engine.md`)
+
+| Metric | Count |
+|---|---|
+| Total generated outputs | **280** |
+| Visual assets `AST-*` generated (BRAND 4, STORE 4, ENV 24, CHAR static 10, OBJ 38, VFX 18, UI 40, STORY 10) | 148 |
+| Frame-based character animation sheets `ANM-CHAR-001..023` | 23 |
+| SFX variant files (`SFX-UI` 21, `SFX-CHAR` 30, `SFX-OBJ` 44) | 95 |
+| Music tracks/layers `MUS-001..014` | 14 |
+| Procedural animation implementation rows (`ANM-*` non-character) | 108 |
+| Source-only (fonts 2, screenshots 6, preview video 1) | 9 |
+| Missing assets / prompt check failures | **0 / 0** |
+
+**Coverage audit: PASS — zero missing prompts** (every required ID appears in exactly one prompt row per output; no grouped rows; no `TEMP-ASSET` remains in the pack).
+
+---
+
+## 19. Registers snapshot
+
+### 19.1 Assumptions (`ASM-001..017`, all Open; owner `registers/assumptions.md`)
+
+| ID | Assumption | Validation plan |
+|---|---|---|
+| ASM-001 | Preset Standard | Confirm OQ-003 |
+| ASM-002 | Mobile landscape (iOS 15+/Android 8+) + desktop secondary; min 2 GB Android | Confirm OQ-001 |
+| ASM-003 | Premium one-off; no ads/IAP/live ops | Confirm OQ-002 |
+| ASM-004 | Audience 13+, family-safe, reading age 11+ | Confirm OQ-008 |
+| ASM-005 | 4 chapters × 6 stages = 24; 2–6 min each | `levels.md`; confirm OQ-006 |
+| ASM-006 | Session 10–20 min | Gate 4/5 timing; confirm at Checkpoint 2 |
+| ASM-007 | Untimed, no-fail, safe-return, free undo/restart | Confirm OQ-011; fairness playtest |
+| ASM-008 | Deterministic Q16.16 fixed-point sliding model | Prototype + solver tests; DEC-006 |
+| ASM-009 | Aim-and-launch + device/echo taps; no direct braking | Confirm OQ-004; greybox usability |
+| ASM-010 | Four surface classes + echo state, colour + pattern + glyph + sound | Colour-blind simulation + playtest |
+| ASM-011 | Both self-echo and ancient echoes; two-echo locks; max 2 sources | Confirm OQ-010; prototype P2; tests |
+| ASM-012 | Binary hopeful final decision | Confirm OQ-005; narrative review |
+| ASM-013 | No voice-over; non-verbal + on-screen text | Confirm OQ-009 |
+| ASM-014 | English-only launch; strings externalised | Confirm OQ-009 |
+| ASM-015 | Small team; 14–18 weeks | Confirm OQ-006 |
+| ASM-016 | Hybrid 3D-rendered sprites on layered 2.5D planes | Confirm OQ-007; prototype spike |
+| ASM-017 | Optional 3 Echo Shards/stage (72 total) | Confirm OQ-013; `levels.md` |
+
+### 19.2 Open questions (`OQ-001..014`, all Open; owner `registers/open-questions.md`)
+
+`OQ-001` platform/orientation/min device · `OQ-002` business model · `OQ-003` preset · `OQ-004` control model · `OQ-005` final decision structure · `OQ-006` content size/team/timeline · `OQ-007` art approach · `OQ-008` age band · `OQ-009` localization/VO · `OQ-010` echo sources · `OQ-011` hazards/fail states · `OQ-012` canon (village/ancients/creature) · `OQ-013` optional collectibles · `OQ-014` Gate 4 prototype results.
+
+### 19.3 Decision log (`DEC-001..018`; owner `registers/decision-log.md`)
+
+`DEC-001` Standard preset default · `DEC-002` new public repo (`WaterWheelSite/ice-slide-challenge`), user choice · `DEC-003` title/slug · `DEC-004` classification axes · `DEC-005` Gate 1 baseline assumptions · `DEC-006` deterministic sliding model numbers · `DEC-007` plan-then-watch runs; echoes start at launch/trigger tick · `DEC-008` echo system rules (capacity 2, recording, ghost interaction set) · `DEC-009` no-fail safe-return, persistence, undo/restart, exact resume · `DEC-010` no score/stars/currency; optional 72 shards; free 3-tier hints; auto-assist · `DEC-011` 24 stages, one new element per stage, 10 full samples, 2 JSON examples · `DEC-012` narrative canon (Hearthmere, Rimewrights, Echo-Kael, Cinderhart, Pip, Ysol, Frost Elk; Keep/Break the Seal) · `DEC-013` 25 consent-gated analytics events · `DEC-014` art direction & budgets (150 AST, 23 sheets, 131 ANM, 59/95 SFX, 14 MUS, 7 HAP) · `DEC-015` fonts Fredoka + Nunito Sans (OFL) · `DEC-016` English-only, no VO · `DEC-017` Gate 2 reuse outcome (all NEW; pipeline CONFIGURE; skills REUSE) · `DEC-018` Gate 4/6 `HOLD` honesty.
+
+### 19.4 Risk register (`RSK-001..014`, all Open with mitigations; owner `registers/risk-register.md`)
+
+`RSK-001` echo becomes gimmick (Med/High) · `RSK-002` physics imprecise/unreadable (Med/High) · `RSK-003` touch aiming fiddly (Med/High) · `RSK-004` 24-stage scope (High/Med) · `RSK-005` determinism/solver edge cases (Med/High) · `RSK-006` echo sync bugs (Med/High) · `RSK-007` mobile GPU/particles budget (Med/Med) · `RSK-008` photosensitivity/motion (Med/High) · `RSK-009` colour-blind surface confusion (High/High) · `RSK-010` art/VFX cost (Med/High) · `RSK-011` story without VO (Med/Med) · `RSK-012` wrong platform/business model (Low/Med) · `RSK-013` solvability regressions (Med/Med) · `RSK-014` licence/IP/title collision (Low/High).
+
+### 19.5 Policy register (`POL-001..010`; owner `registers/policy-register.md`)
+
+`POL-001` Google Play Developer Policies · `POL-002` Google Play target API · `POL-003` Apple App Review Guidelines · `POL-004` IARC age rating · `POL-005` Google Play Data safety · `POL-006` Apple App privacy details · `POL-007` Google Play store listing assets · `POL-008` Apple product page assets · `POL-009` ESRB ratings guide · `POL-010` PEGI age ratings — all checked 2026-12-21 (HTTP 200), next review 2027-03-21 / submission day; verify current platform policy.
+
+### 19.6 Licences (`LIC-001..014`; owner `release-legal.md` §5.5)
+
+`LIC-001` Fredoka (SIL OFL 1.1) · `LIC-002` Nunito Sans (SIL OFL 1.1) · `LIC-003` original music/SFX · `LIC-004` original visual art/animation · `LIC-005` Unity 6000.3 LTS · `LIC-006` URP 2D · `LIC-007` Input System · `LIC-008` TextMeshPro/UGUI · `LIC-009` Unity Localization · `LIC-010` Addressables · `LIC-011` Unity Test Framework/NUnit · `LIC-012` unity-publishing-pipeline (org) · `LIC-013` game-dev-unity-skills (org docs) · `LIC-014` Python 3.11+ stdlib (PSF). Verification dates pending where noted.
+
+### 19.7 Requirements (`REQ-001..033`, all Specified; owner `registers/requirements.md`)
+
+| REQ | Statement (short) | Pri | Tests (first) |
+|---|---|---|---|
+| REQ-001 | Momentum sliding; no direct stop; slopes; `v_max` clamp | P0 | `TC-GP-002` |
+| REQ-002 | Aim-launch direction/power with indicator; feedback ≤ 100 ms | P0 | `TC-INP-001` |
+| REQ-003 | Curved walls/slopes deterministic elastic redirects | P0 | `TC-GP-005` |
+| REQ-004 | Precision grip landing; misses safe-return | P0 | `TC-GP-024` |
+| REQ-005 | Slow/Boost/Stop surfaces with distinct coding | P0 | `TC-GP-004` |
+| REQ-006 | Chain sliding: switches, barrier, shards in one run | P0 | `TC-GP-019` |
+| REQ-007 | Devices deterministic (movers, rotators, waterfalls, bridges, echo devices) | P0 | `TC-GP-015` |
+| REQ-008 | Self-recorded echo record/replay/hold; non-colliding | P0 | `TC-GP-011` |
+| REQ-009 | Ancient echoes, hidden paths, timing, two-echo doors | P0 | `TC-GP-013` |
+| REQ-010 | Determinism across 2 device classes; solver parity | P0 | `TC-GP-001` |
+| REQ-011 | 4 chapters in order; sequential unlock | P0 | `TC-PRG-001` |
+| REQ-012 | Untimed, no-fail, safe-return, free undo/restart | P0 | `TC-GP-021` |
+| REQ-013 | Teaching stage per mechanic; skippable/replayable coach | P0 | `TC-TUT-001` |
+| REQ-014 | Free 3-tier solver-validated hints | P1 | `TC-UI-006` |
+| REQ-015 | 4-chapter story via beats/echoes; mechanism + Cinderhart reveal | P0 | `TC-UI-013` |
+| REQ-016 | Binary untimed helpful final choice, locked, fair | P0 | `TC-PRG-004` |
+| REQ-017 | Never colour-only; contrast; colour-blind palette | P0 | `TC-A11Y-001` |
+| REQ-018 | Flash ≤ 3/s; reduced-motion alternatives | P0 | `TC-A11Y-005` |
+| REQ-019 | Sound-off playable; captions on; visual substitutes | P0 | `TC-A11Y-004` |
+| REQ-020 | Atomic save + backup; corruption recovery; persistence | P0 | `TC-SAV-001` |
+| REQ-021 | Premium build: no ads/IAP/purchase prompts/paid randomness | P0 | `TC-ETH-001` |
+| REQ-022 | Consent-gated PII-free analytics; reject harmless; withdrawal | P0 | `TC-ANL-001` |
+| REQ-023 | Performance budgets on minimum device + 30-min soak | P0 | `TC-PRF-001` |
+| REQ-024 | Optional 3 shards/stage; never gating | P1 | `TC-GP-020` |
+| REQ-025 | Echo Archive revisit/replay | P1 | `TC-UI-012` |
+| REQ-026 | Automated stage/solver/hint validation before release | P0 | `TC-GP-022` |
+| REQ-027 | Echo capacity ≤ 2; ghost interaction set bounded | P0 | `TC-GP-012` |
+| REQ-028 | Device timing/carry rules; player toggles instant | P0 | `TC-GP-015` |
+| REQ-029 | 1440-tick timeout; settled/stuck safe-return | P0 | `TC-GP-008` |
+| REQ-030 | Collapsing bridge 48-tick countdown; ghosts don't trigger | P0 | `TC-GP-017` |
+| REQ-031 | Persistent attempt state; UNDO snapshots ≤ 30; RESTART resets | P0 | `TC-GP-021` |
+| REQ-032 | Coach prompts ≤ 14 words, non-blocking, skip/replay | P1 | `TC-TUT-002` |
+| REQ-033 | Background auto-pause + exact resume (`SYS-006r`) | P0 | `TC-UI-004` |
+
+---
+
+## 20. Traceability summary (owner: `registers/traceability.csv`, 183 rows)
+
+Rows link requirement → design section → system → component → asset/data → test → evidence: 33 requirement rows + 24 stage rows + 19 screen rows + 19 mechanic rows + 11 echo timeline rows + 4 chapter rows + 10 story-beat rows + 12 control rows + 9 animation-family rows + 3 SFX-family rows + 14 music rows + 7 haptic rows + 5 analytics-group rows + 9 asset-family rows + 4 reward-family rows = **183 rows**; status `Specified` (build verification `HOLD`). Sample: `requirement,REQ-010,REQ-010,mechanics.md §4,GAME-SLIDE-01,FixedPointStep,stage-schema/1,TC-GP-001,Specified,mechanics.md §4`. Every story, content, UI, audio, animation, analytics and accessibility ID family resolves (checked by script against `registers/id-registry.md`; 0 unresolved).
+
+---
+
+## 21. Deliverable manifest summary (owner: `deliverable-manifest.md`)
+
+`DEL-001` GAME-DESIGN.md Written · `DEL-002` PROGRESS.md Written · `DEL-003` profile.md Written · `DEL-004` module-activation.md Written · `DEL-005` reuse-register.csv Written (Gate 2, 20 rows) · `DEL-006` mechanics.md Written · `DEL-007` reward-map.md Written · `DEL-008` ethics-audit.md Written · `DEL-009` test-notes.md Written · `DEL-010` screens-and-ui.md Written · `DEL-011` levels.md Written (+ `DEL-027` `data/stages/LVL-02-01.json`, `LVL-03-04.json`) · `DEL-012` narrative.md Written · `DEL-013` economy.md `N/A — no currency/upgrades/shops/resources; linear unlock in levels.md; shards are collectibles` · `DEL-014` simulation.md `N/A — sliding physics is deterministic rules in mechanics.md; devices are scripted` · `DEL-015` ai-procedural.md `N/A — all 24 stages handcrafted` · `DEL-016` art-assets.md Written · `DEL-017` animation-audio.md Written · `DEL-018` monetization.md `N/A — premium one-off (ASM-003)` · `DEL-019` retention.md `N/A — no daily loop/streaks/notifications` · `DEL-020` technical-plan.md Written · `DEL-021` accessibility-localization.md Written · `DEL-022` analytics-privacy.md Written · `DEL-023` release-legal.md Written · `DEL-024` asset-engine.md Written (final deliverable; coverage PASS) · `DEL-025` registers/* Written (requirements 33, id-registry, assumptions 17, decision-log 18, open-questions 14, risk-register 14, policy-register 10, traceability 183) · `DEL-026` README.md Written · `DEL-027` data/stages/*.json Written.
+
+No deliverable is Planned or Blank any more; Gate 4/6 verification items remain `HOLD` (evidence does not exist yet).
+
+---
+
+## 22. Self-check (final, Gate 1–6)
+
+- [x] **Gate 1 — Understand:** profile, classification axes, falsifiable hypothesis, risks, smallest prototype complete; conflicting-package question asked; repo created public (`DEC-002`); module routing complete (18 ACTIVE / 5 N/A / 0 BLOCKED).
+- [x] **Gate 2 — Reuse audit:** org repos actually inspected (trees via GitHub API 2026-12-21); 20 register rows with evidence; every `NEW` has a reuse-failure reason; no component claimed without evidence.
+- [x] **Gate 3 — Design (Batches A–D):** all 18 active modules have files; `mechanics.md` rules/states/objects/edge cases/Psych Rationale; `reward-map.md` 26 rows with timing/level/need/reduced-motion; `ethics-audit.md` 34 rows all PASS design; `levels.md` 24 stages, 10 full samples, schema + 2 JSON; `narrative.md` 5 cast, 35 beats, mystery boxes; `screens-and-ui.md` 19 screens + tokens + 40 UI assets; `art-assets.md` 150 IDs; `animation-audio.md` 131 ANM / 59 SFX base (95 files) / 14 MUS / 7 HAP; `analytics-privacy.md` 25 events; `technical-plan.md` 17 systems + budgets; `accessibility-localization.md` measurable rules; `test-notes.md` 115 TCs + protocol; `release-legal.md` policy/scope/store/legal/licences.
+- [x] **Gate 5 — Production plan and traceability:** milestones, roles, budget, store plan, soft launch, 90-day plan in `release-legal.md`; traceability 183 rows; all ID families resolve.
+- [x] **Mandatory asset engine:** `asset-engine.md` 280 generated outputs + 108 procedural rows + source-only tables; coverage **PASS — zero missing prompts**; zero `TEMP-ASSET` in pack.
+- [x] **No rule duplicated across owning files** (master snapshot references owners); conflicts resolved in Decision Log (`DEC-001..018`).
+- [x] **No fabrication:** no build, test run, playtest, profiling, rating outcome or sign-off is claimed; Gate 4 `HOLD — awaiting prototype test results` (OQ-014); Gate 6 `HOLD — verification pending` (Checkpoint 3).
+- [ ] **Gate 4 — Prototype:** `HOLD — awaiting prototype test results`.
+- [ ] **Gate 6 — Release:** `HOLD — verification pending` — 9 verification items in `test-notes.md` §6.
+- [x] **Checkpoint 2 reached** — awaiting user `"continue"` for Gate 4/6 assessment and final handoff (Checkpoint 3), or answers to OQ-001..OQ-013 to change assumed defaults.

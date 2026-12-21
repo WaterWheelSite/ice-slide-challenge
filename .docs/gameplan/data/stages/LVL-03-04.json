@@ -1,0 +1,73 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-03-04",
+  "chapter": "CH-03",
+  "title": "Two Voices",
+  "tier": "Relax",
+  "type": "Relief",
+  "teaching_purpose": "Two-echo lock: the self-echo holds the near plate while the Courier's echo passes through the closed Echo Door and holds the far plate; the door opens while both plates are active.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "#igiiiiiigiiiiiiiiiiggg#",
+      "########################",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    { "uid": "start", "kind": "start_pad", "obj": "OBJ-002", "cell": [2, 5] },
+    { "uid": "slab_a", "kind": "memory_slab", "obj": "OBJ-013", "cell": [4, 5] },
+    { "uid": "plate_b", "kind": "pressure_plate", "obj": "OBJ-012", "cell": [9, 5] },
+    { "uid": "fountain_courier", "kind": "echo_fountain_courier", "obj": "OBJ-016", "cell": [12, 5], "timeline_id": "ECHO-03", "trigger": "launch", "hold_at_end": true },
+    { "uid": "door_a", "kind": "echo_door", "obj": "OBJ-018", "cell": [19, 4], "cells": [[19, 4], [19, 5]], "sockets": ["plate_a", "plate_b"] },
+    { "uid": "plate_a", "kind": "pressure_plate", "obj": "OBJ-012", "cell": [20, 5] },
+    { "uid": "exit", "kind": "exit_crystal", "obj": "OBJ-023", "cell": [21, 5], "pad_cells": [[21, 6], [22, 6]] },
+    { "uid": "shard_a", "kind": "echo_shard", "obj": "OBJ-024", "cell": [3, 5] },
+    { "uid": "shard_b", "kind": "echo_shard", "obj": "OBJ-024", "cell": [14, 5] },
+    { "uid": "shard_c", "kind": "echo_shard", "obj": "OBJ-024", "cell": [22, 5] }
+  ],
+  "goal": { "exit_uid": "exit", "exit_seal_ids": ["plate_a", "plate_b"] },
+  "echo_sources": ["slab_a", "fountain_courier"],
+  "echo_capacity": 2,
+  "echo_timelines": [
+    {
+      "id": "ECHO-03",
+      "type": "courier",
+      "from": [144, 550],
+      "to": [1968, 550],
+      "tick_start": 0,
+      "tick_end": 120,
+      "hold_at_end": true,
+      "interaction": "overlaps plate_a cell (20,5) from tick 120; passes through closed door_a"
+    }
+  ],
+  "hints": [
+    { "tier": 1, "text": "The door needs both plates held at once." },
+    { "tier": 2, "text": "Record a slide that ends on the near plate; the Courier's echo reaches the far plate behind the door." },
+    { "tier": 3, "text": "Run 1: slide along the floor at 45% power. Arm the slab and the fountain. Run 2: minimum-power launch from the pad; the Courier opens the door at 2.0 s." }
+  ],
+  "solution": {
+    "steps": [
+      { "run": 1, "action": "launch", "from_cell": [2, 6], "elevation_deg": 0, "power_pct": 45, "expected": "crosses slab_a (4,5) and rests on grip pad (9,6) over plate_b (9,5); slab_a records" },
+      { "run": 1, "action": "arm", "target_uid": "slab_a" },
+      { "run": 1, "action": "arm", "target_uid": "fountain_courier" },
+      { "run": 2, "action": "launch", "from_cell": [9, 6], "elevation_deg": 0, "power_pct": 0, "expected": "ghost holds plate_b; ECHO-03 holds plate_a from tick 120; door_a opens at tick 120; Nivo reaches door at about tick 156, passes, touches exit (21,5) while both plates are held" }
+    ]
+  },
+  "shards": ["shard_a", "shard_b", "shard_c"],
+  "story": { "beat_id": "STB-021" },
+  "music": ["MUS-005", "MUS-013"],
+  "accessibility": { "color_only_signals": false, "timing_pressure": false, "reduced_motion_tested": true },
+  "expected_time_sec": 140,
+  "first_try_success_target": 0.85
+}
