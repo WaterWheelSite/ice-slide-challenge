@@ -9,7 +9,7 @@
 | Repository | `https://github.com/WaterWheelSite/ice-slide-challenge` (public, branch `main`) |
 | Output root | `C:\Work\ice-slide-challenge\.docs\gameplan\` |
 | Preset | **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-020) |
-| Package version | 1.0.3 (design baseline signed off 2026-12-21 — DEC-020; M0 build gate started same day: domain harness PASS, see `.docs/build/BUILD-LOG.md`) |
+| Package version | 1.0.4 (design baseline signed off 2026-12-21 — DEC-020; design-and-build-plan-only delivery scope confirmed by the user 2026-12-21 — DEC-025: no game code or build artifacts in the repository) |
 | Date | 2026-12-21 |
 | Mode | Checkpointed — Checkpoints 1–2 passed (user "Continue", 2026-12-21); Checkpoint 3 final handoff delivered 2026-12-21 |
 | Source material | User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER) |
@@ -17,7 +17,7 @@
 | Owning files | Each section file owns its rules; this file is the complete master snapshot rebuilt after every gate/batch. |
 | Status line | **Design baseline signed off 2026-12-21 — user confirmed all assumed defaults (DEC-020). Design package complete; final handoff delivered (Checkpoints 1–3). Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`). Gate 6: `HOLD — verification pending`.** |
 
-**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows), `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) and Checkpoint 3 (Gate 4/6 assessment + final handoff) are complete; the user confirmed all assumed defaults on 2026-12-21 (DEC-020 — design baseline signed off). No prototype build, test run, playtest, profiling, age-rating outcome, legal sign-off or store submission exists yet; Gate 4 is `HOLD — awaiting prototype test results` and Gate 6 is `HOLD — verification pending`. No release readiness is claimed.
+**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows), `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) and Checkpoint 3 (Gate 4/6 assessment + final handoff) are complete; the user confirmed all assumed defaults on 2026-12-21 (DEC-020 — design baseline signed off). No prototype build, test run, playtest, profiling, age-rating outcome, legal sign-off or store submission exists yet; Gate 4 is `HOLD — awaiting prototype test results` and Gate 6 is `HOLD — verification pending`. No release readiness is claimed. **Delivery scope (DEC-025):** the user asked for the complete design and build plan only, not code — the repository holds this package and no game code or build artifacts; the build itself is specified in `technical-plan.md`, `release-legal.md` and `test-notes.md`.
 
 ---
 
@@ -565,7 +565,7 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 | ASM | 17 (`ASM-001`..`ASM-017`) | All **Confirmed** by user 2026-12-21 (DEC-020); validate numbers in prototype/playtest |
 | POL | 10 (`POL-001`..`POL-010`) | Checked 2026-12-21 (HTTP 200); verify current platform policy at build/submission; next review 2027-03-21 |
 | OQ | 14 (`OQ-001`..`OQ-013` default decisions; `OQ-014` prototype result) | `OQ-001..013` **Resolved** (DEC-020); `OQ-014` **Open** |
-| DEC | 20 (`DEC-001`..`DEC-020`) | Recorded |
+| DEC | 25 (`DEC-001`..`DEC-025`) | Recorded; `DEC-021`..`DEC-024` (M0 prototype build-gate rules) remain as history and are superseded for delivery scope by `DEC-025` |
 | RSK | 14 (`RSK-001`..`RSK-014`) | 13 **Open** with mitigations; `RSK-012` **Closed** (DEC-020) |
 | LIC | 14 (`LIC-001`..`LIC-014`) | Verification pending where noted |
 | REQ | 33 (`REQ-001`..`REQ-033`) | Specified; build verification `HOLD` |
@@ -584,18 +584,19 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 | 5 | Verify font licences, run trademark/similarity search, draft privacy notice, prepare IARC age-rating answers, verify Unity licence tier | Producer / legal reviewer | `LIC-001/002` verified; `RSK-014` closed or rename decided; privacy URL and rating ready |
 | 6 | Proceed to vertical slice (M3), content production (M4), beta/Round 2 (M5), soft launch (M6), launch (M7) per `release-legal.md` §2.6 | Team per RACI | Milestone exit criteria met in order |
 
-### 22.5 Build status — M0 build gate (started 2026-12-21)
+### 22.5 Delivery scope — design and build plan only (DEC-025)
 
-Owner log: `.docs/build/BUILD-LOG.md`; decisions `DEC-021` (launch grace, object-cell convention, exit overlap, `I` ice-block char) and `DEC-022` (toolchain). Build artifacts: `unity/IceSlideChallenge/` (Unity 6000.3 LTS + URP 2D scaffold, shared Domain/Application C# core, greybox IMGUI presentation, editor scene builder/validator, EditMode tests, asmdefs), `tools/DomainHarness/` (headless runner), `.github/workflows/unity-ci.yml` (active `domain-harness` job; gated Unity job).
+On 2026-12-21 the user confirmed that the deliverable is **the complete game design and build plan produced by the `/gameplay` skill — not code** (FACT-USER, recorded as `DEC-025`). The repository `main` branch therefore contains only this design package (`.docs/gameplan/`) and the root `README.md`.
 
-| Item | Measured result (2026-12-21, headless harness via in-box .NET Framework C# compiler) |
+| Item | State |
 |---|---|
-| Rule checks (`SelfTests`, 19) | **19/19 PASS** — fixed-point math, direction table, deterministic 60-tick flat-ice repeat, grip stop + sealed exit, Slow Snow rest + safe-return, elastic wall reflection, rune latch + exit win gating, Ice Barrier 620 vs 350 px/s, echo record → arm → ghost holds plate → win, rock catch + safe-return, 1440-tick timeout, undo/restart, avalanche zone timing, frozen waterfall gate, echo bridge solid while echo overlaps, echo door sockets, collapsing bridge countdown, moving block clears lane, boost accel + speed cap (M0 v2) |
-| Stage validation + solver replay | **10/10 PASS — all Standard sample stages** (M0 v3, DEC-023/024): `LVL-01-01` 25°/60 % → Win tick 94; `LVL-01-04` 25°/50 % → Win tick 127 (chain 5, 3 shards); `LVL-02-01` record tick 18 → arm → 60°/100 % → Win tick 67; `LVL-02-04` toggle rotator → 0°/100 % → Win tick 93 (2 runes, 3 shards, chain 5); `LVL-03-01` arm elk → 15°/55 % → Win tick 114; `LVL-03-02` 0°/45 % shelter tick 19 → arm → 0°/0 % → Win tick 257; `LVL-03-04` record tick 49 → arm slab + courier → 0°/0 % → Win tick 192; `LVL-03-05` 20°/35 % record tick 50 → arm → 0°/35 % → Win tick 59; `LVL-04-02` record tick 47 → arm slab + courier → 0°/0 % → Win tick 102 (chain 8); `LVL-04-06` record tick 35 → arm slab + avalanche → 0°/0 % → Win tick 105 (chain 8) |
-| Unity editor layer | **Not verified** — no Unity editor/.NET SDK installed on this machine; Presentation/Editor/Tests scripts, scene builder, packages and project settings are authored for Unity 6000.3 LTS and must be opened/compiled/run there |
-| Gate 4 / Gate 6 | Unchanged: Gate 4 `HOLD — awaiting prototype test results` (`OQ-014`; Round 1 5-player playtest not run); Gate 6 `HOLD — verification pending` |
+| Design and build plan (Gates 1–3, 5; Checkpoint 3 handoff) | Complete in `.docs/gameplan/` — profile, module activation, reuse audit, mechanics, reward map, ethics audit, levels (24 stages), narrative, UI, art, animation/audio, analytics/privacy, Unity technical plan, accessibility/localization, test notes and playtest protocol, release/legal plan with milestones M0–M7 and budget, `asset-engine.md` (280 generated prompts + 108 procedural rows; coverage PASS), registers and 183-row traceability |
+| Prototype code artifacts (earlier `unity/`, `tools/`, CI workflow, build log, runtime sample-stage JSONs) | Removed from `main` per `DEC-025`; retained only in git history for reference. Decisions `DEC-021`..`DEC-024` (rule clarifications from that prototype work: launch grace 18 ticks, object-cell convention, exit overlap tolerance, rotator pivot, device rules) remain in the Decision Log as reference for the implementation team |
+| Game code / Unity build / EditMode tests / device tests | **Not part of this deliverable and not claimed.** The build is planned in `technical-plan.md` (architecture, systems, budgets, build pipeline), `release-legal.md` §2 (MVP scope, RACI, milestones M0–M7, budget) and `test-notes.md` (prototype scope P1/P2, Round 1 playtest protocol) |
+| Gate 4 | `HOLD — awaiting prototype test results` (`OQ-014`; Round 1 5-player playtest not run) |
+| Gate 6 | `HOLD — verification pending` (9 verification items, `test-notes.md` §6.2) |
 
-Next: open the Unity project on a machine with Unity 6000.3 LTS, build the greybox scene, play P1/P2, run EditMode tests, then run the Round 1 playtest (`test-notes.md` §5–§6.1).
+Next step for the build team: start milestone M0 (`release-legal.md` §2.6) — create the Unity 6000.3 LTS + URP 2D project, CI skeleton and stage importer from `technical-plan.md`; build the 2-day greybox prototype P1/P2; run the Round 1 playtest (`test-notes.md` §5) and record the Gate 4 outcome in `OQ-014`.
 
 ## 23. Self-check (final, Gates 1–6)
 
@@ -606,8 +607,8 @@ Next: open the Unity project on a machine with Unity 6000.3 LTS, build the greyb
 - [x] **Gate 5 — Production plan & traceability:** complete — milestones, roles, budget, store plan, soft launch, 90-day plan; `registers/traceability.csv` 183 rows; all ID families resolve.
 - [x] **Gate 6 — Release readiness:** **`HOLD — verification pending`** — 9 verification items listed (`test-notes.md` §6); design-stage ethics PASS, traceability PASS, asset-engine PASS; no release readiness claimed.
 - [x] **Deliverables:** every Deliverable Manifest item is `Written` or `N/A — reason`; no empty placeholders; `asset-engine.md` exists with coverage audit **PASS — zero missing prompts** (280 generated rows + 108 procedural rows + 9 source-only; missing 0; prompt check failures 0).
-- [x] **Registers current:** REQ 33 (Confirmed), ASM 17 confirmed (DEC-020), OQ 14 (13 resolved, OQ-014 open), DEC 20, RSK 14 (13 open, RSK-012 closed), POL 10, LIC 14, ETH 34, TC 115, traceability 183.
+- [x] **Registers current:** REQ 33 (Confirmed), ASM 17 confirmed (DEC-020), OQ 14 (13 resolved, OQ-014 open), DEC 25, RSK 14 (13 open, RSK-012 closed), POL 10, LIC 14, ETH 34, TC 115, traceability 183.
 - [x] **No duplication across owning files** (master snapshot references owners); conflicts recorded in Decision Log.
 - [x] **No fabrication:** no build, test run, playtest, profiling, rating or legal sign-off is claimed; Gate 4/6 outcomes are `HOLD`.
 - [x] **Checkpoint 3 / final handoff delivered 2026-12-21** — no further `"continue"` required unless the user requests changes or answers OQs.
-- [x] **M0 build gate started 2026-12-21 (DEC-021, DEC-022):** Unity 6000.3 LTS project scaffold, shared Domain/Application core, greybox presentation/editor scripts, EditMode tests and CI skeleton authored; headless harness measured **19/19 rule checks PASS** and **10/10 Standard sample stages solved** (LVL-01-01, 01-04, 02-01, 02-04, 03-01, 03-02, 03-04, 03-05, 04-02, 04-06) after M0 v2/v3 added movers/rotators/waterfalls/echo devices and all ten sample stages (DEC-023, DEC-024). Unity editor compile/play-mode verification is pending (no Unity on this machine); Gate 4 and Gate 6 remain `HOLD`. See `.docs/build/BUILD-LOG.md`.
+- [x] **Design-and-build-plan-only scope (DEC-025, 2026-12-21):** the user confirmed the deliverable is the complete design and build plan, not code; prototype code artifacts were removed from `main`, the repository holds `.docs/gameplan/` and `README.md` only, and Gates 4 and 6 remain `HOLD` with no build or test evidence claimed.
