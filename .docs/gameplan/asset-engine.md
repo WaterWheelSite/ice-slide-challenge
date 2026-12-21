@@ -575,3 +575,7 @@ These `ANM-*` IDs are engine-driven (tween / shader / particle systems over the 
 | **Total generated outputs** | **280** | **280** | **0** | 148 + 23 + 95 + 14 = 280 |
 
 **Final coverage result: PASS — zero missing prompts.** No `TEMP-ASSET` placeholder remains in the pack; prototype placeholders `TEMP-ASSET-001..020` map to final assets in `test-notes.md` §5 and must be replaced before beta/release. Every `AST-*`, `ANM-*`, `SFX-*` variant, `MUS-*` and store asset ID resolves in `registers/id-registry.md` and the traceability register.
+
+---
+
+**Final audit (Checkpoint 3, 2026-12-21):** coverage re-run — 280/280 generated output rows present (148 `AST` + 23 `ANM-CHAR` sheets + 95 SFX variants + 14 `MUS`), 108 procedural animation rows present, 9 source-only rows listed (2 fonts, 6 screenshots, 1 preview video); Missing = 0; Prompt check failures = 0. No `TEMP-ASSET` remains in the pack. Result unchanged: **PASS — zero missing prompts.**

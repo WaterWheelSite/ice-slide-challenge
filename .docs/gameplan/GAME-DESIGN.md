@@ -9,15 +9,15 @@
 | Repository | `https://github.com/WaterWheelSite/ice-slide-challenge` (public, branch `main`) |
 | Output root | `C:\Work\ice-slide-challenge\.docs\gameplan\` |
 | Preset | **Standard** (ASM-001 — unconfirmed; OQ-003) |
-| Package version | 1.0.0 (Gate 1 + Gate 2 + Gate 3 + Gate 5 + mandatory `asset-engine.md` complete; Checkpoint 2 awaiting user review) |
+| Package version | 1.0.1 (final handoff: Gates 1–3, Gate 5, mandatory `asset-engine.md`, and Checkpoint 3 Gate 4/6 assessment complete) |
 | Date | 2026-12-21 |
-| Mode | Checkpointed — Checkpoint 1 passed (user "Continue", 2026-12-21); Checkpoint 2 reached this turn; Checkpoint 3 pending |
+| Mode | Checkpointed — Checkpoints 1–2 passed (user "Continue", 2026-12-21); Checkpoint 3 final handoff delivered 2026-12-21 |
 | Source material | User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER) |
 | Evidence labels | `FACT-USER`, `FACT-PROJECT`, `MEASURED`, `ASM`, `PROPOSAL`, `DEC`, `OQ`, `RSK` (+ psychology strength Research / Limited / Heuristic) |
 | Owning files | Each section file owns its rules; this file is the complete master snapshot rebuilt after every gate/batch. |
-| Status line | **Design package complete (Gates 1–3, 5, asset-engine). Gate 4: `HOLD — awaiting prototype test results`. Gate 6: `HOLD — verification pending` (Checkpoint 3).** |
+| Status line | **Design package complete; final handoff delivered (Checkpoints 1–3). Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`). Gate 6: `HOLD — verification pending`.** |
 
-**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows) and `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) are complete. No prototype build, test run, playtest, profiling or legal sign-off exists yet; Gate 4 and Gate 6 are honestly `HOLD`.
+**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows), `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) and Checkpoint 3 (Gate 4/6 assessment + final handoff) are complete. No prototype build, test run, playtest, profiling, age-rating outcome, legal sign-off or store submission exists yet; Gate 4 is `HOLD — awaiting prototype test results` and Gate 6 is `HOLD — verification pending`. No release readiness is claimed.
 
 ---
 
@@ -410,7 +410,7 @@ Authoring tool (`StageAuthoringTool`, `GAME-STAGE-01`) → schema/solver/hint/sh
 - **Device matrix:** low/mid/high/notched Android, iPhone SE-class, modern iPhone, iPad, Windows 10 laptop, macOS 12+; evidence stored in team tracker with build/device/date.
 - **Playtest protocol:** Round 1 prototype (5 players, Gate 4 thresholds incl. twist-comprehension ≥ 4/5) and Round 2 vertical slice (5–8 players); consent, guardian consent for minors, no personal data.
 - **Prototype (Gate 4) scope:** Stages P1 = LVL-01-01 layout, P2 = LVL-02-01 layout; `TEMP-ASSET-001..020` placeholders mapped to final assets; **outcome: `HOLD — awaiting prototype test results`** (`OQ-014`).
-- **Gate 6:** **`HOLD — verification pending`** (Checkpoint 3): 9 verification items listed in `test-notes.md` §6 (prototype round, 115 TCs, solver over 24 stages, accessibility playthroughs, flash/repeatability/soak/profiling, consent/analytics & build lint, Round 2 playtest, licence/trademark/legal sign-off, store assets/metadata). **Regression smoke list:** 15 checks (`test-notes.md` §7).
+- **Gate 6:** **`HOLD — verification pending`** (assessed at Checkpoint 3, 2026-12-21): 9 verification items listed in `test-notes.md` §6 (prototype round, 115 TCs, solver over 24 stages, accessibility playthroughs, flash/repeatability/soak/profiling, consent/analytics & build lint, Round 2 playtest, licence/trademark/legal sign-off, store assets/metadata). **Regression smoke list:** 15 checks (`test-notes.md` §7).
 
 ---
 
@@ -438,7 +438,7 @@ Authoring tool (`StageAuthoringTool`, `GAME-STAGE-01`) → schema/solver/hint/sh
 | Source-only (fonts 2, screenshots 6, preview video 1) | 9 |
 | Missing assets / prompt check failures | **0 / 0** |
 
-**Coverage audit: PASS — zero missing prompts** (every required ID appears in exactly one prompt row per output; no grouped rows; no `TEMP-ASSET` remains in the pack).
+**Coverage audit: PASS — zero missing prompts** (every required ID appears in exactly one prompt row per output; no grouped rows; no `TEMP-ASSET` remains in the pack). Final audit re-run at Checkpoint 3 (2026-12-21): 280/280 generated rows present, 108 procedural rows present, 9 source-only rows listed, Missing = 0, Prompt check failures = 0.
 
 ---
 
@@ -540,15 +540,60 @@ No deliverable is Planned or Blank any more; Gate 4/6 verification items remain 
 
 ---
 
-## 22. Self-check (final, Gate 1–6)
+## 22. Final handoff — Checkpoint 3 (Gate 4 result and Gate 6 release-readiness assessment)
 
-- [x] **Gate 1 — Understand:** profile, classification axes, falsifiable hypothesis, risks, smallest prototype complete; conflicting-package question asked; repo created public (`DEC-002`); module routing complete (18 ACTIVE / 5 N/A / 0 BLOCKED).
-- [x] **Gate 2 — Reuse audit:** org repos actually inspected (trees via GitHub API 2026-12-21); 20 register rows with evidence; every `NEW` has a reuse-failure reason; no component claimed without evidence.
-- [x] **Gate 3 — Design (Batches A–D):** all 18 active modules have files; `mechanics.md` rules/states/objects/edge cases/Psych Rationale; `reward-map.md` 26 rows with timing/level/need/reduced-motion; `ethics-audit.md` 34 rows all PASS design; `levels.md` 24 stages, 10 full samples, schema + 2 JSON; `narrative.md` 5 cast, 35 beats, mystery boxes; `screens-and-ui.md` 19 screens + tokens + 40 UI assets; `art-assets.md` 150 IDs; `animation-audio.md` 131 ANM / 59 SFX base (95 files) / 14 MUS / 7 HAP; `analytics-privacy.md` 25 events; `technical-plan.md` 17 systems + budgets; `accessibility-localization.md` measurable rules; `test-notes.md` 115 TCs + protocol; `release-legal.md` policy/scope/store/legal/licences.
-- [x] **Gate 5 — Production plan and traceability:** milestones, roles, budget, store plan, soft launch, 90-day plan in `release-legal.md`; traceability 183 rows; all ID families resolve.
-- [x] **Mandatory asset engine:** `asset-engine.md` 280 generated outputs + 108 procedural rows + source-only tables; coverage **PASS — zero missing prompts**; zero `TEMP-ASSET` in pack.
-- [x] **No rule duplicated across owning files** (master snapshot references owners); conflicts resolved in Decision Log (`DEC-001..018`).
-- [x] **No fabrication:** no build, test run, playtest, profiling, rating outcome or sign-off is claimed; Gate 4 `HOLD — awaiting prototype test results` (OQ-014); Gate 6 `HOLD — verification pending` (Checkpoint 3).
-- [ ] **Gate 4 — Prototype:** `HOLD — awaiting prototype test results`.
-- [ ] **Gate 6 — Release:** `HOLD — verification pending` — 9 verification items in `test-notes.md` §6.
-- [x] **Checkpoint 2 reached** — awaiting user `"continue"` for Gate 4/6 assessment and final handoff (Checkpoint 3), or answers to OQ-001..OQ-013 to change assumed defaults.
+Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registers/open-questions.md` (`OQ-014`); `registers/decision-log.md` (`DEC-018`, `DEC-019`).
+
+### 22.1 Prototype summary and pass-test status
+
+| Item | Status |
+|---|---|
+| Smallest prototype | Unity 2.5D greybox of Stages P1 ("First Slide" = LVL-01-01 layout) and P2 ("The Ice Remembers" = LVL-02-01 layout), ~6–8 min, `TEMP-ASSET-001..020`, full minimal flow (load → card → aim/launch → run → echo record/arm/replay → undo/restart → pause → Stage Complete → memory beat) |
+| Protocol and thresholds | Round 1 with 5 target players (13+ puzzle/adventure): ≥ 4/5 understand P1 goal unaided; ≥ 4/5 explain unprompted that the echo solved P2; ≥ 4/5 want to play more; median enjoyment ≥ 4/5; median fairness ≥ 4/5; zero crashes/P0; input-to-feedback ≤ 100 ms on the minimum device (`test-notes.md` §4–§5) |
+| Build / test run | Not built; 0 participants; no measurements exist |
+| **Gate 4 outcome** | **`HOLD — awaiting prototype test results`** (`OQ-014`) — no PASS is claimed |
+| To convert | Build P1/P2 on `GAME-SLIDE-01`/`GAME-DEVICE-01`/`GAME-ECHO-01`, run Round 1, record evidence, then set PASS / REVISE / CANCEL |
+
+### 22.2 Release-readiness status
+
+**Gate 6 outcome: `HOLD — verification pending`.** Release readiness is not claimed: no build, test execution, profiling, playtest, age-rating outcome, legal sign-off or store submission exists. The full Gate 6 criteria table is in `test-notes.md` §6.2. Summary: design-stage checks PASS (Ethics Audit 34/34 PASS with 0 open FIX; traceability 183 rows; all deliverables Written or N/A; `asset-engine.md` coverage PASS); build-dependent checks `HOLD` (P0/P1 defect status, save/load, device/aspect matrix, accessibility execution, privacy/age-rating/legal sign-off, analytics execution, performance budgets, store assets); monetization checks `N/A — not included (ASM-003)`.
+
+### 22.3 Open items at handoff
+
+| Register / family | Count | State |
+|---|---|---|
+| ASM | 17 (`ASM-001`..`ASM-017`) | All **Open** — confirm with user or validate in prototype/playtest |
+| POL | 10 (`POL-001`..`POL-010`) | Checked 2026-12-21 (HTTP 200); verify current platform policy at build/submission; next review 2027-03-21 |
+| OQ | 14 (`OQ-001`..`OQ-013` default decisions; `OQ-014` prototype result) | All **Open** |
+| DEC | 19 (`DEC-001`..`DEC-019`) | Recorded |
+| RSK | 14 (`RSK-001`..`RSK-014`) | All **Open** with mitigations planned |
+| LIC | 14 (`LIC-001`..`LIC-014`) | Verification pending where noted |
+| REQ | 33 (`REQ-001`..`REQ-033`) | Specified; build verification `HOLD` |
+| TC | 115 | Specified; 0 executed |
+| ETH | 34 rows | All PASS at design; build verification `HOLD` |
+| TEMP-ASSET | 20 (`TEMP-ASSET-001`..`020`) | Prototype placeholders only; must be 0 in release |
+
+### 22.4 Exact next actions with owners
+
+| # | Action | Owner | Done when |
+|---|---|---|---|
+| 1 | Confirm or change the assumed defaults (`OQ-001`..`OQ-013`), or keep them; record in Decision Log | User | Answers recorded (or build starts on defaults) |
+| 2 | M0 build-start gate: create Unity 6000.3 LTS + URP 2D project, CI skeleton, stage importer; verify `ORG-PIPE-01` profiles for Android/iOS/desktop | Unity developer + producer | M0 exit criteria met (`release-legal.md` §2.6) |
+| 3 | Build the 2-day greybox prototype P1/P2 (`TEMP-ASSET-001..020`) with minimal `GAME-SLIDE-01`, `GAME-DEVICE-01`, `GAME-ECHO-01`, `GAME-INPUT-01`, `GAME-UI-01` | Unity developer + designer | Build runs on low-end Android + desktop; input-to-feedback ≤ 100 ms measured |
+| 4 | Run Round 1 playtest (5 players) and record results; set `OQ-014` and Gate 4 outcome (PASS / REVISE / CANCEL) | Designer / QA | `test-notes.md` §5 and `OQ-014` updated with evidence; failed thresholds get a fix + re-test |
+| 5 | Verify font licences, run trademark/similarity search, draft privacy notice, prepare IARC age-rating answers, verify Unity licence tier | Producer / legal reviewer | `LIC-001/002` verified; `RSK-014` closed or rename decided; privacy URL and rating ready |
+| 6 | Proceed to vertical slice (M3), content production (M4), beta/Round 2 (M5), soft launch (M6), launch (M7) per `release-legal.md` §2.6 | Team per RACI | Milestone exit criteria met in order |
+
+## 23. Self-check (final, Gates 1–6)
+
+- [x] **Gate 1 — Understand:** complete (profile, hypothesis, classification axes, risks, smallest prototype; conflicting-package question asked; public repo created; 18 ACTIVE / 5 N/A / 0 BLOCKED).
+- [x] **Gate 2 — Reuse audit:** complete — org repos inspected 2026-12-21; 20 register rows; every `NEW` has a reuse-failure reason.
+- [x] **Gate 3 — Design:** complete — all 18 active modules delivered; 24 stages (10 full samples), 19 screens, 150 assets (`AST`), 131 animations, 95 SFX files, 14 music, 7 haptics, 26 reward rows, 34 ethics rows PASS, 25 analytics events, 115 test cases, 33 requirements.
+- [x] **Gate 4 — Prototype result:** **`HOLD — awaiting prototype test results`** (`OQ-014`); protocol and pass thresholds defined; no result fabricated.
+- [x] **Gate 5 — Production plan & traceability:** complete — milestones, roles, budget, store plan, soft launch, 90-day plan; `registers/traceability.csv` 183 rows; all ID families resolve.
+- [x] **Gate 6 — Release readiness:** **`HOLD — verification pending`** — 9 verification items listed (`test-notes.md` §6); design-stage ethics PASS, traceability PASS, asset-engine PASS; no release readiness claimed.
+- [x] **Deliverables:** every Deliverable Manifest item is `Written` or `N/A — reason`; no empty placeholders; `asset-engine.md` exists with coverage audit **PASS — zero missing prompts** (280 generated rows + 108 procedural rows + 9 source-only; missing 0; prompt check failures 0).
+- [x] **Registers current:** REQ 33, ASM 17 open, OQ 14 open, DEC 19, RSK 14, POL 10, LIC 14, ETH 34, TC 115, traceability 183.
+- [x] **No duplication across owning files** (master snapshot references owners); conflicts recorded in Decision Log.
+- [x] **No fabrication:** no build, test run, playtest, profiling, rating or legal sign-off is claimed; Gate 4/6 outcomes are `HOLD`.
+- [x] **Checkpoint 3 / final handoff delivered 2026-12-21** — no further `"continue"` required unless the user requests changes or answers OQs.

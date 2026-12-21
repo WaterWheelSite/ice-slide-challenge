@@ -245,15 +245,39 @@ Gate pass thresholds are owned by `references/quality-gates-and-validation.md`. 
 
 - **Gate 4 outcome: `HOLD — awaiting prototype test results`** (`OQ-014`). No prototype build or playtest was produced in this session; no PASS is claimed. The protocol above is ready to run as soon as the build exists.
 
-## 6. Gate 4 / Gate 6 status and release verification items
+## 6. Gate 4 / Gate 6 status and release verification (assessed at Checkpoint 3, 2026-12-21)
 
-| Gate | Status | Evidence state |
+### 6.1 Gate 4 — Prototype result
+
+| Item | Status |
+|---|---|
+| Prototype defined | **Yes** — greybox Stages P1 ("First Slide" = LVL-01-01 layout) and P2 ("The Ice Remembers" = LVL-02-01 layout), `TEMP-ASSET-001..020`, full minimal flow (§5) |
+| Test protocol ready | **Yes** — Round 1: 5 target players, tasks, measures, thresholds (§4–§5) |
+| Prototype build | **Not built** (no Unity project exists yet) |
+| Prototype test run | **Not executed** (0 participants) |
+| Pass-test result | **HOLD — awaiting prototype test results** (`OQ-014`) |
+
+**Gate 4 outcome: `HOLD — awaiting prototype test results`.** No PASS, REVISE or CANCEL is claimed. To convert: build the greybox prototype on `GAME-SLIDE-01` / `GAME-DEVICE-01` / `GAME-ECHO-01`, run Round 1 with 5 target players per the §5 protocol, record build/device/date/results in the test run log, then set `OQ-014` and this table to PASS (all thresholds met), REVISE (design fix + re-test with ≥ 3 new or returning testers) or CANCEL.
+
+### 6.2 Gate 6 — Release-readiness assessment
+
+**Gate 6 outcome: `HOLD — verification pending`.** Design-stage evidence is complete and consistent; no build, test execution, profiling, playtest, age-rating outcome, legal sign-off or store submission exists. Release readiness is **not** claimed.
+
+| Gate 6 criterion (`references/quality-gates-and-validation.md`) | Status | Evidence / what is needed |
 |---|---|---|
-| Gate 4 — Prototype | **HOLD — awaiting prototype test results** | No prototype build, no playtest round, no measurements. `OQ-014` open. |
-| Gate 6 — Release readiness | **HOLD — verification pending (Checkpoint 3)** | Design-stage ethics PASS; all build/test verification items below are unexecuted. Final assessment and handoff occur at Checkpoint 3 after user "continue". |
+| No open P0/P1 defects | `HOLD` | No build exists; 0 defects recorded at design; verify on build (smoke list §7) |
+| Build, save/load and upgrade paths validated | `HOLD` | `TC-SAV-001..006`, `TC-PLT-001..003` unexecuted |
+| Target aspect ratios, input modes and device classes tested | `HOLD` | `TC-UI-009`, `TC-UI-010`, `TC-PLT-001..004` unexecuted |
+| Accessibility and localization requirements met | `HOLD` (design PASS) | `accessibility-localization.md` complete; `TC-A11Y-001..015`, `TC-UI-007..009` unexecuted |
+| Privacy, consent, age rating and platform policies reviewed | `HOLD` (policy rows checked) | `POL-001..010` reachability-checked 2026-12-21; privacy notice, IARC rating and legal sign-off pending (`release-legal.md` §5–§6) |
+| Analytics and monetization tested if included | Analytics `HOLD`; Monetization `N/A — not included (ASM-003)` | `TC-ANL-001..006` unexecuted |
+| Crash, performance and memory budgets met | `HOLD` | `TC-PRF-001..006` unexecuted; budgets in `technical-plan.md` §5 (`ASM`) |
+| Store or portal assets and metadata ready if in scope | `HOLD` | Store plan/copy/asset list in `release-legal.md` §3; screenshots/video captured from the release build (`AST-STORE-005..011`); trademark search pending (`RSK-014`) |
+| Ethics Audit all PASS (or FIX with owner, date, re-audit) | Design **PASS** (34/34 rows, 0 open FIX); build verification `HOLD` | `ethics-audit.md` §1; build rows `ETH-025`, `ETH-026..031`, `ETH-033` need `TC-ETH-001..003`, `TC-A11Y-*`, `TC-ANL-*` |
+| Traceability meets the preset level (Standard: core requirements) | **PASS** | `registers/traceability.csv` 183 rows; all 33 REQ and every ID family resolve |
 
 **Required verification items before release (all currently `HOLD`):**
-1. Build the greybox prototype (P1/P2) and run Round 1 (5 players) — Gate 4 outcome.
+1. Build the greybox prototype (P1/P2) and run Round 1 (5 players) — Gate 4 outcome (`OQ-014`).
 2. Implement the full game; run all 115 test cases (automated + manual) on the device matrix; keep evidence.
 3. Run `GAME-SOLVER-01` over all 24 stages; record results (`REQ-026`, `TC-GP-022`, `TC-DAT-003`).
 4. Run sound-off, reduced-motion, 150 % text, colour-blind and keyboard-only playthroughs (`TC-A11Y-*`).
