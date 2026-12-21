@@ -9,7 +9,7 @@ Unity **6000.3 LTS** + URP 2D project skeleton for the greybox prototype (Stages
 - `IceSlideChallenge/Assets/Scripts/Presentation/` — greybox MonoBehaviours: `GreyboxGameController`, `GreyboxRenderer` (IMGUI placeholder rendering), `GreyboxInput` (legacy Input Manager or Input System).
 - `IceSlideChallenge/Assets/Editor/` — `StageImportMenu` (validate + solver replay), `GreyboxSceneBuilder` (builds `Assets/Scenes/Greybox.unity`).
 - `IceSlideChallenge/Assets/Tests/EditMode/` — NUnit wrapper around `SelfTests` + prototype stage solver.
-- `IceSlideChallenge/Assets/Data/Stages/` — runtime stage JSON (`LVL-01-01.json`, `LVL-01-04.json`, `LVL-02-01.json`, `LVL-03-04.json`; the greybox scene uses LVL-01-01 and LVL-02-01).
+- `IceSlideChallenge/Assets/Data/Stages/` — runtime stage JSON for all 10 Standard sample stages (`LVL-01-01`, `01-04`, `02-01`, `02-04`, `03-01`, `03-02`, `03-04`, `03-05`, `04-02`, `04-06`); the greybox scene uses LVL-01-01 and LVL-02-01.
 - `../tools/DomainHarness/` — headless harness that compiles the same Domain/Application sources with the in-box .NET Framework C# compiler and runs the checks (no Unity required).
 
 ## Headless checks (works on this machine)

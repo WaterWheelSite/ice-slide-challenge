@@ -1,0 +1,67 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-04-06",
+  "chapter": "CH-04",
+  "title": "The Last Slide",
+  "tier": "Expert",
+  "type": "Finale",
+  "teaching_purpose": "Final synthesis: the self-echo holds the door socket while Nivo's minimum-power launch clears the collapsing bridge, crosses the avalanche corridor after the sweep, breaks the barrier and reaches the exit.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "#igiiigbb...iibbiiiiigg#",
+      "###########...##########",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    { "uid": "start", "kind": "start_pad", "obj": "OBJ-002", "cell": [2, 5] },
+    { "uid": "shard_a", "kind": "echo_shard", "obj": "OBJ-024", "cell": [3, 5] },
+    { "uid": "slab_a", "kind": "memory_slab", "obj": "OBJ-013", "cell": [4, 5] },
+    { "uid": "plate_a", "kind": "pressure_plate", "obj": "OBJ-012", "cell": [6, 5] },
+    { "uid": "bridge_col", "kind": "collapsing_bridge", "obj": "OBJ-022", "cell": [9, 6], "cells": [[9, 6], [10, 6], [11, 6]], "hold_ticks": 48 },
+    { "uid": "shard_b", "kind": "echo_shard", "obj": "OBJ-024", "cell": [12, 5] },
+    { "uid": "fountain_ava", "kind": "fountain_ava", "obj": "OBJ-015", "cell": [13, 5], "timeline_id": "ECHO-05", "trigger": "launch" },
+    { "uid": "bar_a", "kind": "ice_barrier", "obj": "OBJ-010", "cell": [18, 5] },
+    { "uid": "rune_a", "kind": "rune_switch", "obj": "OBJ-011", "cell": [19, 5] },
+    { "uid": "door_a", "kind": "echo_door", "obj": "OBJ-018", "cell": [20, 4], "cells": [[20, 4], [20, 5]], "sockets": ["plate_a"] },
+    { "uid": "exit", "kind": "exit_crystal", "obj": "OBJ-023", "cell": [21, 5], "pad_cells": [[21, 6], [22, 6]] },
+    { "uid": "shard_c", "kind": "echo_shard", "obj": "OBJ-024", "cell": [22, 5] }
+  ],
+  "goal": { "exit_uid": "exit", "exit_seal_ids": ["rune_a", "plate_a"] },
+  "echo_sources": ["slab_a", "fountain_ava"],
+  "echo_capacity": 2,
+  "echo_timelines": [
+    { "id": "ECHO-05", "type": "avalanche", "from": [1344, 550], "to": [2112, 550], "tick_start": 0, "tick_end": 90, "hold_at_end": false,
+      "zones": [ { "min_col": 16, "max_col": 19, "min_row": 4, "max_row": 5, "active_ticks": [24, 54] } ] }
+  ],
+  "hints": [
+    { "tier": 1, "text": "The door needs the plate; the pass is swept for its first 0.9 s; the bridge falls 0.8 s after you touch it." },
+    { "tier": 2, "text": "Record a short slide to the near plate, then take the minimum-power launch with both echoes armed." },
+    { "tier": 3, "text": "Run 1: launch at 0 degrees, 25% power. Arm the slab and the fountain. Run 2: launch from the pad at 0 degrees, 0% power." }
+  ],
+  "solution": {
+    "steps": [
+      { "run": 1, "action": "launch", "from_cell": [2, 6], "elevation_deg": 0, "power_pct": 25, "expected": "crosses slab_a and rests on grip pad (6,6) over plate_a; slab_a records" },
+      { "run": 1, "action": "arm", "target_uid": "slab_a" },
+      { "run": 1, "action": "arm", "target_uid": "fountain_ava" },
+      { "run": 2, "action": "launch", "from_cell": [6, 6], "elevation_deg": 0, "power_pct": 0, "expected": "crosses the collapsing bridge before it falls, crosses the sweep corridor after tick 54, breaks the barrier through the open door, hits rune_a and wins on pad (21-22,6)" }
+    ]
+  },
+  "shards": ["shard_a", "shard_b", "shard_c"],
+  "story": { "beat_id": "STB-031" },
+  "music": ["MUS-006", "MUS-011", "MUS-013", "MUS-014"],
+  "accessibility": { "color_only_signals": false, "timing_pressure": false, "reduced_motion_tested": true },
+  "expected_time_sec": 300,
+  "first_try_success_target": 0.45
+}

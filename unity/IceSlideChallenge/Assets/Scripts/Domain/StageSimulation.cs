@@ -1203,8 +1203,10 @@ namespace IceSlide.Domain
         private void RotatorSegment(int i, Fix pct, out Vec2 a, out Vec2 b)
         {
             StageObject o = def.Objects[i];
+            // Pivot = bottom-centre of the anchor cell, offset by half the beam thickness: a level beam (0 deg) is then
+            // flush with floor tiles in the row below the anchor cell (top = (Y+1)*96), forming a level drawbridge.
             Fix px = Fix.FromInt(o.X * SimConstants.Tile + SimConstants.Tile / 2);
-            Fix py = Fix.FromInt(o.Y * SimConstants.Tile + SimConstants.Tile / 2);
+            Fix py = Fix.FromInt((o.Y + 1) * SimConstants.Tile + o.BeamThick / 2);
             Fix half = Fix.FromInt(o.BeamLen / 2);
             Fix dxa, dya, dxb, dyb;
             DirDeg(o.AngleADeg, out dxa, out dya);
@@ -1222,9 +1224,10 @@ namespace IceSlide.Domain
             Vec2 a, b;
             RotatorSegment(i, pct, out a, out b);
             Vec2 ab = b - a;
-            Fix lenSq = Vec2.Dot(ab, ab);
-            if (lenSq.Raw <= 0) return;
-            Fix tt = Vec2.Dot(nivoPos - a, ab) / lenSq;
+            long lenSqL = Vec2.DotLong(ab, ab); // Q16.16 px^2 in long: a 288 px beam exceeds the int Q16.16 range
+            if (lenSqL <= 0) return;
+            long dotL = Vec2.DotLong(nivoPos - a, ab);
+            Fix tt = Fix.FromRaw((int)((dotL << Fix.Shift) / lenSqL));
             if (tt < Fix.Zero) tt = Fix.Zero; else if (tt > Fix.One) tt = Fix.One;
             Vec2 q = new Vec2(a.X + ab.X * tt, a.Y + ab.Y * tt);
             Fix dx = nivoPos.X - q.X; Fix dy = nivoPos.Y - q.Y;

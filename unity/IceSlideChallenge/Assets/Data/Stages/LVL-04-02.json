@@ -1,0 +1,66 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-04-02",
+  "chapter": "CH-04",
+  "title": "The Glass Cathedral",
+  "tier": "Hard",
+  "type": "Story",
+  "teaching_purpose": "Combine a recorded self-echo, a swift Courier echo through the closed Echo Door, an Ice Barrier break and a two-socket door open in one continuous run.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "#igiiiiigbbiiiiiiiiiggi#",
+      "########################",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    { "uid": "start", "kind": "start_pad", "obj": "OBJ-002", "cell": [2, 5] },
+    { "uid": "slab_a", "kind": "memory_slab", "obj": "OBJ-013", "cell": [4, 5] },
+    { "uid": "shard_a", "kind": "echo_shard", "obj": "OBJ-024", "cell": [6, 5] },
+    { "uid": "plate_a", "kind": "pressure_plate", "obj": "OBJ-012", "cell": [8, 5] },
+    { "uid": "bar_a", "kind": "ice_barrier", "obj": "OBJ-010", "cell": [11, 5] },
+    { "uid": "shard_b", "kind": "echo_shard", "obj": "OBJ-024", "cell": [12, 5] },
+    { "uid": "fountain_courier", "kind": "echo_fountain_courier", "obj": "OBJ-016", "cell": [13, 5], "timeline_id": "ECHO-04", "trigger": "launch" },
+    { "uid": "door_a", "kind": "echo_door", "obj": "OBJ-018", "cell": [16, 4], "cells": [[16, 4], [16, 5]], "sockets": ["plate_a", "plate_b"] },
+    { "uid": "plate_b", "kind": "pressure_plate", "obj": "OBJ-012", "cell": [17, 5] },
+    { "uid": "rune_a", "kind": "rune_switch", "obj": "OBJ-011", "cell": [18, 5] },
+    { "uid": "shard_c", "kind": "echo_shard", "obj": "OBJ-024", "cell": [19, 5] },
+    { "uid": "exit", "kind": "exit_crystal", "obj": "OBJ-023", "cell": [20, 5], "pad_cells": [[20, 6], [21, 6]] }
+  ],
+  "goal": { "exit_uid": "exit", "exit_seal_ids": ["rune_a", "plate_a", "plate_b"] },
+  "echo_sources": ["slab_a", "fountain_courier"],
+  "echo_capacity": 2,
+  "echo_timelines": [
+    { "id": "ECHO-04", "type": "courier", "from": [240, 550], "to": [1680, 550], "tick_start": 0, "tick_end": 54, "hold_at_end": true }
+  ],
+  "hints": [
+    { "tier": 1, "text": "The door needs both plates — one from your echo, one from the swift Courier." },
+    { "tier": 2, "text": "Record a short slide to the near plate first; then use the crystal ice to break through to the door." },
+    { "tier": 3, "text": "Run 1: launch at 0 degrees, 35% power. Arm the slab and the fountain. Run 2: launch from the pad at 0 degrees, 0% power." }
+  ],
+  "solution": {
+    "steps": [
+      { "run": 1, "action": "launch", "from_cell": [2, 6], "elevation_deg": 0, "power_pct": 35, "expected": "crosses slab_a and rests on grip pad (8,6) over plate_a; slab_a records" },
+      { "run": 1, "action": "arm", "target_uid": "slab_a" },
+      { "run": 1, "action": "arm", "target_uid": "fountain_courier" },
+      { "run": 2, "action": "launch", "from_cell": [8, 6], "elevation_deg": 0, "power_pct": 0, "expected": "boosts through the barrier, reaches the door after both plates are held, passes through, hits rune_a and wins on pad (20-21,6)" }
+    ]
+  },
+  "shards": ["shard_a", "shard_b", "shard_c"],
+  "story": { "beat_id": "STB-027" },
+  "music": ["MUS-006", "MUS-013", "MUS-014"],
+  "accessibility": { "color_only_signals": false, "timing_pressure": false, "reduced_motion_tested": true },
+  "expected_time_sec": 220,
+  "first_try_success_target": 0.56
+}

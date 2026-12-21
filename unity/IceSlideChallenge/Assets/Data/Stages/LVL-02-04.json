@@ -1,0 +1,58 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-02-04",
+  "chapter": "CH-02",
+  "title": "The Turning Pines",
+  "tier": "Medium",
+  "type": "Standard",
+  "teaching_purpose": "Tap the Rotating Ice Platform in Plan Mode to tilt it into a ramp before launching; the level state drops into a dead end, the tilted state launches Nivo to the upper exit ledge.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      ".................iiggi##",
+      "#giiiiiiiiiii...iiiiiii#",
+      "########################",
+      "########################",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    { "uid": "start", "kind": "start_pad", "obj": "OBJ-002", "cell": [1, 4] },
+    { "uid": "shard_a", "kind": "echo_shard", "obj": "OBJ-024", "cell": [3, 4] },
+    { "uid": "rune_low", "kind": "rune_switch", "obj": "OBJ-011", "cell": [8, 4] },
+    { "uid": "shard_b", "kind": "echo_shard", "obj": "OBJ-024", "cell": [10, 4] },
+    { "uid": "shard_c", "kind": "echo_shard", "obj": "OBJ-024", "cell": [12, 4] },
+    { "uid": "rot_a", "kind": "rotating_platform", "obj": "OBJ-020", "cell": [14, 4], "player_toggle": true, "angle_a_deg": 0, "angle_b_deg": -30, "beam_len": 288, "beam_thick": 20 },
+    { "uid": "rune_up", "kind": "rune_switch", "obj": "OBJ-011", "cell": [18, 3] },
+    { "uid": "exit", "kind": "exit_crystal", "obj": "OBJ-023", "cell": [19, 3], "pad_cells": [[19, 4], [20, 4]] }
+  ],
+  "goal": { "exit_uid": "exit", "exit_seal_ids": ["rune_low", "rune_up"] },
+  "echo_sources": [],
+  "echo_capacity": 2,
+  "echo_timelines": [],
+  "hints": [
+    { "tier": 1, "text": "The exit needs the upper rune as well as the lower one." },
+    { "tier": 2, "text": "Tap the turning platform to tilt it up before you launch." },
+    { "tier": 3, "text": "Tap the platform, then launch from the start pad at 0 degrees, 100% power." }
+  ],
+  "solution": {
+    "steps": [
+      { "run": 1, "action": "toggle", "target_uid": "rot_a", "expected": "platform tilts up-right 30 degrees (state B)" },
+      { "run": 1, "action": "launch", "from_cell": [1, 5], "elevation_deg": 0, "power_pct": 100, "expected": "slides along the lower floor, hits rune_low, rides the tilted platform up to the exit ledge, hits rune_up and win on pad (19-20,4)" }
+    ]
+  },
+  "shards": ["shard_a", "shard_b", "shard_c"],
+  "story": { "beat_id": "STB-013" },
+  "music": ["MUS-004", "MUS-014"],
+  "accessibility": { "color_only_signals": false, "timing_pressure": false, "reduced_motion_tested": true },
+  "expected_time_sec": 120,
+  "first_try_success_target": 0.78
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-03-02",
+  "chapter": "CH-03",
+  "title": "The Avalanche Pass",
+  "tier": "Medium",
+  "type": "Standard",
+  "teaching_purpose": "Read the avalanche echo timeline: wait out the sweep on the shelter grip pad, then cross the swept corridor after the sweep ends.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "........................",
+      "....####................",
+      "........................",
+      "#igiigiiiiiiiiiiiiiiigg#",
+      "########################",
+      "########################",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    {
+      "uid": "start",
+      "kind": "start_pad",
+      "obj": "OBJ-002",
+      "cell": [
+        2,
+        4
+      ]
+    },
+    {
+      "uid": "shard_a",
+      "kind": "echo_shard",
+      "obj": "OBJ-024",
+      "cell": [
+        3,
+        4
+      ]
+    },
+    {
+      "uid": "fountain_ava",
+      "kind": "fountain_ava",
+      "obj": "OBJ-015",
+      "cell": [
+        11,
+        4
+      ],
+      "timeline_id": "ECHO-02",
+      "trigger": "launch"
+    },
+    {
+      "uid": "shard_b",
+      "kind": "echo_shard",
+      "obj": "OBJ-024",
+      "cell": [
+        14,
+        4
+      ]
+    },
+    {
+      "uid": "rune_a",
+      "kind": "rune_switch",
+      "obj": "OBJ-011",
+      "cell": [
+        18,
+        4
+      ]
+    },
+    {
+      "uid": "shard_c",
+      "kind": "echo_shard",
+      "obj": "OBJ-024",
+      "cell": [
+        19,
+        4
+      ]
+    },
+    {
+      "uid": "exit",
+      "kind": "exit_crystal",
+      "obj": "OBJ-023",
+      "cell": [
+        21,
+        4
+      ],
+      "pad_cells": [
+        [
+          21,
+          5
+        ],
+        [
+          22,
+          5
+        ]
+      ]
+    }
+  ],
+  "goal": {
+    "exit_uid": "exit",
+    "exit_seal_ids": [
+      "rune_a"
+    ]
+  },
+  "echo_sources": [
+    "fountain_ava"
+  ],
+  "echo_capacity": 2,
+  "echo_timelines": [
+    {
+      "id": "ECHO-02",
+      "type": "avalanche",
+      "from": [
+        1536,
+        454
+      ],
+      "to": [
+        2112,
+        454
+      ],
+      "tick_start": 0,
+      "tick_end": 180,
+      "hold_at_end": false,
+      "zones": [
+        {
+          "min_col": 17,
+          "max_col": 20,
+          "min_row": 4,
+          "max_row": 5,
+          "active_ticks": [
+            40,
+            140
+          ]
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "tier": 1,
+      "text": "The exit needs the far rune — the pass is swept for the first 2.3 seconds."
+    },
+    {
+      "tier": 2,
+      "text": "Slow down: stop on the shelter pad first, then take the minimum-power launch."
+    },
+    {
+      "tier": 3,
+      "text": "Run 1: arm and launch at 0 degrees, 45% power. Run 2: arm again and launch from the shelter pad at 0 degrees, 0% power."
+    }
+  ],
+  "solution": {
+    "steps": [
+      {
+        "run": 1,
+        "action": "arm",
+        "target_uid": "fountain_ava"
+      },
+      {
+        "run": 1,
+        "action": "launch",
+        "from_cell": [
+          2,
+          5
+        ],
+        "elevation_deg": 0,
+        "power_pct": 45,
+        "expected": "stops on the shelter grip pad (5,5) before the sweep zone"
+      },
+      {
+        "run": 2,
+        "action": "arm",
+        "target_uid": "fountain_ava"
+      },
+      {
+        "run": 2,
+        "action": "launch",
+        "from_cell": [
+          5,
+          5
+        ],
+        "elevation_deg": 0,
+        "power_pct": 0,
+        "expected": "enters the sweep zone after tick 140, lights rune_a and wins on pad (21-22,5)"
+      }
+    ]
+  },
+  "shards": [
+    "shard_a",
+    "shard_b",
+    "shard_c"
+  ],
+  "story": {
+    "beat_id": "STB-019"
+  },
+  "music": [
+    "MUS-005",
+    "MUS-011",
+    "MUS-014"
+  ],
+  "accessibility": {
+    "color_only_signals": false,
+    "timing_pressure": false,
+    "reduced_motion_tested": true
+  },
+  "expected_time_sec": 150,
+  "first_try_success_target": 0.74
+}
