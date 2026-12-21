@@ -9,7 +9,7 @@ ID formats are owned by the module that defines the entity; no placeholder IDs a
 |---|---|---|---|---|
 | Requirements | `REQ-<NNN>` | `registers/requirements.md` | Confirmed (DEC-020) | 33 (`REQ-001`..`REQ-033`; 026 initial + 027–033 added in Gate 3) |
 | Assumptions | `ASM-<NNN>` | `registers/assumptions.md` | Confirmed by user 2026-12-21 (DEC-020) | 17 (`ASM-001`..`ASM-017`) |
-| Decisions | `DEC-<NNN>` | `registers/decision-log.md` | Specified | 20 (`DEC-001`..`DEC-020`) |
+| Decisions | `DEC-<NNN>` | `registers/decision-log.md` | Specified | 22 (`DEC-001`..`DEC-022`) |
 | Open questions | `OQ-<NNN>` | `registers/open-questions.md` | 13 resolved (OQ-001..OQ-013, DEC-020); 1 open (OQ-014) | 14 (`OQ-001`..`OQ-014`) |
 | Risks | `RSK-<NNN>` | `registers/risk-register.md` | 13 open with mitigations; 1 closed (RSK-012 by DEC-020) | 14 (`RSK-001`..`RSK-014`) |
 | Policy rows | `POL-<NNN>` | `registers/policy-register.md` | Specified (reachability-checked 2026-12-21) | 10 (`POL-001`..`POL-010`) |
@@ -48,7 +48,7 @@ Note on `GAME-*`: 17 systems — `GAME-CORE-01`, `GAME-INPUT-01`, `GAME-STAGE-01
 
 ### 2.1 Registers
 - `REQ-001`..`REQ-033` — see `registers/requirements.md`.
-- `ASM-001`..`ASM-017`, `DEC-001`..`DEC-020`, `OQ-001`..`OQ-014`, `RSK-001`..`RSK-014`, `POL-001`..`POL-010`, `LIC-001`..`LIC-014`, `DEL-001`..`DEL-027` — see owning files.
+- `ASM-001`..`ASM-017`, `DEC-001`..`DEC-022`, `OQ-001`..`OQ-014`, `RSK-001`..`RSK-014`, `POL-001`..`POL-010`, `LIC-001`..`LIC-014`, `DEL-001`..`DEL-027` — see owning files.
 
 ### 2.2 Controls (`CTRL-*`, 12)
 `CTRL-01` aim & launch · `CTRL-02` toggle player device · `CTRL-03` arm/disarm echo · `CTRL-04` undo · `CTRL-05` restart stage · `CTRL-06` hint · `CTRL-07` pause/resume · `CTRL-08` skip/advance story beat · `CTRL-09` navigate menus/map/archive · `CTRL-10` adjust settings · `CTRL-11` fast-forward run (Slipstream) · `CTRL-12` keyboard/gamepad/numeric aim alternative.

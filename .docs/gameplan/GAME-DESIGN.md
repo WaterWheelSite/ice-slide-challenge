@@ -9,7 +9,7 @@
 | Repository | `https://github.com/WaterWheelSite/ice-slide-challenge` (public, branch `main`) |
 | Output root | `C:\Work\ice-slide-challenge\.docs\gameplan\` |
 | Preset | **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-020) |
-| Package version | 1.0.2 (design baseline signed off 2026-12-21 — user confirmed all assumed defaults, DEC-020; Gates 1–3, 5, `asset-engine.md`, Checkpoint 3 Gate 4/6 assessment complete) |
+| Package version | 1.0.3 (design baseline signed off 2026-12-21 — DEC-020; M0 build gate started same day: domain harness PASS, see `.docs/build/BUILD-LOG.md`) |
 | Date | 2026-12-21 |
 | Mode | Checkpointed — Checkpoints 1–2 passed (user "Continue", 2026-12-21); Checkpoint 3 final handoff delivered 2026-12-21 |
 | Source material | User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER) |
@@ -584,6 +584,19 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 | 5 | Verify font licences, run trademark/similarity search, draft privacy notice, prepare IARC age-rating answers, verify Unity licence tier | Producer / legal reviewer | `LIC-001/002` verified; `RSK-014` closed or rename decided; privacy URL and rating ready |
 | 6 | Proceed to vertical slice (M3), content production (M4), beta/Round 2 (M5), soft launch (M6), launch (M7) per `release-legal.md` §2.6 | Team per RACI | Milestone exit criteria met in order |
 
+### 22.5 Build status — M0 build gate (started 2026-12-21)
+
+Owner log: `.docs/build/BUILD-LOG.md`; decisions `DEC-021` (launch grace, object-cell convention, exit overlap, `I` ice-block char) and `DEC-022` (toolchain). Build artifacts: `unity/IceSlideChallenge/` (Unity 6000.3 LTS + URP 2D scaffold, shared Domain/Application C# core, greybox IMGUI presentation, editor scene builder/validator, EditMode tests, asmdefs), `tools/DomainHarness/` (headless runner), `.github/workflows/unity-ci.yml` (active `domain-harness` job; gated Unity job).
+
+| Item | Measured result (2026-12-21, headless harness via in-box .NET Framework C# compiler) |
+|---|---|
+| Rule checks (`SelfTests`, 13) | **13/13 PASS** — fixed-point math, direction table, deterministic 60-tick flat-ice repeat, grip stop + sealed exit, Slow Snow rest + safe-return, elastic wall reflection, rune latch + exit win gating, Ice Barrier 620 vs 350 px/s, echo record → arm → ghost holds plate → win, rock catch + safe-return, 1440-tick timeout, undo/restart, avalanche zone timing |
+| Stage validation + solver replay | **2/2 PASS** — `LVL-01-01` "First Frost": launch 25°, 60 % → Win tick 94 (rune_a, 2 shards); `LVL-02-01` "The Ice Remembers": run 1 Gripped tick 16 (slab_a recorded) → arm → run 2 60°, 100 % → Win tick 70 (echo active, plate_a held) |
+| Unity editor layer | **Not verified** — no Unity editor/.NET SDK installed on this machine; Presentation/Editor/Tests scripts, scene builder, packages and project settings are authored for Unity 6000.3 LTS and must be opened/compiled/run there |
+| Gate 4 / Gate 6 | Unchanged: Gate 4 `HOLD — awaiting prototype test results` (`OQ-014`; Round 1 5-player playtest not run); Gate 6 `HOLD — verification pending` |
+
+Next: open the Unity project on a machine with Unity 6000.3 LTS, build the greybox scene, play P1/P2, run EditMode tests, then run the Round 1 playtest (`test-notes.md` §5–§6.1).
+
 ## 23. Self-check (final, Gates 1–6)
 
 - [x] **Gate 1 — Understand:** complete (profile, hypothesis, classification axes, risks, smallest prototype; conflicting-package question asked; public repo created; 18 ACTIVE / 5 N/A / 0 BLOCKED).
@@ -597,3 +610,4 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 - [x] **No duplication across owning files** (master snapshot references owners); conflicts recorded in Decision Log.
 - [x] **No fabrication:** no build, test run, playtest, profiling, rating or legal sign-off is claimed; Gate 4/6 outcomes are `HOLD`.
 - [x] **Checkpoint 3 / final handoff delivered 2026-12-21** — no further `"continue"` required unless the user requests changes or answers OQs.
+- [x] **M0 build gate started 2026-12-21 (DEC-021, DEC-022):** Unity 6000.3 LTS project scaffold, shared Domain/Application core, greybox presentation/editor scripts, EditMode tests and CI skeleton authored; headless harness measured **13/13 rule checks PASS** and **2/2 prototype stages solved** (`LVL-01-01` Win tick 94; `LVL-02-01` Win tick 70). Unity editor compile/play-mode verification is pending (no Unity on this machine); Gate 4 and Gate 6 remain `HOLD`. See `.docs/build/BUILD-LOG.md`.

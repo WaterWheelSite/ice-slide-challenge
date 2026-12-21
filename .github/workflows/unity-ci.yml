@@ -1,0 +1,44 @@
+name: unity-ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  # Runs on every push/PR: compiles the shared Domain/Application C# sources with the in-box .NET Framework
+  # compiler (windows-latest) and executes the rule checks + stage validation + solver replay.
+  domain-harness:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run headless domain harness (rule checks + stage validation + solver replay)
+        shell: pwsh
+        run: ./tools/DomainHarness/run.ps1
+
+  # SKELETON: Unity EditMode tests + solver validation require a Unity 6000.3 LTS licence/activation.
+  # Enable by setting repository variable UNITY_CI_ENABLED=true and secrets UNITY_LICENSE (or UNITY_EMAIL/UNITY_PASSWORD).
+  unity-editmode:
+    if: vars.UNITY_CI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: unity/IceSlideChallenge/Library
+          key: Library-${{ hashFiles('unity/IceSlideChallenge/Packages/manifest.json') }}
+      - name: Run EditMode tests (rule checks + prototype stage solver)
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/IceSlideChallenge
+          unityVersion: auto
+          testMode: editmode
+      - name: Validate stages + solver (batchmode)
+        if: vars.UNITY_CI_ENABLED == 'true'
+        run: echo "Enable after first Unity activation; see .docs/build/BUILD-LOG.md"

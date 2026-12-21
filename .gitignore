@@ -31,3 +31,6 @@ Thumbs.db
 
 # Python tooling
 __pycache__/
+
+# Domain harness build output
+tools/DomainHarness/out/
