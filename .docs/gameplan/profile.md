@@ -9,7 +9,7 @@ Profile version: 1.0 (Gate 1) · Date: 2026-12-21
 - Source material / reference: User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER, 2026-12-21). No other source material supplied.
 - Repository: `WaterWheelSite/ice-slide-challenge` (public, created 2026-12-21; DEC-002). No pre-existing repo for this game was found in the organization (73 org repos checked via GitHub API before creation, FACT-PROJECT; only `ice-cream-shop` and `snowball-rally` matched ice/snow/slide/echo names and neither is this game).
 - Profile version: 1.0
-- Status: Gate 1 complete — Checkpoint 1 awaiting user review (Standard preset assumed, ASM-001; OQ-003)
+- Status: design baseline signed off — Gates 1–3/5 and Checkpoint 3 handoff complete; user confirmed all assumed defaults 2026-12-21 (DEC-020). Gate 4 `HOLD — awaiting prototype test results`; Gate 6 `HOLD — verification pending`.
 
 ## Experience
 

@@ -2,16 +2,17 @@
 
 - Game slug: `ice-slide-challenge`
 - Output root (absolute): `C:\Work\ice-slide-challenge\.docs\gameplan\`
-- Preset: **Standard** (ASM-001 — unconfirmed; OQ-003)
+- Preset: **Standard** (ASM-001 — confirmed by user 2026-12-21, DEC-020)
 - Repository: `https://github.com/WaterWheelSite/ice-slide-challenge` (public) — local repo root `C:\Work\ice-slide-challenge`
 - Mode: checkpointed (not one-go mode)
-- Last updated: 2026-12-21 (Checkpoint 3 complete — Gate 4/6 assessed, final handoff delivered)
+- Last updated: 2026-12-21 (design baseline signed off — user confirmed all assumed defaults, DEC-020)
 
 ## Gate checklist
 
 | Gate / batch | Status | Notes |
 |---|---|---|
 | Gate 1 — Understand (Checkpoint 1: Profile) | **Complete** (2026-12-21, commit `a60a39e`; user replied "Continue") | `profile.md`, `module-activation.md`, registers, `GAME-DESIGN.md`, `deliverable-manifest.md` |
+| Design baseline sign-off | **Complete** (2026-12-21) | User replied **"Keep defaults"** — DEC-020: ASM-001..ASM-017 ratified, OQ-001..OQ-013 resolved, RSK-012 closed; requirements Confirmed (design); module activation (18 ACTIVE / 5 N/A / 0 BLOCKED) stands |
 | Gate 2 — Reuse audit | **Complete** | `reuse-register.csv` (20 rows): org trees inspected via GitHub API; all game systems/assets `NEW`; `ORG-PIPE-01` `CONFIGURE` later; `ORG-SKILLS-01`/`ORG-DESIGN-01` `REUSE` reference; `FONT-SRC-01` REUSE (OFL) |
 | Gate 3 — Design Batch A — Core play and content | **Complete** | `mechanics.md`, `reward-map.md` (26 DM), `ethics-audit.md` (34 ETH, all PASS design), `levels.md` (24 stages, 10 full samples, 11 ECHO, `stage-schema/1`), `data/stages/LVL-02-01.json`, `data/stages/LVL-03-04.json`, `narrative.md` (5 CHAR, 35 STB) |
 | Gate 3 — Design Batch B — Presentation | **Complete** | `screens-and-ui.md` (19 screens, 40 UI assets), `art-assets.md` (150 AST IDs), `animation-audio.md` (131 ANM, 59 SFX base/95 files, 14 MUS, 7 HAP) |
@@ -24,7 +25,7 @@
 
 ## Next action
 
-The design package is complete and the final handoff is delivered. **Next concrete action (after the user confirms or changes the assumed defaults `OQ-001`..`OQ-013`):** run the M0 build-start gate, build the 2-day greybox prototype (P1/P2) on `GAME-SLIDE-01`/`GAME-DEVICE-01`/`GAME-ECHO-01`, and run the Round 1 5-player playtest to convert Gate 4 from `HOLD` (`GAME-DESIGN.md` §22.4 next actions with owners). No further `"continue"` is needed unless the user asks for changes.
+Design baseline is **signed off** (user kept all assumed defaults, DEC-020). Next concrete action: run the **M0 build-start gate** (Unity 6000.3 LTS + URP 2D project, CI skeleton, stage importer, verify `ORG-PIPE-01` profiles), build the **2-day greybox prototype (P1/P2)** on `GAME-SLIDE-01`/`GAME-DEVICE-01`/`GAME-ECHO-01`/`GAME-INPUT-01`/`GAME-UI-01`, and run the **Round 1 5-player playtest** to convert Gate 4 from `HOLD` (`GAME-DESIGN.md` §22.4 next actions with owners). Gate 6 stays `HOLD — verification pending` until build/test/legal evidence exists.
 
 ## Module activation summary
 
@@ -32,15 +33,15 @@ The design package is complete and the final handoff is delivered. **Next concre
 - NOT APPLICABLE: 5 — progression/economy, simulation, AI/procedural, monetization/live ops, retention
 - BLOCKED: 0
 
-## Open counts (final handoff)
+## Open counts (after DEC-020)
 
 | Register / family | Count |
 |---|---|
-| REQ | 33 (`REQ-001`..`REQ-033`, all Specified; build verification `HOLD`) |
-| ASM | 17 (`ASM-001`..`ASM-017`, all Open) |
-| OQ | 14 (`OQ-001`..`OQ-013` default decisions; `OQ-014` prototype result — all Open) |
-| DEC | 19 (`DEC-001`..`DEC-019`) |
-| RSK | 14 (`RSK-001`..`RSK-014`, all Open with mitigations planned) |
+| REQ | 33 (`REQ-001`..`REQ-033`, all **Confirmed** at design; build verification `HOLD`) |
+| ASM | 17 (`ASM-001`..`ASM-017`, all **Confirmed** by user 2026-12-21 — DEC-020; validate numbers in prototype/playtest) |
+| OQ | 14 (`OQ-001`..`OQ-013` **Resolved** by DEC-020; `OQ-014` prototype result **Open**) |
+| DEC | 20 (`DEC-001`..`DEC-020`) |
+| RSK | 14 (`RSK-001`..`RSK-014`: 13 **Open** with mitigations; `RSK-012` **Closed** by DEC-020) |
 | POL | 10 (`POL-001`..`POL-010`, URLs reachability-checked 2026-12-21; verify at build/submission) |
 | LIC | 14 (`LIC-001`..`LIC-014`, verification pending where noted) |
 | ETH | 34 rows, all PASS at design; 0 open FIX; build verification `HOLD` |
@@ -58,7 +59,7 @@ The design package is complete and the final handoff is delivered. **Next concre
 
 ## Delivered files (final)
 
-Master & control: `GAME-DESIGN.md` (v1.0.1), `PROGRESS.md`, `profile.md`, `module-activation.md`, `reuse-register.csv`, `deliverable-manifest.md`
+Master & control: `GAME-DESIGN.md` (v1.0.2), `PROGRESS.md`, `profile.md`, `module-activation.md`, `reuse-register.csv`, `deliverable-manifest.md`
 Design sections: `mechanics.md`, `reward-map.md`, `ethics-audit.md`, `narrative.md`, `levels.md`, `screens-and-ui.md`, `art-assets.md`, `animation-audio.md`, `analytics-privacy.md`, `technical-plan.md`, `accessibility-localization.md`, `test-notes.md`, `release-legal.md`, `asset-engine.md`
 Data: `data/stages/LVL-02-01.json`, `data/stages/LVL-03-04.json`
 Registers: `registers/requirements.md`, `registers/id-registry.md`, `registers/assumptions.md`, `registers/decision-log.md`, `registers/open-questions.md`, `registers/risk-register.md`, `registers/policy-register.md`, `registers/traceability.csv`
@@ -70,6 +71,7 @@ Repo root: `README.md`, `.gitignore`
 
 ## Final evidence status
 
+- Design baseline signed off 2026-12-21 (DEC-020 — user confirmed all assumed defaults; OQ-001..OQ-013 resolved; RSK-012 closed; requirements Confirmed at design).
 - Gate 1, 2, 3, 5: complete (design evidence in this repository).
 - Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`; no build, no playtest).
 - Gate 6: `HOLD — verification pending` (9 verification items in `test-notes.md` §6.2; no build, profiling, legal sign-off or store submission).

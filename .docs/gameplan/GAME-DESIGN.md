@@ -8,16 +8,16 @@
 | Slug | `ice-slide-challenge` |
 | Repository | `https://github.com/WaterWheelSite/ice-slide-challenge` (public, branch `main`) |
 | Output root | `C:\Work\ice-slide-challenge\.docs\gameplan\` |
-| Preset | **Standard** (ASM-001 — unconfirmed; OQ-003) |
-| Package version | 1.0.1 (final handoff: Gates 1–3, Gate 5, mandatory `asset-engine.md`, and Checkpoint 3 Gate 4/6 assessment complete) |
+| Preset | **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-020) |
+| Package version | 1.0.2 (design baseline signed off 2026-12-21 — user confirmed all assumed defaults, DEC-020; Gates 1–3, 5, `asset-engine.md`, Checkpoint 3 Gate 4/6 assessment complete) |
 | Date | 2026-12-21 |
 | Mode | Checkpointed — Checkpoints 1–2 passed (user "Continue", 2026-12-21); Checkpoint 3 final handoff delivered 2026-12-21 |
 | Source material | User brief "Ice Slide Challenge — The Frozen Echo" (FACT-USER) |
 | Evidence labels | `FACT-USER`, `FACT-PROJECT`, `MEASURED`, `ASM`, `PROPOSAL`, `DEC`, `OQ`, `RSK` (+ psychology strength Research / Limited / Heuristic) |
 | Owning files | Each section file owns its rules; this file is the complete master snapshot rebuilt after every gate/batch. |
-| Status line | **Design package complete; final handoff delivered (Checkpoints 1–3). Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`). Gate 6: `HOLD — verification pending`.** |
+| Status line | **Design baseline signed off 2026-12-21 — user confirmed all assumed defaults (DEC-020). Design package complete; final handoff delivered (Checkpoints 1–3). Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`). Gate 6: `HOLD — verification pending`.** |
 
-**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows), `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) and Checkpoint 3 (Gate 4/6 assessment + final handoff) are complete. No prototype build, test run, playtest, profiling, age-rating outcome, legal sign-off or store submission exists yet; Gate 4 is `HOLD — awaiting prototype test results` and Gate 6 is `HOLD — verification pending`. No release readiness is claimed.
+**Build state:** Gate 1 (Understand), Gate 2 (Reuse audit, 20 rows), Gate 3 (Design, Batches A–D across all 18 active modules), Gate 5 (traceability, 183 rows), `asset-engine.md` (280 generated outputs + 108 procedural rows; coverage PASS) and Checkpoint 3 (Gate 4/6 assessment + final handoff) are complete; the user confirmed all assumed defaults on 2026-12-21 (DEC-020 — design baseline signed off). No prototype build, test run, playtest, profiling, age-rating outcome, legal sign-off or store submission exists yet; Gate 4 is `HOLD — awaiting prototype test results` and Gate 6 is `HOLD — verification pending`. No release readiness is claimed.
 
 ---
 
@@ -87,7 +87,7 @@
 - **The one thing that must be fun:** momentum as a language — planning where a slide ends and using an echo (your own recorded slide or an ancient echo) to do the other half.
 - **Largest design risk:** imprecise/unreadable momentum physics or echo gimmick (`RSK-001..003`).
 - **Largest technical risk:** deterministic simulation + solver parity + synchronised echo playback under mobile GPU budgets (`RSK-005..007`).
-- **Baseline assumptions:** ASM-001 Standard · ASM-002 mobile+desktop · ASM-003 premium one-off · ASM-004 13+ · ASM-005 24 stages · ASM-006 10–20 min session · ASM-007 no-fail safe-return · ASM-008 deterministic fixed-point sliding · ASM-009 aim-and-launch + device taps · ASM-010 four surface classes + echo state, never colour-only · ASM-011 self + ancient echoes, two-echo locks · ASM-012 binary hopeful final choice · ASM-013 no VO · ASM-014 English-only · ASM-015 small team 14–18 weeks · ASM-016 hybrid 3D-on-2D art · ASM-017 3 optional Echo Shards per stage. All 17 are **Open** pending user confirmation/validation; OQs `OQ-001..OQ-013` for defaults, `OQ-014` for prototype results.
+- **Baseline assumptions:** ASM-001 Standard · ASM-002 mobile+desktop · ASM-003 premium one-off · ASM-004 13+ · ASM-005 24 stages · ASM-006 10–20 min session · ASM-007 no-fail safe-return · ASM-008 deterministic fixed-point sliding · ASM-009 aim-and-launch + device taps · ASM-010 four surface classes + echo state, never colour-only · ASM-011 self + ancient echoes, two-echo locks · ASM-012 binary hopeful final choice · ASM-013 no VO · ASM-014 English-only · ASM-015 small team 14–18 weeks · ASM-016 hybrid 3D-on-2D art · ASM-017 3 optional Echo Shards per stage. All 17 are **Confirmed** by the user on 2026-12-21 (DEC-020); `OQ-001..OQ-013` are resolved, `OQ-014` (prototype results) remains open.
 
 ### 2.6 Smallest prototype
 
@@ -444,7 +444,7 @@ Authoring tool (`StageAuthoringTool`, `GAME-STAGE-01`) → schema/solver/hint/sh
 
 ## 19. Registers snapshot
 
-### 19.1 Assumptions (`ASM-001..017`, all Open; owner `registers/assumptions.md`)
+### 19.1 Assumptions (`ASM-001..017`, all Confirmed by user 2026-12-21 — DEC-020; owner `registers/assumptions.md`)
 
 | ID | Assumption | Validation plan |
 |---|---|---|
@@ -466,17 +466,17 @@ Authoring tool (`StageAuthoringTool`, `GAME-STAGE-01`) → schema/solver/hint/sh
 | ASM-016 | Hybrid 3D-rendered sprites on layered 2.5D planes | Confirm OQ-007; prototype spike |
 | ASM-017 | Optional 3 Echo Shards/stage (72 total) | Confirm OQ-013; `levels.md` |
 
-### 19.2 Open questions (`OQ-001..014`, all Open; owner `registers/open-questions.md`)
+### 19.2 Open questions (`OQ-001..014`: `OQ-001..013` resolved by DEC-020; `OQ-014` open; owner `registers/open-questions.md`)
 
-`OQ-001` platform/orientation/min device · `OQ-002` business model · `OQ-003` preset · `OQ-004` control model · `OQ-005` final decision structure · `OQ-006` content size/team/timeline · `OQ-007` art approach · `OQ-008` age band · `OQ-009` localization/VO · `OQ-010` echo sources · `OQ-011` hazards/fail states · `OQ-012` canon (village/ancients/creature) · `OQ-013` optional collectibles · `OQ-014` Gate 4 prototype results.
+`OQ-001` platform/orientation/min device · `OQ-002` business model · `OQ-003` preset · `OQ-004` control model · `OQ-005` final decision structure · `OQ-006` content size/team/timeline · `OQ-007` art approach · `OQ-008` age band · `OQ-009` localization/VO · `OQ-010` echo sources · `OQ-011` hazards/fail states · `OQ-012` canon (village/ancients/creature) · `OQ-013` optional collectibles (all resolved — user kept defaults, DEC-020) · `OQ-014` Gate 4 prototype results (open).
 
-### 19.3 Decision log (`DEC-001..018`; owner `registers/decision-log.md`)
+### 19.3 Decision log (`DEC-001..020`; owner `registers/decision-log.md`)
 
-`DEC-001` Standard preset default · `DEC-002` new public repo (`WaterWheelSite/ice-slide-challenge`), user choice · `DEC-003` title/slug · `DEC-004` classification axes · `DEC-005` Gate 1 baseline assumptions · `DEC-006` deterministic sliding model numbers · `DEC-007` plan-then-watch runs; echoes start at launch/trigger tick · `DEC-008` echo system rules (capacity 2, recording, ghost interaction set) · `DEC-009` no-fail safe-return, persistence, undo/restart, exact resume · `DEC-010` no score/stars/currency; optional 72 shards; free 3-tier hints; auto-assist · `DEC-011` 24 stages, one new element per stage, 10 full samples, 2 JSON examples · `DEC-012` narrative canon (Hearthmere, Rimewrights, Echo-Kael, Cinderhart, Pip, Ysol, Frost Elk; Keep/Break the Seal) · `DEC-013` 25 consent-gated analytics events · `DEC-014` art direction & budgets (150 AST, 23 sheets, 131 ANM, 59/95 SFX, 14 MUS, 7 HAP) · `DEC-015` fonts Fredoka + Nunito Sans (OFL) · `DEC-016` English-only, no VO · `DEC-017` Gate 2 reuse outcome (all NEW; pipeline CONFIGURE; skills REUSE) · `DEC-018` Gate 4/6 `HOLD` honesty.
+`DEC-001` Standard preset default · `DEC-002` new public repo (`WaterWheelSite/ice-slide-challenge`), user choice · `DEC-003` title/slug · `DEC-004` classification axes · `DEC-005` Gate 1 baseline assumptions · `DEC-006` deterministic sliding model numbers · `DEC-007` plan-then-watch runs; echoes start at launch/trigger tick · `DEC-008` echo system rules (capacity 2, recording, ghost interaction set) · `DEC-009` no-fail safe-return, persistence, undo/restart, exact resume · `DEC-010` no score/stars/currency; optional 72 shards; free 3-tier hints; auto-assist · `DEC-011` 24 stages, one new element per stage, 10 full samples, 2 JSON examples · `DEC-012` narrative canon (Hearthmere, Rimewrights, Echo-Kael, Cinderhart, Pip, Ysol, Frost Elk; Keep/Break the Seal) · `DEC-013` 25 consent-gated analytics events · `DEC-014` art direction & budgets (150 AST, 23 sheets, 131 ANM, 59/95 SFX, 14 MUS, 7 HAP) · `DEC-015` fonts Fredoka + Nunito Sans (OFL) · `DEC-016` English-only, no VO · `DEC-017` Gate 2 reuse outcome (all NEW; pipeline CONFIGURE; skills REUSE) · `DEC-018` Gate 4/6 `HOLD` honesty · `DEC-019` Checkpoint 3 final handoff · `DEC-020` user ratified all assumed defaults ("Keep defaults"; resolves OQ-001..OQ-013; closes RSK-012).
 
-### 19.4 Risk register (`RSK-001..014`, all Open with mitigations; owner `registers/risk-register.md`)
+### 19.4 Risk register (`RSK-001..014`: 13 open with mitigations, 1 closed (`RSK-012` by DEC-020); owner `registers/risk-register.md`)
 
-`RSK-001` echo becomes gimmick (Med/High) · `RSK-002` physics imprecise/unreadable (Med/High) · `RSK-003` touch aiming fiddly (Med/High) · `RSK-004` 24-stage scope (High/Med) · `RSK-005` determinism/solver edge cases (Med/High) · `RSK-006` echo sync bugs (Med/High) · `RSK-007` mobile GPU/particles budget (Med/Med) · `RSK-008` photosensitivity/motion (Med/High) · `RSK-009` colour-blind surface confusion (High/High) · `RSK-010` art/VFX cost (Med/High) · `RSK-011` story without VO (Med/Med) · `RSK-012` wrong platform/business model (Low/Med) · `RSK-013` solvability regressions (Med/Med) · `RSK-014` licence/IP/title collision (Low/High).
+`RSK-001` echo becomes gimmick (Med/High) · `RSK-002` physics imprecise/unreadable (Med/High) · `RSK-003` touch aiming fiddly (Med/High) · `RSK-004` 24-stage scope (High/Med) · `RSK-005` determinism/solver edge cases (Med/High) · `RSK-006` echo sync bugs (Med/High) · `RSK-007` mobile GPU/particles budget (Med/Med) · `RSK-008` photosensitivity/motion (Med/High) · `RSK-009` colour-blind surface confusion (High/High) · `RSK-010` art/VFX cost (Med/High) · `RSK-011` story without VO (Med/Med) · `RSK-012` wrong platform/business model (Low/Med) — **Closed** (DEC-020) · `RSK-013` solvability regressions (Med/Med) · `RSK-014` licence/IP/title collision (Low/High).
 
 ### 19.5 Policy register (`POL-001..010`; owner `registers/policy-register.md`)
 
@@ -562,11 +562,11 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 
 | Register / family | Count | State |
 |---|---|---|
-| ASM | 17 (`ASM-001`..`ASM-017`) | All **Open** — confirm with user or validate in prototype/playtest |
+| ASM | 17 (`ASM-001`..`ASM-017`) | All **Confirmed** by user 2026-12-21 (DEC-020); validate numbers in prototype/playtest |
 | POL | 10 (`POL-001`..`POL-010`) | Checked 2026-12-21 (HTTP 200); verify current platform policy at build/submission; next review 2027-03-21 |
-| OQ | 14 (`OQ-001`..`OQ-013` default decisions; `OQ-014` prototype result) | All **Open** |
-| DEC | 19 (`DEC-001`..`DEC-019`) | Recorded |
-| RSK | 14 (`RSK-001`..`RSK-014`) | All **Open** with mitigations planned |
+| OQ | 14 (`OQ-001`..`OQ-013` default decisions; `OQ-014` prototype result) | `OQ-001..013` **Resolved** (DEC-020); `OQ-014` **Open** |
+| DEC | 20 (`DEC-001`..`DEC-020`) | Recorded |
+| RSK | 14 (`RSK-001`..`RSK-014`) | 13 **Open** with mitigations; `RSK-012` **Closed** (DEC-020) |
 | LIC | 14 (`LIC-001`..`LIC-014`) | Verification pending where noted |
 | REQ | 33 (`REQ-001`..`REQ-033`) | Specified; build verification `HOLD` |
 | TC | 115 | Specified; 0 executed |
@@ -577,7 +577,7 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 
 | # | Action | Owner | Done when |
 |---|---|---|---|
-| 1 | Confirm or change the assumed defaults (`OQ-001`..`OQ-013`), or keep them; record in Decision Log | User | Answers recorded (or build starts on defaults) |
+| 1 | Confirm or change the assumed defaults (`OQ-001`..`OQ-013`) — **Done 2026-12-21: user kept defaults (DEC-020)** | User | Recorded in Decision Log |
 | 2 | M0 build-start gate: create Unity 6000.3 LTS + URP 2D project, CI skeleton, stage importer; verify `ORG-PIPE-01` profiles for Android/iOS/desktop | Unity developer + producer | M0 exit criteria met (`release-legal.md` §2.6) |
 | 3 | Build the 2-day greybox prototype P1/P2 (`TEMP-ASSET-001..020`) with minimal `GAME-SLIDE-01`, `GAME-DEVICE-01`, `GAME-ECHO-01`, `GAME-INPUT-01`, `GAME-UI-01` | Unity developer + designer | Build runs on low-end Android + desktop; input-to-feedback ≤ 100 ms measured |
 | 4 | Run Round 1 playtest (5 players) and record results; set `OQ-014` and Gate 4 outcome (PASS / REVISE / CANCEL) | Designer / QA | `test-notes.md` §5 and `OQ-014` updated with evidence; failed thresholds get a fix + re-test |
@@ -593,7 +593,7 @@ Assessed 2026-12-21. Owning detail: `test-notes.md` §6; `PROGRESS.md`; `registe
 - [x] **Gate 5 — Production plan & traceability:** complete — milestones, roles, budget, store plan, soft launch, 90-day plan; `registers/traceability.csv` 183 rows; all ID families resolve.
 - [x] **Gate 6 — Release readiness:** **`HOLD — verification pending`** — 9 verification items listed (`test-notes.md` §6); design-stage ethics PASS, traceability PASS, asset-engine PASS; no release readiness claimed.
 - [x] **Deliverables:** every Deliverable Manifest item is `Written` or `N/A — reason`; no empty placeholders; `asset-engine.md` exists with coverage audit **PASS — zero missing prompts** (280 generated rows + 108 procedural rows + 9 source-only; missing 0; prompt check failures 0).
-- [x] **Registers current:** REQ 33, ASM 17 open, OQ 14 open, DEC 19, RSK 14, POL 10, LIC 14, ETH 34, TC 115, traceability 183.
+- [x] **Registers current:** REQ 33 (Confirmed), ASM 17 confirmed (DEC-020), OQ 14 (13 resolved, OQ-014 open), DEC 20, RSK 14 (13 open, RSK-012 closed), POL 10, LIC 14, ETH 34, TC 115, traceability 183.
 - [x] **No duplication across owning files** (master snapshot references owners); conflicts recorded in Decision Log.
 - [x] **No fabrication:** no build, test run, playtest, profiling, rating or legal sign-off is claimed; Gate 4/6 outcomes are `HOLD`.
 - [x] **Checkpoint 3 / final handoff delivered 2026-12-21** — no further `"continue"` required unless the user requests changes or answers OQs.

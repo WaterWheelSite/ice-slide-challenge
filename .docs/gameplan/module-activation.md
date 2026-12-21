@@ -1,6 +1,6 @@
 # Module Activation Report
 
-- Preset: **Standard** (ASM-001 — unconfirmed; OQ-003)
+- Preset: **Standard** (ASM-001; confirmed by user 2026-12-21 — DEC-020)
 - Classification summary (axes): puzzle (primary) + adventure/narrative/arcade-skill · level session grouped by chapter · 4 chapters of handcrafted stages · **2.5D** · side-scrolling side view with cinematic transitions · stylised, atmospheric, crystalline · hybrid 3D-rendered characters on layered 2D stage · aim-launch + tap/select interaction · character-led linear cinematic narrative with echo-memory storytelling · layered complexity · mobile landscape first + desktop secondary (ASM-002) · premium one-off (ASM-003) · small scale · Standard preset
 - Experience Hypothesis: "For curious puzzle-adventure players aged 13+ who enjoy atmospheric worlds and satisfying insight, Ice Slide Challenge — The Frozen Echo delivers the feeling of a snow fox who turns unstoppable momentum into a language with a frozen world that remembers, through aiming and launching deterministic slides, redirecting momentum with curves, slopes and friction surfaces, and replaying movement echoes to solve chained puzzles, and succeeds if, in a prototype playtest with 5 target players, at least 4 of 5 understand the goal of each of the first two stages unaided, at least 4 of 5 can explain unprompted that the echo replay solved the second stage, at least 4 of 5 want to play the next stage, median enjoyment ≥ 4/5 and median fairness ≥ 4/5, with zero crashes or P0 blockers."
 - Active module count: **18** / NOT APPLICABLE count: **5** / BLOCKED count: **0**
@@ -38,4 +38,4 @@ Notes:
 - Multiplayer / networking / social: **not requested** in the brief; no network module exists in this skill and none is designed in this package.
 - `BLOCKED`: none at Gate 1. No required input, decision or missing module stops Gate 1.
 - Every `NOT APPLICABLE` reason above is copied into `deliverable-manifest.md` and `GAME-DESIGN.md`.
-- Re-run routing if user answers change the assumptions: OQ-002 (business model → Monetization and live ops / Retention), OQ-001 (platform → UI budgets and technical plan), OQ-010 (echo sources → mechanics, technical plan and level design scope).
+- User confirmed all assumptions on 2026-12-21 ("Keep defaults", DEC-020); module activation (18 ACTIVE / 5 N/A / 0 BLOCKED) stands. If a future scope decision changes the business model, platform or echo sources, re-run routing (Monetization and live ops / Retention would activate for ads or IAP; UI budgets and technical plan for a different platform).
