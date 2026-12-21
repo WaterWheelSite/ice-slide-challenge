@@ -81,6 +81,8 @@ namespace IceSlide.Domain
         private readonly int[] fountainStartTick;
         private readonly bool[] slabCrossed;
         private readonly int[] collapseStart;
+        private readonly Fix[] devPct; // persistent 0..1 position/angle fraction for switch-linked movers and rotators
+        private Fix prevRotS;          // parameter along a rotator beam where Nivo is carried
 
         private Vec2 nivoPos;
         private Vec2 nivoVel;
@@ -133,6 +135,7 @@ namespace IceSlide.Domain
         {
             public bool[] RuneOn, ShardTaken, BarrierBroken, BridgeCollapsed, DeviceState, Armed;
             public RecordedTrajectory[] Recording;
+            public Fix[] DevPct;
             public Vec2 LastGripPos;
             public int LastGripTileX, LastGripTileY;
             public Vec2 NivoPos;
@@ -165,6 +168,7 @@ namespace IceSlide.Domain
             fountainStartTick = new int[objCount];
             slabCrossed = new bool[objCount];
             collapseStart = new int[objCount];
+            devPct = new Fix[objCount];
             Reset();
         }
 
@@ -227,6 +231,7 @@ namespace IceSlide.Domain
                 deviceState[i] = false; recording[i] = null; armed[i] = false;
                 plateHeld[i] = false; bridgeEchoSolid[i] = false; doorOpen[i] = false;
                 fountainStarted[i] = false; fountainStartTick[i] = -1; slabCrossed[i] = false; collapseStart[i] = -1;
+                devPct[i] = Fix.Zero;
             }
             armedCount = 0;
             stageComplete = false;
@@ -304,6 +309,7 @@ namespace IceSlide.Domain
                 recording[i] = s.Recording[i] == null ? null : s.Recording[i].Clone();
                 plateHeld[i] = false; bridgeEchoSolid[i] = false; doorOpen[i] = false;
                 fountainStarted[i] = false; fountainStartTick[i] = -1; slabCrossed[i] = false; collapseStart[i] = -1;
+                devPct[i] = s.DevPct[i];
             }
             lastGripPos = s.LastGripPos; lastGripTileX = s.LastGripTileX; lastGripTileY = s.LastGripTileY;
             nivoPos = s.NivoPos; nivoVel = Vec2.Zero; mode = NivoMode.Gripped;
@@ -321,6 +327,7 @@ namespace IceSlide.Domain
             s.DeviceState = (bool[])deviceState.Clone(); s.Armed = (bool[])armed.Clone();
             s.Recording = new RecordedTrajectory[objCount];
             for (int i = 0; i < objCount; i++) s.Recording[i] = recording[i] == null ? null : recording[i].Clone();
+            s.DevPct = (Fix[])devPct.Clone();
             s.LastGripPos = lastGripPos; s.LastGripTileX = lastGripTileX; s.LastGripTileY = lastGripTileY;
             s.NivoPos = nivoPos; s.StageComplete = stageComplete; s.ArmedCount = armedCount;
             if (undoStack.Count >= 30) undoStack.RemoveAt(0);
@@ -425,7 +432,6 @@ namespace IceSlide.Domain
             tickStalled = false;
             UpdateEchoPositions(t);
             EvaluateEchoZones(t);
-            prevGrounded = false; prevMat = SurfaceMat.Ice; prevObj = -1;
 
             for (int sub = 0; sub < SimConstants.SubSteps; sub++)
             {
@@ -528,6 +534,9 @@ namespace IceSlide.Domain
         {
             if (tickCaught || tickGripped) return;
 
+            // 0. advance switch-linked movers/rotators and carry Nivo if he is standing on one
+            AdvanceLinkedDevicesAndCarry();
+
             // 1. surface forces from the contact found in the previous substep
             if (prevGrounded && prevObj < 0)
             {
@@ -569,8 +578,9 @@ namespace IceSlide.Domain
             SurfaceMat gmat = SurfaceMat.Ice;
             int gobj = -1;
             int gtx = -1, gty = -1;
+            Fix groundRotS = Fix.Zero;
             CollideTerrain(ref grounded, ref gmat, ref gobj, ref gtx, ref gty);
-            if (!tickCaught) CollideDevices(ref grounded, ref gmat, ref gobj, ref gtx, ref gty);
+            if (!tickCaught) CollideDevices(ref grounded, ref gmat, ref gobj, ref gtx, ref gty, ref groundRotS);
 
             if (!tickCaught)
             {
@@ -595,6 +605,7 @@ namespace IceSlide.Domain
                 }
             }
 
+            if (grounded && gobj >= 0 && cat[gobj] == ObjectCategory.RotatingPlatform) prevRotS = groundRotS;
             prevGrounded = grounded && !tickGripped && !tickCaught;
             prevMat = gmat;
             prevObj = gobj;
@@ -723,12 +734,20 @@ namespace IceSlide.Domain
             if (vn < Fix.Zero) nivoVel = nivoVel - n * (vn * Fix.FromInt(2));
         }
 
-        private void CollideDevices(ref bool grounded, ref SurfaceMat gmat, ref int gobj, ref int gtx, ref int gty)
+        private void CollideDevices(ref bool grounded, ref SurfaceMat gmat, ref int gobj, ref int gtx, ref int gty, ref Fix rotS)
         {
             for (int i = 0; i < objCount && !tickCaught; i++)
             {
                 ObjectCategory c = cat[i];
-                if (c == ObjectCategory.EchoBridge)
+                if (c == ObjectCategory.MovingBlock)
+                {
+                    CollideMover(i, ref grounded, ref gmat, ref gobj);
+                }
+                else if (c == ObjectCategory.RotatingPlatform)
+                {
+                    CollideRotator(i, DevicePct(i), ref grounded, ref gmat, ref gobj, ref rotS);
+                }
+                else if (c == ObjectCategory.EchoBridge)
                 {
                     if (bridgeEchoSolid[i]) CollidePlatform(i, ref grounded, ref gmat, ref gobj);
                 }
@@ -1008,7 +1027,8 @@ namespace IceSlide.Domain
         {
             Fix x0, y0, x1, y1;
             ObjectBox(i, out x0, out y0, out x1, out y1);
-            return NivoInRect(x0, y0, x1, y0 + Fix.FromInt(16), SimConstants.Radius);
+            // +1 px tolerance: fixed-point sqrt floor can leave the resting centre a fraction above the exact radius line
+            return NivoInRect(x0, y0, x1, y0 + Fix.FromInt(16), SimConstants.Radius + 1);
         }
 
         private void RectOfObject(int i, out Fix x0, out Fix y0, out Fix x1, out Fix y1)
@@ -1083,6 +1103,152 @@ namespace IceSlide.Domain
                 if (PosInRect(e.Pos, x0, y0, x1, y1, expand)) return true;
             }
             return false;
+        }
+
+        // ------------------------------------------------------------------ devices: movers and rotators
+
+        private void AdvanceLinkedDevicesAndCarry()
+        {
+            for (int i = 0; i < objCount; i++)
+            {
+                ObjectCategory c = cat[i];
+                if (c != ObjectCategory.MovingBlock && c != ObjectCategory.RotatingPlatform) continue;
+                StageObject o = def.Objects[i];
+                bool linked = !o.PlayerToggle && !string.IsNullOrEmpty(o.LinkedSwitch);
+                if (!linked) continue;
+                int rj = def.ObjectIndex(o.LinkedSwitch);
+                Fix target = (rj >= 0 && runeOn[rj]) ? Fix.One : Fix.Zero;
+                Fix oldP = devPct[i];
+                Fix newP = oldP;
+                if (c == ObjectCategory.MovingBlock)
+                {
+                    Fix ddx = Fix.FromInt((o.StateBX - o.X) * SimConstants.Tile);
+                    Fix ddy = Fix.FromInt((o.StateBY - o.Y) * SimConstants.Tile);
+                    long sq = Vec2.DotLong(new Vec2(ddx, ddy), new Vec2(ddx, ddy));
+                    Fix dist = Fix.SqrtLongQ16(sq);
+                    if (dist.Raw <= 0) { devPct[i] = target; continue; }
+                    Fix step = (Fix.FromInt(SimConstants.MoverSpeed) * dtSub) / dist;
+                    newP = MoveToward(oldP, target, step);
+                }
+                else
+                {
+                    Fix step = Fix.One / Fix.FromInt(SimConstants.RotatorTicks * SimConstants.SubSteps);
+                    newP = MoveToward(oldP, target, step);
+                }
+                if (newP.Raw == oldP.Raw) continue;
+                devPct[i] = newP;
+                if (prevGrounded && prevObj == i)
+                {
+                    if (c == ObjectCategory.MovingBlock)
+                    {
+                        Vec2 oldAnchor, tmp; MoverAnchor(i, oldP, out oldAnchor, out tmp);
+                        Vec2 newAnchor; MoverAnchor(i, newP, out newAnchor, out tmp);
+                        nivoPos = nivoPos + (newAnchor - oldAnchor);
+                    }
+                    else
+                    {
+                        Vec2 a1, b1, a2, b2;
+                        RotatorSegment(i, oldP, out a1, out b1);
+                        RotatorSegment(i, newP, out a2, out b2);
+                        Vec2 delta = (a2 - a1) + ((b2 - b1) - (a2 - a1)) * prevRotS;
+                        nivoPos = nivoPos + delta;
+                    }
+                }
+            }
+        }
+
+        private static Fix MoveToward(Fix cur, Fix target, Fix step)
+        {
+            if (cur < target) { Fix n = cur + step; return n > target ? target : n; }
+            if (cur > target) { Fix n = cur - step; return n < target ? target : n; }
+            return cur;
+        }
+
+        private Fix DevicePct(int i)
+        {
+            if (def.Objects[i].PlayerToggle) return deviceState[i] ? Fix.One : Fix.Zero;
+            return devPct[i];
+        }
+
+        private void MoverAnchor(int i, Fix pct, out Vec2 anchor, out Vec2 unused)
+        {
+            StageObject o = def.Objects[i];
+            Fix ax = Fix.FromInt(o.X * SimConstants.Tile), ay = Fix.FromInt(o.Y * SimConstants.Tile);
+            Fix bx = Fix.FromInt(o.StateBX * SimConstants.Tile), by = Fix.FromInt(o.StateBY * SimConstants.Tile);
+            anchor = new Vec2(ax + (bx - ax) * pct, ay + (by - ay) * pct);
+            unused = anchor;
+        }
+
+        private void CollideMover(int i, ref bool grounded, ref SurfaceMat gmat, ref int gobj)
+        {
+            Vec2 a, unused;
+            MoverAnchor(i, DevicePct(i), out a, out unused);
+            Fix x0 = a.X, y0 = a.Y;
+            Fix x1 = a.X + Fix.FromInt(SimConstants.Tile), y1 = a.Y + Fix.FromInt(SimConstants.Tile);
+            Vec2 n; Fix pen;
+            if (!CircleRect(nivoPos, x0, y0, x1, y1, rFix, out n, out pen)) return;
+            nivoPos = nivoPos + n * pen;
+            if (n.Y <= -Fix.SqrtHalf) FloorResponse(n, SurfaceMat.Ice, i, -1, -1, false, ref grounded, ref gmat, ref gobj, ref gtxDummy, ref gtyDummy);
+            else ElasticResponse(n);
+        }
+
+        private static void DirDeg(int deg, out Fix dx, out Fix dy)
+        {
+            bool neg = deg < 0; int a = neg ? -deg : deg; if (a > 90) a = 90;
+            dx = new Fix(MathTables.CosDegRaw(a));
+            Fix s = new Fix(MathTables.SinDegRaw(a));
+            dy = neg ? -s : s;
+        }
+
+        private void RotatorSegment(int i, Fix pct, out Vec2 a, out Vec2 b)
+        {
+            StageObject o = def.Objects[i];
+            Fix px = Fix.FromInt(o.X * SimConstants.Tile + SimConstants.Tile / 2);
+            Fix py = Fix.FromInt(o.Y * SimConstants.Tile + SimConstants.Tile / 2);
+            Fix half = Fix.FromInt(o.BeamLen / 2);
+            Fix dxa, dya, dxb, dyb;
+            DirDeg(o.AngleADeg, out dxa, out dya);
+            DirDeg(o.AngleBDeg, out dxb, out dyb);
+            Vec2 a0 = new Vec2(px - dxa * half, py - dya * half);
+            Vec2 b0 = new Vec2(px + dxa * half, py + dya * half);
+            Vec2 a1 = new Vec2(px - dxb * half, py - dyb * half);
+            Vec2 b1 = new Vec2(px + dxb * half, py + dyb * half);
+            a = a0 + (a1 - a0) * pct;
+            b = b0 + (b1 - b0) * pct;
+        }
+
+        private void CollideRotator(int i, Fix pct, ref bool grounded, ref SurfaceMat gmat, ref int gobj, ref Fix rotS)
+        {
+            Vec2 a, b;
+            RotatorSegment(i, pct, out a, out b);
+            Vec2 ab = b - a;
+            Fix lenSq = Vec2.Dot(ab, ab);
+            if (lenSq.Raw <= 0) return;
+            Fix tt = Vec2.Dot(nivoPos - a, ab) / lenSq;
+            if (tt < Fix.Zero) tt = Fix.Zero; else if (tt > Fix.One) tt = Fix.One;
+            Vec2 q = new Vec2(a.X + ab.X * tt, a.Y + ab.Y * tt);
+            Fix dx = nivoPos.X - q.X; Fix dy = nivoPos.Y - q.Y;
+            Fix R = rFix + Fix.FromInt(def.Objects[i].BeamThick / 2);
+            long sq = SqDistLong(nivoPos, q);
+            long rSq = ((long)R.Raw * R.Raw) >> Fix.Shift;
+            if (sq >= rSq) return;
+            Fix dist = Fix.SqrtLongQ16(sq);
+            Vec2 n;
+            if (dist.Raw == 0)
+            {
+                Vec2 dir = Vec2.Normalized(ab);
+                n = new Vec2(dir.Y, -dir.X);
+                if (n.Y > Fix.Zero) n = new Vec2(-n.X, -n.Y);
+            }
+            else n = new Vec2(dx / dist, dy / dist);
+            Fix pen = R - dist;
+            nivoPos = nivoPos + n * pen;
+            if (n.Y <= -Fix.SqrtHalf)
+            {
+                FloorResponse(n, SurfaceMat.Ice, i, -1, -1, false, ref grounded, ref gmat, ref gobj, ref gtxDummy, ref gtyDummy);
+                rotS = tt;
+            }
+            else ElasticResponse(n);
         }
 
         // ------------------------------------------------------------------ geometry helpers

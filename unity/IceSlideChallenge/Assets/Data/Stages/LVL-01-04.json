@@ -1,0 +1,56 @@
+{
+  "schema_version": "stage-schema/1",
+  "id": "LVL-01-04",
+  "chapter": "CH-01",
+  "title": "Boost Crystal",
+  "tier": "Medium",
+  "type": "Standard",
+  "teaching_purpose": "Boost Crystal accelerates Nivo enough to shatter an Ice Barrier; Echo Shards are optional collectibles.",
+  "grid": {
+    "cols": 24,
+    "rows": 11,
+    "tile": 96,
+    "cells": [
+      "........................",
+      "........................",
+      "#gggg\\..................",
+      "######iiiibbiiiiiii\\...#",
+      "###################iigg#",
+      "########################",
+      "########################",
+      "########################",
+      "########################",
+      "########################",
+      "########################"
+    ]
+  },
+  "objects": [
+    { "uid": "start", "kind": "start_pad", "obj": "OBJ-002", "cell": [2, 1] },
+    { "uid": "shard_a", "kind": "echo_shard", "obj": "OBJ-024", "cell": [8, 2] },
+    { "uid": "barrier", "kind": "ice_barrier", "obj": "OBJ-010", "cell": [13, 2] },
+    { "uid": "shard_b", "kind": "echo_shard", "obj": "OBJ-024", "cell": [14, 2] },
+    { "uid": "rune_a", "kind": "rune_switch", "obj": "OBJ-011", "cell": [15, 2] },
+    { "uid": "shard_c", "kind": "echo_shard", "obj": "OBJ-024", "cell": [16, 2] },
+    { "uid": "exit", "kind": "exit_crystal", "obj": "OBJ-023", "cell": [21, 3], "pad_cells": [[21, 4], [22, 4]] }
+  ],
+  "goal": { "exit_uid": "exit", "exit_seal_ids": ["rune_a"] },
+  "echo_sources": [],
+  "echo_capacity": 2,
+  "echo_timelines": [],
+  "hints": [
+    { "tier": 1, "text": "The barrier needs speed — crystal ice gives it." },
+    { "tier": 2, "text": "Go through the boost tiles before the barrier." },
+    { "tier": 3, "text": "Launch from the start pad at 25 degrees, 50% power." }
+  ],
+  "solution": {
+    "steps": [
+      { "run": 1, "action": "launch", "from_cell": [2, 2], "elevation_deg": 25, "power_pct": 50, "expected": "flies over the ledge and slope, lands before the boost tiles, shatters barrier, crosses rune_a and reaches the exit on pad (21-22,4)" }
+    ]
+  },
+  "shards": ["shard_a", "shard_b", "shard_c"],
+  "story": { "beat_id": "STB-005" },
+  "music": ["MUS-003", "MUS-014"],
+  "accessibility": { "color_only_signals": false, "timing_pressure": false, "reduced_motion_tested": true },
+  "expected_time_sec": 100,
+  "first_try_success_target": 0.82
+}

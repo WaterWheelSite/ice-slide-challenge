@@ -22,7 +22,7 @@ namespace IceSlide.Domain
         public const int MoverSpeed = 384;
         public const int MaxRunTicks = 1440;
         public const int SafeReturnTicks = 30;
-        public const int LaunchGraceTicks = 12; // M0 build decision (DEC-021): the launch pad does not re-grip during the first 12 ticks
+        public const int LaunchGraceTicks = 18; // DEC-021/023: the launch pad does not re-grip during the first 18 ticks (0.3 s) so a minimum-power launch can leave a 1-cell pad
         public const int WorldCatchY = 1152;
         public const int EchoCapacity = 2;
     }

@@ -17,7 +17,7 @@ namespace IceSlide.Tests
         public void AllRuleChecksPass()
         {
             List<CheckResult> results = SelfTests.RunAll();
-            Assert.AreEqual(13, results.Count, "rule check count changed — update the expected count deliberately");
+            Assert.AreEqual(19, results.Count, "rule check count changed — update the expected count deliberately");
             string failures = "";
             for (int i = 0; i < results.Count; i++)
                 if (!results[i].Passed) failures += "\n" + results[i].Name + ": " + results[i].Detail;
@@ -34,7 +34,6 @@ namespace IceSlide.Tests
             for (int f = 0; f < files.Length; f++)
             {
                 string name = Path.GetFileName(files[f]);
-                if (name != "LVL-01-01.json" && name != "LVL-02-01.json") continue;
                 StageDef def = StageJsonLoader.Load(File.ReadAllText(files[f]));
                 List<string> errs = StageValidator.Validate(def);
                 Assert.AreEqual(0, errs.Count, name + " validation: " + string.Join("; ", errs.ToArray()));

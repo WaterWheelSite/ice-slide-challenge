@@ -20,13 +20,13 @@
 | Gate 3 — Design Batch D — Technical, quality and release | **Complete** | `technical-plan.md`, `accessibility-localization.md`, `test-notes.md` (115 TCs, playtest protocol, prototype plan), `release-legal.md` (policy, scope, store, legal, LIC-001..014) |
 | Gate 5 — Production plan and traceability (Checkpoint 2: Design) | **Complete** (2026-12-21, commit `dd8e11d`) | `registers/traceability.csv` (183 rows); `deliverable-manifest.md`; `GAME-DESIGN.md` rebuilt |
 | Mandatory final deliverable | **Complete** | `asset-engine.md`: 280 generated outputs + 108 procedural rows + source-only tables; coverage audit **PASS** (final audit re-run at Checkpoint 3: 280/280, 0 missing) |
-| Build — M0 build gate (started 2026-12-21) | **In progress** — domain core verified headlessly; Unity layer pending | `unity/IceSlideChallenge/` scaffold + shared Domain/Application core + greybox presentation/editor scripts + EditMode tests + `.github/workflows/unity-ci.yml`; `tools/DomainHarness/run.ps1`: **13/13 rule checks PASS, 2/2 prototype stages solved** (LVL-01-01 Win tick 94; LVL-02-01 run 1 Gripped tick 16 → arm → Win tick 70). Unity editor not installed on this machine → Unity compile/Play Mode unverified (`DEC-021`, `DEC-022`; `.docs/build/BUILD-LOG.md`) |
+| Build — M0 build gate (started 2026-12-21) | **In progress** — domain core verified headlessly; Unity layer pending | `unity/IceSlideChallenge/` scaffold + shared Domain/Application core + greybox presentation/editor scripts + EditMode tests + `.github/workflows/unity-ci.yml`; `tools/DomainHarness/run.ps1`: **19/19 rule checks PASS, 4/4 prototype/sample stages solved** (LVL-01-01 Win tick 94; LVL-01-04 Win tick 127; LVL-02-01 run 1 Gripped tick 18 → arm → Win tick 67; LVL-03-04 run 1 Gripped tick 49 → arm slab+courier → Win tick 192). Unity editor not installed on this machine → Unity compile/Play Mode unverified (`DEC-021`, `DEC-022`, `DEC-023`; `.docs/build/BUILD-LOG.md`) |
 | Gate 4 — Prototype result (Checkpoint 3) | **HOLD — awaiting prototype test results** | Assessed 2026-12-21: prototype defined (P1/P2) and protocol ready; domain core built and solver-verified headlessly, Unity greybox build + 5-player Round 1 playtest not run; `OQ-014` open; `test-notes.md` §6.1 |
 | Gate 6 — Release readiness and final handoff (Checkpoint 3) | **HOLD — verification pending** | Assessed 2026-12-21: design-stage checks PASS (ethics 34/34 design PASS, traceability 183 rows, asset-engine PASS); 9 build/legal/store verification items `HOLD`; no release readiness claimed; `test-notes.md` §6.2; `DEC-019` |
 
 ## Next action
 
-M0 is in progress: the shared domain core is built and verified headlessly (13/13 rule checks; P1/P2 solve — `.docs/build/BUILD-LOG.md`), and the Unity 6000.3 LTS scaffold + greybox scripts are authored. Next concrete actions: (1) on a machine with **Unity 6000.3 LTS**, open `unity/IceSlideChallenge`, resolve packages, run **Ice Slide → Validate Stages + Solver Replay** and **Ice Slide → Build Greybox Scene**, play P1/P2, run EditMode tests; (2) run the **Round 1 5-player playtest** (`test-notes.md` §5) and record the Gate 4 outcome in `OQ-014`; (3) enable the gated Unity CI job (`UNITY_CI_ENABLED=true` + licence secrets). Gate 6 stays `HOLD — verification pending` until build/test/legal evidence exists.
+M0 is in progress: the shared domain core is built and verified headlessly (19/19 rule checks; 4/4 stages solve — `.docs/build/BUILD-LOG.md` §7), and the Unity 6000.3 LTS scaffold + greybox scripts are authored. Next concrete actions: (1) on a machine with **Unity 6000.3 LTS**, open `unity/IceSlideChallenge`, resolve packages, run **Ice Slide → Validate Stages + Solver Replay** and **Ice Slide → Build Greybox Scene**, play P1/P2, run EditMode tests; (2) run the **Round 1 5-player playtest** (`test-notes.md` §5) and record the Gate 4 outcome in `OQ-014`; (3) enable the gated Unity CI job (`UNITY_CI_ENABLED=true` + licence secrets). Gate 6 stays `HOLD — verification pending` until build/test/legal evidence exists.
 
 ## Module activation summary
 
@@ -41,7 +41,7 @@ M0 is in progress: the shared domain core is built and verified headlessly (13/1
 | REQ | 33 (`REQ-001`..`REQ-033`, all **Confirmed** at design; build verification `HOLD`) |
 | ASM | 17 (`ASM-001`..`ASM-017`, all **Confirmed** by user 2026-12-21 — DEC-020; validate numbers in prototype/playtest) |
 | OQ | 14 (`OQ-001`..`OQ-013` **Resolved** by DEC-020; `OQ-014` prototype result **Open**) |
-| DEC | 22 (`DEC-001`..`DEC-022`) |
+| DEC | 23 (`DEC-001`..`DEC-023`) |
 | RSK | 14 (`RSK-001`..`RSK-014`: 13 **Open** with mitigations; `RSK-012` **Closed** by DEC-020) |
 | POL | 10 (`POL-001`..`POL-010`, URLs reachability-checked 2026-12-21; verify at build/submission) |
 | LIC | 14 (`LIC-001`..`LIC-014`, verification pending where noted) |
@@ -61,7 +61,7 @@ M0 is in progress: the shared domain core is built and verified headlessly (13/1
 ## Delivered files (final)
 
 Master & control: `GAME-DESIGN.md` (v1.0.3), `PROGRESS.md`, `profile.md`, `module-activation.md`, `reuse-register.csv`, `deliverable-manifest.md`, `.docs/build/BUILD-LOG.md`
-Build (M0): `unity/IceSlideChallenge/` (ProjectVersion, Packages/manifest.json, Assets/Data/Stages/LVL-01-01.json + LVL-02-01.json, Scripts/Domain + Application + Presentation, Editor, Tests/EditMode, asmdefs), `unity/README.md`, `tools/DomainHarness/` (`Program.cs`, `run.ps1`), `.github/workflows/unity-ci.yml`
+Build (M0): `unity/IceSlideChallenge/` (ProjectVersion, Packages/manifest.json, Assets/Data/Stages/LVL-01-01.json, LVL-01-04.json, LVL-02-01.json, LVL-03-04.json, Scripts/Domain + Application + Presentation, Editor, Tests/EditMode, asmdefs), `unity/README.md`, `tools/DomainHarness/` (`Program.cs`, `run.ps1`), `.github/workflows/unity-ci.yml`
 Design sections: `mechanics.md`, `reward-map.md`, `ethics-audit.md`, `narrative.md`, `levels.md`, `screens-and-ui.md`, `art-assets.md`, `animation-audio.md`, `analytics-privacy.md`, `technical-plan.md`, `accessibility-localization.md`, `test-notes.md`, `release-legal.md`, `asset-engine.md`
 Data: `data/stages/LVL-02-01.json`, `data/stages/LVL-03-04.json`
 Registers: `registers/requirements.md`, `registers/id-registry.md`, `registers/assumptions.md`, `registers/decision-log.md`, `registers/open-questions.md`, `registers/risk-register.md`, `registers/policy-register.md`, `registers/traceability.csv`
@@ -74,7 +74,7 @@ Repo root: `README.md`, `.gitignore`
 ## Final evidence status
 
 - Design baseline signed off 2026-12-21 (DEC-020 — user confirmed all assumed defaults; OQ-001..OQ-013 resolved; RSK-012 closed; requirements Confirmed at design).
-- M0 build gate (started 2026-12-21): domain harness **13/13 rule checks PASS** and **2/2 prototype stages solved** (measured headlessly via in-box .NET Framework C# compiler; not a Unity build or device test). Unity editor compile/Play Mode and the Round 1 playtest are pending (`DEC-021`, `DEC-022`; `.docs/build/BUILD-LOG.md`).
+- M0 build gate (started 2026-12-21): domain harness **19/19 rule checks PASS** and **4/4 prototype/sample stages solved** (measured headlessly via in-box .NET Framework C# compiler; not a Unity build or device test). Unity editor compile/Play Mode and the Round 1 playtest are pending (`DEC-021`, `DEC-022`, `DEC-023`; `.docs/build/BUILD-LOG.md`).
 - Gate 1, 2, 3, 5: complete (design evidence in this repository).
 - Gate 4: `HOLD — awaiting prototype test results` (`OQ-014`; no build, no playtest).
 - Gate 6: `HOLD — verification pending` (9 verification items in `test-notes.md` §6.2; no build, profiling, legal sign-off or store submission).

@@ -41,6 +41,13 @@ namespace IceSlide.Domain
         public int HoldTicks = 48;
         public int ActiveFrom = -1;
         public int ActiveTo = -1;
+        // device parameters (M0 build gate)
+        public int StateBX;      // moving_block: second anchor cell (defaults to the first anchor)
+        public int StateBY;
+        public int AngleADeg = 0;     // rotating_platform: beam angle in state A (0 = level)
+        public int AngleBDeg = -30;   // rotating_platform: beam angle in state B (negative = rising to the right)
+        public int BeamLen = 192;     // rotating_platform: beam length in px (2 cells)
+        public int BeamThick = 20;    // rotating_platform: beam thickness in px
     }
 
     public class EchoZone
@@ -148,9 +155,9 @@ namespace IceSlide.Domain
                 case RuneSwitch: return ObjectCategory.RuneSwitch;
                 case PressurePlate: return ObjectCategory.PressurePlate;
                 case MemorySlab: return ObjectCategory.MemorySlab;
-                case FountainElk: return ObjectCategory.FountainElk;
-                case FountainAvalanche: return ObjectCategory.FountainAvalanche;
-                case FountainCourier: return ObjectCategory.FountainCourier;
+                case FountainElk: case "echo_fountain_elk": return ObjectCategory.FountainElk;
+                case FountainAvalanche: case "echo_fountain_ava": case "echo_fountain_avalanche": return ObjectCategory.FountainAvalanche;
+                case FountainCourier: case "echo_fountain_courier": return ObjectCategory.FountainCourier;
                 case EchoBridge: return ObjectCategory.EchoBridge;
                 case EchoDoor: return ObjectCategory.EchoDoor;
                 case CollapsingBridge: return ObjectCategory.CollapsingBridge;

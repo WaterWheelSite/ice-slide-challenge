@@ -131,14 +131,16 @@ namespace IceSlide.Domain
             return true;
         }
 
-        /// <summary>Object kinds accepted by the schema but not yet simulated in the M0 prototype runtime.</summary>
+        /// <summary>Object kinds accepted by the schema but not yet simulated in the M0 prototype runtime.
+        /// M0 build gate v2: moving blocks, rotating platforms, frozen waterfalls, echo bridges/doors and collapsing
+        /// bridges are simulated; only the standalone avalanche_zone object kind remains inert (zones live on timelines).</summary>
         public static List<string> PrototypeUnsupportedKinds(StageDef def)
         {
             List<string> list = new List<string>();
             for (int i = 0; i < def.Objects.Count; i++)
             {
                 ObjectCategory c = StageKinds.CategoryOf(def.Objects[i].Kind);
-                if (c == ObjectCategory.MovingBlock || c == ObjectCategory.RotatingPlatform || c == ObjectCategory.FrozenWaterfall || c == ObjectCategory.AvalancheZone)
+                if (c == ObjectCategory.AvalancheZone)
                 {
                     string k = def.Objects[i].Kind;
                     if (!list.Contains(k)) list.Add(k);

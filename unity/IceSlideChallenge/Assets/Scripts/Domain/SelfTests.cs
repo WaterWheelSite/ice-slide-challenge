@@ -29,6 +29,12 @@ namespace IceSlide.Domain
             Run(results, "timeout_safe_return", CheckTimeout);
             Run(results, "undo_and_restart", CheckUndoRestart);
             Run(results, "avalanche_zone_timing", CheckAvalancheTiming);
+            Run(results, "frozen_waterfall_gate", CheckFrozenWaterfall);
+            Run(results, "echo_bridge_solid_while_echo_overlaps", CheckEchoBridge);
+            Run(results, "echo_door_sockets", CheckEchoDoor);
+            Run(results, "collapsing_bridge_countdown", CheckCollapsingBridge);
+            Run(results, "moving_block_rune_clears_lane", CheckMovingBlock);
+            Run(results, "boost_accel_and_speed_cap", CheckBoostCap);
             return results;
         }
 
@@ -432,6 +438,224 @@ namespace IceSlide.Domain
             if (s2 == null) return "no summary B";
             if (s2.EndKind != RunEndKind.Win) return "late sweep should allow win, end=" + s2.EndKind + " tick=" + s2.EndTick;
             if (!s2.EchoesStarted.Contains("fountain_ava")) return "avalanche echo not started";
+            return null;
+        }
+
+        // ------------------------------------------------------------------ device fixtures (M0 build gate v2)
+
+        private static string CheckFrozenWaterfall()
+        {
+            string floor = "#g" + new string('i', 12) + "g" + new string('i', 8) + "#";
+            // open gate: rune on the path melts the waterfall before Nivo arrives
+            List<StageObject> objsA = BasicObjs(1, 7, Exit("exit", 14, 7, 14, 8), O("rune_w", StageKinds.RuneSwitch, 4, 7));
+            StageObject wA = O("fall_w", StageKinds.FrozenWaterfall, 8, 6);
+            wA.Cells.Add(new Cell(8, 6)); wA.Cells.Add(new Cell(8, 7)); wA.LinkedSwitch = "rune_w";
+            objsA.Add(wA);
+            StageDef dA = Make(FlatRows(floor), objsA, "exit", new string[] { "rune_w" }, Sh3());
+            StageSimulation a = new StageSimulation(dA);
+            a.Launch(0, 30);
+            RunSummary sA = a.RunToEnd();
+            if (sA == null) return "no summary A";
+            if (sA.EndKind != RunEndKind.Win) return "gate open: end=" + sA.EndKind + " tick=" + sA.EndTick;
+            if (!sA.RunesLit.Contains("rune_w")) return "rune_w not lit";
+
+            // closed gate: rune out of reach, waterfall stays frozen and deflects Nivo back to the start pad
+            List<StageObject> objsB = BasicObjs(1, 7, Exit("exit", 14, 7, 14, 8), O("rune_w", StageKinds.RuneSwitch, 20, 7));
+            StageObject wB = O("fall_w", StageKinds.FrozenWaterfall, 8, 6);
+            wB.Cells.Add(new Cell(8, 6)); wB.Cells.Add(new Cell(8, 7)); wB.LinkedSwitch = "rune_w";
+            objsB.Add(wB);
+            StageDef dB = Make(FlatRows(floor), objsB, "exit", new string[] { "rune_w" }, Sh3());
+            StageSimulation b = new StageSimulation(dB);
+            b.Launch(0, 30);
+            RunSummary sB = b.RunToEnd();
+            if (sB == null) return "no summary B";
+            if (sB.EndKind != RunEndKind.Gripped) return "gate closed: end=" + sB.EndKind + " tick=" + sB.EndTick;
+            if (b.LastGripTileX != 1) return "gate closed: expected bounce back to start pad, tile " + b.LastGripTileX;
+            if (sB.Won) return "gate closed: should not win";
+            return null;
+        }
+
+        private static StageDef EchoBridgeStage()
+        {
+            string[] rows = new string[11];
+            for (int r = 0; r < 8; r++) rows[r] = Dots(24);
+            rows[8] = "#g" + new string('i', 7) + ".." + "ii" + "g" + new string('i', 9) + "#";
+            rows[9] = All('#'); rows[10] = All('#');
+            List<StageObject> objs = new List<StageObject>();
+            objs.Add(O("start", StageKinds.StartPad, 1, 7));
+            StageObject f = O("fountain_elk", StageKinds.FountainElk, 5, 7);
+            f.TimelineId = "ECHO-T2"; f.Trigger = "launch";
+            objs.Add(f);
+            StageObject br = O("bridge_elk", StageKinds.EchoBridge, 9, 8);
+            br.Cells.Add(new Cell(9, 8)); br.Cells.Add(new Cell(10, 8));
+            objs.Add(br);
+            objs.Add(Exit("exit", 13, 7, 13, 8));
+            objs.Add(O("shard_a", StageKinds.EchoShard, 2, 7));
+            objs.Add(O("shard_b", StageKinds.EchoShard, 3, 7));
+            objs.Add(O("shard_c", StageKinds.EchoShard, 6, 7));
+            StageDef d = Make(rows, objs, "exit", None(), Sh3());
+            d.EchoSources.Add("fountain_elk");
+            EchoTimeline tl = new EchoTimeline();
+            tl.Id = "ECHO-T2"; tl.Type = "elk"; tl.FromX = 576; tl.FromY = 742; tl.ToX = 1248; tl.ToY = 742;
+            tl.TickStart = 0; tl.TickEnd = 240; tl.HoldAtEnd = false;
+            d.EchoTimelines.Add(tl);
+            return d;
+        }
+
+        private static string CheckEchoBridge()
+        {
+            StageDef d = EchoBridgeStage();
+            StageSimulation off = new StageSimulation(d);
+            off.Launch(0, 0);
+            RunSummary s1 = off.RunToEnd();
+            if (s1 == null) return "no summary (unarmed)";
+            if (s1.EndKind != RunEndKind.Catch) return "unarmed bridge should catch in the gap, end=" + s1.EndKind + " tick=" + s1.EndTick;
+
+            StageSimulation on = new StageSimulation(d);
+            if (!on.ToggleArm("fountain_elk")) return "arm rejected";
+            on.Launch(0, 0);
+            RunSummary s2 = on.RunToEnd();
+            if (s2 == null) return "no summary (armed)";
+            if (s2.EndKind != RunEndKind.Win) return "armed elk bridge should allow win, end=" + s2.EndKind + " tick=" + s2.EndTick;
+            if (!s2.EchoesStarted.Contains("fountain_elk")) return "elk echo not started";
+            return null;
+        }
+
+        private static StageDef EchoDoorStage(string socketUid)
+        {
+            string floor = "#g" + new string('i', 11) + "g" + new string('i', 9) + "#";
+            List<StageObject> objs = new List<StageObject>();
+            objs.Add(O("start", StageKinds.StartPad, 1, 7));
+            if (socketUid == "plate_r") objs.Add(O("plate_r", StageKinds.PressurePlate, 4, 7));
+            else objs.Add(O("rune_a", StageKinds.RuneSwitch, 4, 7));
+            StageObject door = O("door_d", StageKinds.EchoDoor, 9, 7);
+            door.Cells.Add(new Cell(9, 7));
+            door.Sockets.Add(socketUid);
+            objs.Add(door);
+            objs.Add(Exit("exit", 13, 7, 13, 8));
+            objs.Add(O("shard_a", StageKinds.EchoShard, 2, 7));
+            objs.Add(O("shard_b", StageKinds.EchoShard, 3, 7));
+            objs.Add(O("shard_c", StageKinds.EchoShard, 5, 7));
+            return Make(FlatRows(floor), objs, "exit", None(), Sh3());
+        }
+
+        private static string CheckEchoDoor()
+        {
+            // momentary plate socket: door is only open while Nivo stands on the plate, so the far door deflects him
+            StageSimulation a = new StageSimulation(EchoDoorStage("plate_r"));
+            a.Launch(0, 0);
+            RunSummary sA = a.RunToEnd();
+            if (sA == null) return "no summary A";
+            if (sA.EndKind != RunEndKind.Gripped) return "plate-socket door: end=" + sA.EndKind + " tick=" + sA.EndTick;
+            if (a.LastGripTileX != 1) return "plate-socket door: expected bounce back to start pad, tile " + a.LastGripTileX;
+            if (sA.Won) return "plate-socket door: should not win";
+
+            // latching rune socket: opens the door for the rest of the run
+            StageSimulation b = new StageSimulation(EchoDoorStage("rune_a"));
+            b.Launch(0, 0);
+            RunSummary sB = b.RunToEnd();
+            if (sB == null) return "no summary B";
+            if (sB.EndKind != RunEndKind.Win) return "rune-socket door: end=" + sB.EndKind + " tick=" + sB.EndTick;
+            if (!sB.RunesLit.Contains("rune_a")) return "rune_a not lit";
+            return null;
+        }
+
+        private static StageDef CollapsingStage()
+        {
+            // 5-cell collapsing span: cols 7..11 (x 672..1152), left floor ends col 6, right floor starts col 12
+            string floor = "#g" + new string('i', 5) + "....." + new string('i', 2) + "g" + new string('i', 8) + "#";
+            List<StageObject> objs = new List<StageObject>();
+            objs.Add(O("start", StageKinds.StartPad, 1, 7));
+            StageObject br = O("bridge_c", StageKinds.CollapsingBridge, 7, 8);
+            br.Cells.Add(new Cell(7, 8)); br.Cells.Add(new Cell(8, 8)); br.Cells.Add(new Cell(9, 8));
+            br.Cells.Add(new Cell(10, 8)); br.Cells.Add(new Cell(11, 8));
+            objs.Add(br);
+            objs.Add(Exit("exit", 14, 7, 14, 8));
+            objs.Add(O("shard_a", StageKinds.EchoShard, 2, 7));
+            objs.Add(O("shard_b", StageKinds.EchoShard, 3, 7));
+            objs.Add(O("shard_c", StageKinds.EchoShard, 4, 7));
+            return Make(FlatRows(floor), objs, "exit", None(), Sh3());
+        }
+
+        private static string CheckCollapsingBridge()
+        {
+            StageDef d = CollapsingStage();
+            StageSimulation fast = new StageSimulation(d);
+            fast.Launch(0, 40);
+            RunSummary sA = fast.RunToEnd();
+            if (sA == null) return "no summary fast";
+            if (sA.EndKind != RunEndKind.Win) return "fast crossing should win, end=" + sA.EndKind + " tick=" + sA.EndTick;
+            if (!fast.IsBridgeCollapsed("bridge_c")) return "bridge should have collapsed later in the same run";
+
+            StageSimulation slow = new StageSimulation(d);
+            slow.Launch(0, 0);
+            RunSummary sB = slow.RunToEnd();
+            if (sB == null) return "no summary slow";
+            if (sB.EndKind != RunEndKind.Catch) return "slow crossing should fall when the bridge collapses, end=" + sB.EndKind + " tick=" + sB.EndTick;
+            if (!slow.IsBridgeCollapsed("bridge_c")) return "bridge not marked collapsed after fall";
+            if (sB.Won) return "slow crossing should not win";
+            return null;
+        }
+
+        private static StageDef MoverStage(int runeCol)
+        {
+            string floor = "#g" + new string('i', 18) + "g" + new string('i', 2) + "#";
+            List<StageObject> objs = new List<StageObject>();
+            objs.Add(O("start", StageKinds.StartPad, 1, 7));
+            objs.Add(O("rune_r", StageKinds.RuneSwitch, runeCol, 7));
+            StageObject mv = O("block_b", StageKinds.MovingBlock, 8, 7);
+            mv.StateBX = 8; mv.StateBY = 4; // rises 288 px out of the lane at 384 px/s
+            mv.LinkedSwitch = "rune_r";
+            objs.Add(mv);
+            objs.Add(Exit("exit", 20, 7, 20, 8));
+            objs.Add(O("shard_a", StageKinds.EchoShard, 2, 7));
+            objs.Add(O("shard_b", StageKinds.EchoShard, 3, 7));
+            objs.Add(O("shard_c", StageKinds.EchoShard, 5, 7));
+            return Make(FlatRows(floor), objs, "exit", None(), Sh3());
+        }
+
+        private static string CheckMovingBlock()
+        {
+            StageSimulation open = new StageSimulation(MoverStage(4));
+            open.Launch(0, 30);
+            RunSummary sA = open.RunToEnd();
+            if (sA == null) return "no summary (lane open)";
+            if (sA.EndKind != RunEndKind.Win) return "rune-cleared lane should win, end=" + sA.EndKind + " tick=" + sA.EndTick;
+            if (!sA.RunesLit.Contains("rune_r")) return "rune_r not lit";
+
+            StageSimulation blocked = new StageSimulation(MoverStage(15));
+            blocked.Launch(0, 30);
+            RunSummary sB = blocked.RunToEnd();
+            if (sB == null) return "no summary (lane blocked)";
+            if (sB.EndKind != RunEndKind.Gripped) return "blocked lane: end=" + sB.EndKind + " tick=" + sB.EndTick;
+            if (blocked.LastGripTileX != 1) return "blocked lane: expected bounce back to start pad, tile " + blocked.LastGripTileX;
+            if (sB.Won) return "blocked lane should not win";
+            return null;
+        }
+
+        private static string CheckBoostCap()
+        {
+            string floor = "#g" + new string('b', 21) + "#";
+            List<StageObject> objs = new List<StageObject>();
+            objs.Add(O("start", StageKinds.StartPad, 1, 7));
+            objs.Add(Exit("exit", 1, 0, 1, 8));
+            objs.Add(O("shard_a", StageKinds.EchoShard, 2, 7));
+            objs.Add(O("shard_b", StageKinds.EchoShard, 3, 7));
+            objs.Add(O("shard_c", StageKinds.EchoShard, 4, 7));
+            StageDef d = Make(FlatRows(floor), objs, "exit", None(), Sh3());
+            StageSimulation sim = new StageSimulation(d);
+            sim.Launch(0, 0);
+            double peak = 0.0;
+            for (int k = 0; k < 60 && sim.RunActive; k++)
+            {
+                sim.TickRun();
+                double sp = Vec2.Length(sim.NivoVel).ToDouble();
+                if (sp > peak) peak = sp;
+            }
+            if (!sim.RunActive) return "run ended early: " + sim.LastRunEnd;
+            double finalSpeed = Vec2.Length(sim.NivoVel).ToDouble();
+            if (Math.Abs(finalSpeed - SimConstants.VMax) > 1.0) return "boost final speed " + finalSpeed;
+            if (peak > SimConstants.VMax + 1.0) return "speed cap exceeded: " + peak;
             return null;
         }
     }

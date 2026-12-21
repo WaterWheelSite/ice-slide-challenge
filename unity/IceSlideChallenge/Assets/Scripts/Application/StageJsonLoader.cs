@@ -64,6 +64,12 @@ namespace IceSlide.Application
                     o.PlayerToggle = SimpleJson.Bool(od, "player_toggle", false);
                     o.LinkedSwitch = SimpleJson.Str(od, "linked_switch", null);
                     o.HoldTicks = SimpleJson.Int(od, "hold_ticks", 48);
+                    int[] sb = IntPair(od, "state_b", o.X, o.Y);
+                    o.StateBX = sb[0]; o.StateBY = sb[1];
+                    o.AngleADeg = SimpleJson.Int(od, "angle_a_deg", 0);
+                    o.AngleBDeg = SimpleJson.Int(od, "angle_b_deg", -30);
+                    o.BeamLen = SimpleJson.Int(od, "beam_len", 192);
+                    o.BeamThick = SimpleJson.Int(od, "beam_thick", 20);
                     List<object> cs = SimpleJson.ChildArr(od, "cells");
                     if (cs != null)
                         for (int k = 0; k < cs.Count; k++)
